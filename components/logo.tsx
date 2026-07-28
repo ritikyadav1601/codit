@@ -18,9 +18,8 @@ export function Logo({
     <div className={cn('inline-flex flex-col leading-none', className)}>
       <span className="flex items-center font-heading text-2xl font-extrabold tracking-tight">
         <span className={codColor}>C</span>
-        {/* code-bracket "o" */}
         <span
-          className="mx-[1px] inline-flex size-6 items-center justify-center rounded-full text-brand"
+          className="mx-px inline-flex size-6 items-center justify-center rounded-full text-brand"
           aria-hidden="true"
         >
           <svg
@@ -42,14 +41,16 @@ export function Logo({
       {withTagline && (
         <span
           className={cn(
-            'mt-1 text-[10px] font-medium tracking-[0.18em] uppercase',
-            variant === 'light' ? 'text-navy-foreground/70' : 'text-muted-foreground',
+            'mt-1 text-[10px] font-medium uppercase tracking-[0.18em]',
+            variant === 'light'
+              ? 'text-navy-foreground/70'
+              : 'text-muted-foreground',
           )}
         >
           Start Your Digital Journey
         </span>
       )}
-      <span className="sr-only">CodeIt — Start Your Digital Journey</span>
+      <span className="sr-only">CodeIt - Start Your Digital Journey</span>
     </div>
   )
 }

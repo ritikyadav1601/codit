@@ -1,73 +1,75 @@
-import Image from 'next/image'
-import { Eye, Target } from 'lucide-react'
+import { BookOpenCheck, BriefcaseBusiness, UserRoundCheck } from 'lucide-react'
+
+const points = [
+  {
+    icon: BookOpenCheck,
+    title: 'Learn from fundamentals',
+    description:
+      'Start with clear concepts before moving into tools, frameworks and practical workflows.',
+  },
+  {
+    icon: BriefcaseBusiness,
+    title: 'Build real-world projects',
+    description:
+      'Practice with assignments and portfolio-style projects that mirror real work.',
+  },
+  {
+    icon: UserRoundCheck,
+    title: 'Get career and mentor guidance',
+    description:
+      'Learn with mentor support that helps you choose the right path and prepare confidently.',
+  },
+]
 
 export function About() {
   return (
-    <section id="about" className="bg-background py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
-          <div className="relative">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] shadow-xl">
-              <Image
-                src="/images/about-team.png"
-                alt="CodeIt students and mentors collaborating in a classroom"
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 45vw"
-              />
-            </div>
-            <div
-              aria-hidden="true"
-              className="absolute -left-4 -top-4 -z-10 hidden h-24 w-24 rounded-2xl bg-brand/20 lg:block"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute -bottom-4 -right-4 -z-10 hidden h-32 w-32 rounded-2xl border-4 border-navy/10 lg:block"
-            />
-          </div>
+    <section
+      id="about"
+      className="relative isolate scroll-mt-24 overflow-hidden bg-[#0F172A] py-14 text-white sm:py-16 lg:py-20"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute left-1/2 top-10 -z-10 h-72 w-72 -translate-x-1/2 rounded-full bg-[#F97316]/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.04)_1px,transparent_1px)] bg-[size:48px_48px] opacity-35"
+      />
 
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">
-              About CodeIt
-            </p>
-            <h2 className="mt-3 font-heading text-3xl font-bold leading-tight text-navy text-balance sm:text-4xl">
-              We believe in the power of coding to transform lives
-            </h2>
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground text-pretty">
-              At CodeIt, our mission is to provide high-quality, practical, and
-              industry-relevant education that prepares you for successful tech
-              careers. We turn ambitious learners into confident, job-ready
-              professionals.
-            </p>
+      <div className="mx-auto grid max-w-300 gap-8 px-4 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-12 lg:px-8">
+        <div className="lg:pr-4">
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#FDBA74]">
+            About CodeIt
+          </p>
+          <h2 className="mt-3 max-w-xl font-heading text-3xl font-extrabold leading-tight text-white text-balance sm:text-4xl">
+            Practical learning that prepares you for real work.
+          </h2>
+          <p className="mt-5 max-w-xl text-base leading-7 text-slate-300">
+            CodeIt focuses on hands-on training, mentor guidance and real
+            project development so students can build practical confidence for
+            modern technology careers.
+          </p>
+        </div>
 
-            <div className="mt-8 grid gap-5 sm:grid-cols-2">
-              <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-                <span className="flex size-11 items-center justify-center rounded-xl bg-brand text-brand-foreground">
-                  <Eye className="size-5" />
-                </span>
-                <h3 className="mt-4 font-heading text-lg font-semibold text-navy">
-                  Our Vision
+        <div className="grid gap-3.5 lg:pl-2">
+          {points.map(({ icon: Icon, title, description }) => (
+            <article
+              key={title}
+              className="flex gap-4 rounded-xl border border-white/10 bg-white/[0.055] p-4 shadow-lg shadow-black/5"
+            >
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-[#F97316]/15 text-[#FDBA74]">
+                <Icon className="size-5" />
+              </span>
+              <div>
+                <h3 className="font-heading text-base font-bold text-white">
+                  {title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  To be a leading tech education platform that empowers learners
-                  to innovate, build, and excel in the digital world.
+                <p className="mt-1 text-sm leading-6 text-slate-300">
+                  {description}
                 </p>
               </div>
-
-              <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-                <span className="flex size-11 items-center justify-center rounded-xl bg-navy text-navy-foreground">
-                  <Target className="size-5" />
-                </span>
-                <h3 className="mt-4 font-heading text-lg font-semibold text-navy">
-                  Our Mission
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  To deliver practical knowledge and real-world experience
-                  through quality training, mentorship, and continuous support.
-                </p>
-              </div>
-            </div>
-          </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

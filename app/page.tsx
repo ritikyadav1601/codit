@@ -1,23 +1,21 @@
 import { Navbar } from '@/components/navbar'
 import { Hero } from '@/components/hero'
+import { TechnologyStrip } from '@/components/technology-strip'
 import { About } from '@/components/about'
 import { WhyChooseUs } from '@/components/why-choose-us'
 import { Courses } from '@/components/courses'
-import { Fees } from '@/components/fees'
-import { Contact } from '@/components/contact'
+import { HomeContactCta } from '@/components/home-contact-cta'
 import { Footer } from '@/components/footer'
 
 export default function Page() {
   return (
     <main className="min-h-screen bg-background">
-      <Navbar />
       <Hero />
+      <TechnologyStrip />
       <About />
       <WhyChooseUs />
       <Courses />
-      <Fees />
-      <Contact />
-      <Footer />
+      <HomeContactCta />
     </main>
   )
 }

@@ -30,6 +30,7 @@
   --color-navy: var(--navy);
   --color-navy-foreground: var(--navy-foreground);
   --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
   --color-brand-foreground: var(--brand-foreground);
 
   --radius-sm: calc(var(--radius) * 0.6);
@@ -56,10 +57,10 @@
   --primary: #f5a524;
   --primary-foreground: #0b1b3b;
 
-  --secondary: #f4f5f7;
+  --secondary: #f8fafc;
   --secondary-foreground: #0b1b3b;
 
-  --muted: #f4f5f7;
+  --muted: #f8fafc;
   --muted-foreground: #5b6472;
 
   --accent: #fef3e2;
@@ -75,6 +76,7 @@
   --navy: #0b1b3b;
   --navy-foreground: #ffffff;
   --brand: #f5a524;
+  --brand-strong: #c2410c;
   --brand-foreground: #0b1b3b;
 
   --radius: 0.75rem;
@@ -84,7 +86,14 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
   body {
     @apply bg-background text-foreground font-sans;
+  }
+  ::selection {
+    @apply bg-brand text-brand-foreground;
   }
 }
