@@ -29,16 +29,16 @@ export function About() {
     >
       <div
         aria-hidden="true"
-        className="absolute left-1/2 top-10 -z-10 h-72 w-72 -translate-x-1/2 rounded-full bg-[#F97316]/10 blur-3xl"
+        className="absolute left-1/2 top-10 -z-10 h-72 w-72 -translate-x-1/2 rounded-full bg-[#df7a0f]/10 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.04)_1px,transparent_1px)] bg-[size:48px_48px] opacity-35"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.04)_1px,transparent_1px)] bg-size-[48px_48px] opacity-35"
       />
 
       <div className="mx-auto grid max-w-300 gap-8 px-4 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-12 lg:px-8">
         <div className="lg:pr-4">
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#FDBA74]">
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#df7a0f]">
             About CodeIt
           </p>
           <h2 className="mt-3 max-w-xl font-heading text-3xl font-extrabold leading-tight text-white text-balance sm:text-4xl">
@@ -55,9 +55,9 @@ export function About() {
           {points.map(({ icon: Icon, title, description }) => (
             <article
               key={title}
-              className="flex gap-4 rounded-xl border border-white/10 bg-white/[0.055] p-4 shadow-lg shadow-black/5"
+              className="flex gap-4 rounded-xl border border-white/10 bg-white/5.5 p-4 shadow-lg shadow-black/5"
             >
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-[#F97316]/15 text-[#FDBA74]">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-[#df7a0f]/15 text-[#df7a0f]">
                 <Icon className="size-5" />
               </span>
               <div>

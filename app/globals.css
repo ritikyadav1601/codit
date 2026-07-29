@@ -54,7 +54,7 @@
   --popover-foreground: #0b1b3b;
 
   /* Orange brand as primary CTA */
-  --primary: #f5a524;
+  --primary: #df7a0f;
   --primary-foreground: #0b1b3b;
 
   --secondary: #f8fafc;
@@ -70,13 +70,13 @@
 
   --border: #e6e8ec;
   --input: #e6e8ec;
-  --ring: #f5a524;
+  --ring: #df7a0f;
 
   /* Brand tokens */
   --navy: #0b1b3b;
   --navy-foreground: #ffffff;
-  --brand: #f5a524;
-  --brand-strong: #c2410c;
+  --brand: #df7a0f;
+  --brand-strong: #df7a0f;
   --brand-foreground: #0b1b3b;
 
   --radius: 0.75rem;

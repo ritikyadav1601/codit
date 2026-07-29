@@ -12,42 +12,29 @@ import {
 export const COURSE_ENQUIRY_EVENT = 'codit:course-enquiry'
 
 export type Course = {
-  icon: LucideIcon
+  id: string
   slug: string
   title: string
-  description: string
-  duration: string
-  difficulty: 'Beginner' | 'Intermediate'
-  previewTechnologies: string[]
+  shortDescription: string
+  overview: string
   technologies: string[]
-  topics: string[]
+  modules: string[]
+  projects: string[]
   outcomes: string[]
-  keySkills: string[]
+  icon: LucideIcon
+  metaTitle: string
+  metaDescription: string
 }
-
-export const technologies = [
-  'HTML',
-  'CSS',
-  'JavaScript',
-  'React',
-  'Next.js',
-  'Node.js',
-  'MongoDB',
-  'Python',
-  'Figma',
-  'AI Tools',
-]
 
 export const courseCatalog: Course[] = [
   {
-    icon: Layout,
+    id: 'course-frontend-development',
     slug: 'frontend-development',
     title: 'Frontend Development',
-    description:
+    shortDescription:
       'Learn to build fast, responsive and accessible websites with modern frontend tools.',
-    duration: '6 Months',
-    difficulty: 'Beginner',
-    previewTechnologies: ['HTML', 'JavaScript', 'React.js', 'Next.js'],
+    overview:
+      'Build a practical frontend foundation with semantic HTML, modern CSS, JavaScript, React and Next.js. You will learn how professional interfaces are structured, styled, connected to APIs and prepared for deployment.',
     technologies: [
       'HTML',
       'CSS',
@@ -60,34 +47,37 @@ export const courseCatalog: Course[] = [
       'Git',
       'GitHub',
     ],
-    topics: [
-      'Semantic HTML and CSS layouts',
-      'Modern JavaScript fundamentals',
-      'React and Next.js components',
-      'Responsive UI development',
+    modules: [
+      'Semantic HTML and accessible page structure',
+      'CSS layouts, responsive design and UI polish',
+      'Modern JavaScript fundamentals and DOM workflows',
+      'React components, props, state and reusable patterns',
+      'Next.js routing, rendering basics and deployment flow',
+    ],
+    projects: [
+      'Responsive business landing page',
+      'Interactive React dashboard interface',
+      'API-connected portfolio or product website',
     ],
     outcomes: [
       'Build responsive frontend projects',
       'Work with APIs and reusable components',
       'Deploy portfolio-ready websites',
+      'Improve frontend performance and accessibility',
     ],
-    keySkills: [
-      'Responsive layouts',
-      'Component-based UI',
-      'API integration',
-      'Frontend performance',
-      'Deployment workflow',
-    ],
+    icon: Layout,
+    metaTitle: 'Frontend Development Course | CodeIt',
+    metaDescription:
+      'Learn Frontend Development with HTML, CSS, JavaScript, React, Next.js and real-world projects at CodeIt.',
   },
   {
-    icon: Database,
+    id: 'course-backend-development',
     slug: 'backend-development',
     title: 'Backend Development',
-    description:
+    shortDescription:
       'Master server-side development, databases, authentication and production-ready APIs.',
-    duration: '6 Months',
-    difficulty: 'Intermediate',
-    previewTechnologies: ['Node.js', 'Express.js', 'MongoDB', 'REST APIs'],
+    overview:
+      'Learn how modern backend systems work from the ground up. This course covers Node.js servers, API design, databases, authentication and testing so you can build secure application backends.',
     technologies: [
       'Node.js',
       'Express.js',
@@ -99,34 +89,37 @@ export const courseCatalog: Course[] = [
       'Postman',
       'Deployment basics',
     ],
-    topics: [
-      'Node.js and Express servers',
-      'Database design with MongoDB and MySQL',
-      'REST API development',
-      'Authentication and API testing',
+    modules: [
+      'Node.js runtime and backend architecture',
+      'Express routing, middleware and error handling',
+      'MongoDB and MySQL database design',
+      'REST API development and Postman testing',
+      'Authentication, authorization and deployment basics',
+    ],
+    projects: [
+      'Authentication-ready REST API',
+      'Database-backed student or inventory system',
+      'Real-time notification or chat API',
     ],
     outcomes: [
       'Build secure backend APIs',
       'Connect applications to databases',
+      'Test and document server endpoints',
       'Prepare backend projects for deployment',
     ],
-    keySkills: [
-      'Server architecture',
-      'Database design',
-      'Authentication',
-      'Real-time apps',
-      'API testing',
-    ],
+    icon: Database,
+    metaTitle: 'Backend Development Course | CodeIt',
+    metaDescription:
+      'Learn Backend Development with Node.js, Express.js, MongoDB, MySQL, authentication and API projects at CodeIt.',
   },
   {
-    icon: Blocks,
+    id: 'course-full-stack-development',
     slug: 'full-stack-development',
     title: 'Full Stack Development',
-    description:
+    shortDescription:
       'Build complete web applications from interface to database with hands-on projects.',
-    duration: '9 Months',
-    difficulty: 'Intermediate',
-    previewTechnologies: ['React.js', 'Next.js', 'Node.js', 'MongoDB'],
+    overview:
+      'Become confident across the full web application flow. You will design frontend interfaces, build backend APIs, connect databases and understand how complete products move from idea to deployment.',
     technologies: [
       'HTML',
       'CSS',
@@ -141,34 +134,37 @@ export const courseCatalog: Course[] = [
       'GitHub',
       'Deployment',
     ],
-    topics: [
-      'Frontend and backend fundamentals',
-      'Full stack application architecture',
-      'Database-backed features',
-      'Deployment workflows',
+    modules: [
+      'Frontend fundamentals and component-based UI',
+      'React and Next.js application structure',
+      'Node.js, Express and REST API development',
+      'Database modeling with MongoDB and MySQL',
+      'Authentication, integration and deployment workflows',
+    ],
+    projects: [
+      'Full stack CRUD application',
+      'Authenticated dashboard with database storage',
+      'Portfolio-ready product or booking platform',
     ],
     outcomes: [
       'Build complete web applications',
       'Connect UI, APIs and databases',
       'Create full stack portfolio projects',
+      'Understand production-ready app workflows',
     ],
-    keySkills: [
-      'End-to-end apps',
-      'Frontend and backend integration',
-      'Database workflows',
-      'Auth systems',
-      'Portfolio projects',
-    ],
+    icon: Blocks,
+    metaTitle: 'Full Stack Development Course | CodeIt',
+    metaDescription:
+      'Learn Full Stack Development with React, Next.js, Node.js, Express, MongoDB and real-world projects at CodeIt.',
   },
   {
-    icon: Smartphone,
+    id: 'course-app-development',
     slug: 'app-development',
     title: 'App Development',
-    description:
+    shortDescription:
       'Create mobile apps with React Native and learn how real app workflows connect to APIs.',
-    duration: '6 Months',
-    difficulty: 'Intermediate',
-    previewTechnologies: ['React Native', 'JavaScript', 'TypeScript', 'APIs'],
+    overview:
+      'Learn the practical foundations of mobile app development with React Native. You will build screens, navigation flows, API-connected features and understand how app projects are prepared for release.',
     technologies: [
       'React Native',
       'JavaScript',
@@ -178,34 +174,37 @@ export const courseCatalog: Course[] = [
       'Authentication',
       'App deployment basics',
     ],
-    topics: [
-      'React Native app structure',
-      'Mobile navigation',
-      'API integration',
-      'Authentication flows',
+    modules: [
+      'React Native app structure and core components',
+      'Screen layouts, styling and responsive mobile UI',
+      'Navigation patterns and multi-screen flows',
+      'API integration and authentication flows',
+      'App build, testing and release basics',
+    ],
+    projects: [
+      'Multi-screen mobile app prototype',
+      'API-connected task or service app',
+      'Login-enabled mobile application flow',
     ],
     outcomes: [
       'Build mobile app interfaces',
       'Connect apps to APIs',
+      'Create practical navigation and login flows',
       'Understand app release basics',
     ],
-    keySkills: [
-      'Mobile UI',
-      'Screen routing',
-      'API-driven apps',
-      'Login flows',
-      'Publishing basics',
-    ],
+    icon: Smartphone,
+    metaTitle: 'App Development Course | CodeIt',
+    metaDescription:
+      'Learn App Development with React Native, JavaScript, TypeScript, APIs and mobile app projects at CodeIt.',
   },
   {
-    icon: Sparkles,
+    id: 'course-ui-ux-design',
     slug: 'ui-ux-design',
     title: 'UI/UX Design',
-    description:
+    shortDescription:
       'Design usable digital products with research, wireframes, prototypes and design systems.',
-    duration: '4 Months',
-    difficulty: 'Beginner',
-    previewTechnologies: ['Figma', 'Wireframes', 'Prototypes', 'Design Systems'],
+    overview:
+      'Learn how to design digital products with user-centered thinking. This course covers research, user flows, wireframes, visual interfaces, prototypes and clean design handoff practices.',
     technologies: [
       'Figma',
       'Wireframing',
@@ -215,34 +214,37 @@ export const courseCatalog: Course[] = [
       'Responsive design',
       'Usability testing',
     ],
-    topics: [
-      'User research and flows',
-      'Wireframing and prototyping',
-      'Design systems',
-      'Responsive product design',
+    modules: [
+      'UX fundamentals, user research and problem framing',
+      'User flows, information architecture and wireframes',
+      'Visual design, spacing, typography and color systems',
+      'Interactive prototypes and usability review',
+      'Design systems and developer handoff in Figma',
+    ],
+    projects: [
+      'Mobile app wireframe and clickable prototype',
+      'Responsive website UI design',
+      'Mini design system with component states',
     ],
     outcomes: [
       'Design usable digital interfaces',
       'Create Figma prototypes',
       'Prepare clean developer handoffs',
+      'Review usability and improve user flows',
     ],
-    keySkills: [
-      'User flows',
-      'Interface design',
-      'Design handoff',
-      'Responsive systems',
-      'Usability reviews',
-    ],
+    icon: Sparkles,
+    metaTitle: 'UI/UX Design Course | CodeIt',
+    metaDescription:
+      'Learn UI/UX Design with Figma, wireframes, prototypes, design systems and practical portfolio projects at CodeIt.',
   },
   {
-    icon: Search,
+    id: 'course-seo-and-growth',
     slug: 'seo-and-growth',
     title: 'SEO and Growth',
-    description:
+    shortDescription:
       'Learn practical SEO and analytics skills to improve visibility, content and conversions.',
-    duration: '4 Months',
-    difficulty: 'Beginner',
-    previewTechnologies: ['SEO Audits', 'Keywords', 'Analytics', 'Content'],
+    overview:
+      'Understand how websites grow through search, content and measurement. This course teaches SEO audits, keyword research, technical SEO, analytics and growth-focused content planning.',
     technologies: [
       'On-page SEO',
       'Off-page SEO',
@@ -252,34 +254,37 @@ export const courseCatalog: Course[] = [
       'Google Analytics',
       'Content strategy',
     ],
-    topics: [
-      'On-page and technical SEO',
-      'Keyword research',
-      'Analytics and reporting',
-      'Content growth strategy',
+    modules: [
+      'SEO fundamentals and search intent',
+      'Keyword research and content planning',
+      'On-page SEO and technical site audits',
+      'Google Search Console and analytics reporting',
+      'Growth experiments and conversion basics',
+    ],
+    projects: [
+      'SEO audit for a live or sample website',
+      'Keyword and content strategy plan',
+      'Analytics report with growth recommendations',
     ],
     outcomes: [
       'Audit and optimize websites',
       'Plan SEO-focused content',
       'Track growth using analytics tools',
+      'Improve visibility and conversion decisions',
     ],
-    keySkills: [
-      'Site audits',
-      'Keyword planning',
-      'Content optimization',
-      'Analytics reporting',
-      'Growth campaigns',
-    ],
+    icon: Search,
+    metaTitle: 'SEO and Growth Course | CodeIt',
+    metaDescription:
+      'Learn SEO and Growth with keyword research, technical SEO, analytics, content strategy and practical projects at CodeIt.',
   },
   {
-    icon: BarChart3,
+    id: 'course-data-science-and-ai',
     slug: 'data-science-and-ai',
     title: 'Data Science and AI',
-    description:
+    shortDescription:
       'Build a strong foundation in Python, analytics, machine learning and applied AI tools.',
-    duration: '6 Months',
-    difficulty: 'Intermediate',
-    previewTechnologies: ['Python', 'Pandas', 'SQL', 'AI Tools'],
+    overview:
+      'Learn practical data workflows with Python, analysis libraries, visualization, SQL and machine learning fundamentals. You will also explore how AI tools support modern data work.',
     technologies: [
       'Python',
       'NumPy',
@@ -290,25 +295,38 @@ export const courseCatalog: Course[] = [
       'ML fundamentals',
       'AI tools',
     ],
-    topics: [
-      'Python data workflows',
-      'Data cleaning and visualization',
-      'SQL analysis',
-      'Machine learning fundamentals',
+    modules: [
+      'Python fundamentals for data work',
+      'Data cleaning and analysis with NumPy and Pandas',
+      'Visualization with Matplotlib and reporting basics',
+      'SQL for querying and analyzing structured data',
+      'Machine learning fundamentals and AI-assisted workflows',
+    ],
+    projects: [
+      'Exploratory data analysis notebook',
+      'Data visualization report',
+      'Machine learning mini-project with practical insights',
     ],
     outcomes: [
       'Analyze datasets with Python',
       'Create practical data visualizations',
-      'Use AI tools in data workflows',
+      'Use SQL for data analysis',
+      'Apply AI tools in data workflows',
     ],
-    keySkills: [
-      'Data cleaning',
-      'Visualization',
-      'SQL analysis',
-      'ML concepts',
-      'AI-assisted workflows',
-    ],
+    icon: BarChart3,
+    metaTitle: 'Data Science and AI Course | CodeIt',
+    metaDescription:
+      'Learn Data Science and AI with Python, Pandas, SQL, visualization, machine learning basics and real projects at CodeIt.',
   },
 ]
 
+export function getCourseBySlug(slug: string) {
+  return courseCatalog.find((course) => course.slug === slug)
+}
+
 export const courseNames = courseCatalog.map((course) => course.title)
+
+export const courseSelectOptions = courseCatalog.map(({ slug, title }) => ({
+  slug,
+  title,
+}))

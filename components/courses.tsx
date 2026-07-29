@@ -8,7 +8,7 @@ export function Courses() {
       <div className="mx-auto max-w-300 px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#FDBA74]">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#df7a0f]">
               Courses
             </p>
             <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-white text-balance sm:text-4xl">
@@ -23,12 +23,12 @@ export function Courses() {
 
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {courseCatalog.map(
-            ({ icon: Icon, slug, title, description, previewTechnologies }) => (
+            ({ icon: Icon, slug, title, shortDescription, technologies }) => (
               <article
                 key={title}
-                className="group flex h-full flex-col rounded-xl border border-white/10 bg-white/[0.04] p-5 transition-all hover:-translate-y-1 hover:border-[#F97316]/45 hover:bg-white/[0.06]"
+                className="group flex h-full flex-col rounded-xl border border-white/10 bg-white/4 p-5 transition-all hover:-translate-y-1 hover:border-[#df7a0f]/45 hover:bg-white/6"
               >
-                <span className="flex size-11 items-center justify-center rounded-md bg-[#F97316]/15 text-[#FDBA74]">
+                <span className="flex size-11 items-center justify-center rounded-md bg-[#df7a0f]/15 text-[#df7a0f]">
                   <Icon className="size-5" />
                 </span>
 
@@ -36,11 +36,11 @@ export function Courses() {
                   {title}
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-slate-300">
-                  {description}
+                  {shortDescription}
                 </p>
 
                 <div className="mt-4 flex flex-wrap gap-2">
-                  {previewTechnologies.slice(0, 4).map((technology) => (
+                  {technologies.slice(0, 4).map((technology) => (
                     <span
                       key={technology}
                       className="rounded-md border border-white/10 bg-[#111827] px-2.5 py-1 text-xs font-semibold text-slate-200"
@@ -51,10 +51,10 @@ export function Courses() {
                 </div>
 
                 <Link
-                  href={`/courses#${slug}`}
-                  className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#FDBA74] transition-colors hover:text-[#F97316] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FDBA74] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]"
+                  href={`/courses/${slug}`}
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#df7a0f] transition-colors hover:text-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]"
                 >
-                  View Course
+                  View Details
                   <ArrowRight className="size-4" />
                 </Link>
               </article>
@@ -65,7 +65,7 @@ export function Courses() {
         <div className="mt-8 flex justify-center">
           <Link
             href="/courses"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#F97316] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#EA580C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FDBA74] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#df7a0f] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]"
           >
             View All Courses
             <ArrowRight className="size-4" />

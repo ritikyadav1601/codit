@@ -1,6 +1,10 @@
 'use client'
 
-import { COURSE_ENQUIRY_EVENT, courseNames } from '@/lib/course-data'
+import {
+  COURSE_ENQUIRY_EVENT,
+  courseNames,
+  courseSelectOptions,
+} from '@/lib/course-data'
 import { cn } from '@/lib/utils'
 import {
   AlertCircle,
@@ -59,6 +63,10 @@ const contactReasons = [
   'Quick Admission Support',
 ]
 
+type ContactProps = {
+  initialCourseSlug?: string
+}
+
 function validateForm(values: FormValues) {
   const errors: FormErrors = {}
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -83,11 +91,37 @@ function validateForm(values: FormValues) {
   return errors
 }
 
-export function Contact() {
+export function Contact({ initialCourseSlug }: ContactProps) {
   const [values, setValues] = useState<FormValues>(initialForm)
   const [errors, setErrors] = useState<FormErrors>({})
   const [status, setStatus] = useState<FormStatus>('idle')
   const [statusMessage, setStatusMessage] = useState('')
+
+  useEffect(() => {
+    if (!initialCourseSlug) {
+      return
+    }
+
+    const selectedCourse = courseSelectOptions.find(
+      (course) => course.slug === initialCourseSlug,
+    )
+
+    if (!selectedCourse) {
+      return
+    }
+
+    setValues((current) => ({
+      ...current,
+      course: selectedCourse.title,
+    }))
+    setErrors((current) => {
+      const next = { ...current }
+      delete next.course
+      return next
+    })
+    setStatus('idle')
+    setStatusMessage('')
+  }, [initialCourseSlug])
 
   useEffect(() => {
     const handleCourseEnquiry = (event: Event) => {
@@ -150,7 +184,7 @@ export function Contact() {
       await new Promise((resolve) => window.setTimeout(resolve, 900))
       setStatus('success')
       setStatusMessage(
-        'Thanks! Your enquiry has been recorded. The CodeIt team will contact you shortly.',
+        'Thanks! Your enquiry has been recorded. The Codit team will contact you shortly.',
       )
       setValues(initialForm)
     } catch {
@@ -163,7 +197,7 @@ export function Contact() {
 
   function fieldClass(field: keyof FormValues) {
     return cn(
-      'mt-2 w-full rounded-lg border bg-[#0B1120] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-[#F97316] focus:ring-3 focus:ring-[#F97316]/20',
+      'mt-2 w-full rounded-lg border bg-[#0B1120] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-[#df7a0f] focus:ring-3 focus:ring-[#df7a0f]/20',
       errors[field] ? 'border-red-400' : 'border-[#2A3242]',
     )
   }
@@ -177,14 +211,14 @@ export function Contact() {
       id="contact"
       className="scroll-mt-24 bg-[#0B1120] py-12 text-white sm:py-14 lg:py-16"
     >
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-300 px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
           <aside className="rounded-2xl border border-[#2A3242] bg-[#111827] p-6 shadow-xl shadow-black/15 sm:p-7 lg:p-8">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#F97316]">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#df7a0f]">
               Book Free Demo
             </p>
             <h2 className="mt-3 max-w-md font-heading text-4xl font-extrabold leading-tight text-white text-balance">
-              Talk to CodeIt admissions
+              Talk to Codit admissions
             </h2>
             <p className="mt-4 max-w-md text-base leading-7 text-slate-300">
               Ready to start your digital journey? Share your details and our
@@ -195,7 +229,7 @@ export function Contact() {
 
             {/* <div>
               <p className="font-heading text-lg font-bold text-white">
-                Why Choose CodeIt?
+                Why Choose Codit?
               </p>
               <ul className="mt-4 grid gap-3">
                 {contactReasons.map((reason) => (
@@ -203,7 +237,7 @@ export function Contact() {
                     key={reason}
                     className="flex items-center gap-3 text-sm font-semibold text-slate-300"
                   >
-                    <CheckCircle2 className="size-4 shrink-0 text-[#F97316]" />
+                    <CheckCircle2 className="size-4 shrink-0 text-[#df7a0f]" />
                     <span>{reason}</span>
                   </li>
                 ))}
@@ -215,7 +249,7 @@ export function Contact() {
             <ul className="space-y-5">
               {details.map(({ icon: Icon, label, value, href }) => (
                 <li key={label} className="flex items-start gap-4">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#F97316]/12 text-[#F97316] ring-1 ring-[#F97316]/20">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#df7a0f]/12 text-[#df7a0f] ring-1 ring-[#df7a0f]/20">
                     <Icon className="size-5" />
                   </span>
                   <div>
@@ -225,7 +259,7 @@ export function Contact() {
                     {href ? (
                       <Link
                         href={href}
-                        className="mt-1 block text-base font-semibold leading-7 text-white transition-colors hover:text-[#FDBA74]"
+                        className="mt-1 block text-base font-semibold leading-7 text-white transition-colors hover:text-[#df7a0f]"
                       >
                         {value}
                       </Link>
@@ -333,9 +367,13 @@ export function Contact() {
                   <option value="" className="bg-[#111827]">
                     Select course
                   </option>
-                  {courseNames.map((course) => (
-                    <option key={course} value={course} className="bg-[#111827]">
-                      {course}
+                  {courseSelectOptions.map((course) => (
+                    <option
+                      key={course.slug}
+                      value={course.title}
+                      className="bg-[#111827]"
+                    >
+                      {course.title}
                     </option>
                   ))}
                 </select>
@@ -377,7 +415,7 @@ export function Contact() {
                     ? 'border-green-400/30 bg-green-400/10 text-green-200'
                     : status === 'error'
                       ? 'border-red-400/30 bg-red-400/10 text-red-200'
-                      : 'border-[#F97316]/30 bg-[#F97316]/10 text-slate-100',
+                      : 'border-[#df7a0f]/30 bg-[#df7a0f]/10 text-slate-100',
                 )}
               >
                 {status === 'loading' ? (
@@ -394,7 +432,7 @@ export function Contact() {
             <button
               type="submit"
               disabled={status === 'loading'}
-              className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#F97316] px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#EA580C] hover:shadow-lg hover:shadow-orange-950/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FDBA74] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111827] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70"
+              className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#df7a0f] px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#df7a0f] hover:shadow-lg hover:shadow-[#df7a0f]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111827] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70"
             >
               {status === 'loading' && <Loader2 className="size-4 animate-spin" />}
               {status === 'loading' ? 'Sending...' : 'Book Free Demo'}
