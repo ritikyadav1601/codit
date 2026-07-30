@@ -66,9 +66,9 @@ export const courseCatalog: Course[] = [
       'Improve frontend performance and accessibility',
     ],
     icon: Layout,
-    metaTitle: 'Frontend Development Course | CodeIt',
+    metaTitle: 'Frontend Development Course | codit',
     metaDescription:
-      'Learn Frontend Development with HTML, CSS, JavaScript, React, Next.js and real-world projects at CodeIt.',
+      'Learn Frontend Development with HTML, CSS, JavaScript, React, Next.js and real-world projects at codit.',
   },
   {
     id: 'course-backend-development',
@@ -108,9 +108,9 @@ export const courseCatalog: Course[] = [
       'Prepare backend projects for deployment',
     ],
     icon: Database,
-    metaTitle: 'Backend Development Course | CodeIt',
+    metaTitle: 'Backend Development Course | codit',
     metaDescription:
-      'Learn Backend Development with Node.js, Express.js, MongoDB, MySQL, authentication and API projects at CodeIt.',
+      'Learn Backend Development with Node.js, Express.js, MongoDB, MySQL, authentication and API projects at codit.',
   },
   {
     id: 'course-full-stack-development',
@@ -153,9 +153,9 @@ export const courseCatalog: Course[] = [
       'Understand production-ready app workflows',
     ],
     icon: Blocks,
-    metaTitle: 'Full Stack Development Course | CodeIt',
+    metaTitle: 'Full Stack Development Course | codit',
     metaDescription:
-      'Learn Full Stack Development with React, Next.js, Node.js, Express, MongoDB and real-world projects at CodeIt.',
+      'Learn Full Stack Development with React, Next.js, Node.js, Express, MongoDB and real-world projects at codit.',
   },
   {
     id: 'course-app-development',
@@ -193,9 +193,9 @@ export const courseCatalog: Course[] = [
       'Understand app release basics',
     ],
     icon: Smartphone,
-    metaTitle: 'App Development Course | CodeIt',
+    metaTitle: 'App Development Course | codit',
     metaDescription:
-      'Learn App Development with React Native, JavaScript, TypeScript, APIs and mobile app projects at CodeIt.',
+      'Learn App Development with React Native, JavaScript, TypeScript, APIs and mobile app projects at codit.',
   },
   {
     id: 'course-ui-ux-design',
@@ -233,9 +233,9 @@ export const courseCatalog: Course[] = [
       'Review usability and improve user flows',
     ],
     icon: Sparkles,
-    metaTitle: 'UI/UX Design Course | CodeIt',
+    metaTitle: 'UI/UX Design Course | codit',
     metaDescription:
-      'Learn UI/UX Design with Figma, wireframes, prototypes, design systems and practical portfolio projects at CodeIt.',
+      'Learn UI/UX Design with Figma, wireframes, prototypes, design systems and practical portfolio projects at codit.',
   },
   {
     id: 'course-seo-and-growth',
@@ -273,9 +273,9 @@ export const courseCatalog: Course[] = [
       'Improve visibility and conversion decisions',
     ],
     icon: Search,
-    metaTitle: 'SEO and Growth Course | CodeIt',
+    metaTitle: 'SEO and Growth Course | codit',
     metaDescription:
-      'Learn SEO and Growth with keyword research, technical SEO, analytics, content strategy and practical projects at CodeIt.',
+      'Learn SEO and Growth with keyword research, technical SEO, analytics, content strategy and practical projects at codit.',
   },
   {
     id: 'course-data-science-and-ai',
@@ -314,9 +314,9 @@ export const courseCatalog: Course[] = [
       'Apply AI tools in data workflows',
     ],
     icon: BarChart3,
-    metaTitle: 'Data Science and AI Course | CodeIt',
+    metaTitle: 'Data Science and AI Course | codit',
     metaDescription:
-      'Learn Data Science and AI with Python, Pandas, SQL, visualization, machine learning basics and real projects at CodeIt.',
+      'Learn Data Science and AI with Python, Pandas, SQL, visualization, machine learning basics and real projects at codit.',
   },
 ]
 

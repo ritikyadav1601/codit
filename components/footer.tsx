@@ -84,7 +84,7 @@ export function Footer() {
           <div>
             <Link
               href="/#home"
-              aria-label="CodeIt home"
+              aria-label="codit home"
               className="inline-flex rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]"
             >
               <Logo variant="light" />
@@ -171,7 +171,7 @@ export function Footer() {
 
         <div className="mt-9 border-t border-white/10 pt-5">
           <p className="text-sm text-slate-500">
-            © 2026 CodeIt. All rights reserved.
+            © 2026 codit. All rights reserved.
           </p>
         </div>
       </div>

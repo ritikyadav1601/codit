@@ -39,13 +39,13 @@ export function About() {
       <div className="mx-auto grid max-w-300 gap-8 px-4 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-12 lg:px-8">
         <div className="lg:pr-4">
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#df7a0f]">
-            About CodeIt
+            About codit
           </p>
           <h2 className="mt-3 max-w-xl font-heading text-3xl font-extrabold leading-tight text-white text-balance sm:text-4xl">
             Practical learning that prepares you for real work.
           </h2>
           <p className="mt-5 max-w-xl text-base leading-7 text-slate-300">
-            CodeIt focuses on hands-on training, mentor guidance and real
+            codit focuses on hands-on training, mentor guidance and real
             project development so students can build practical confidence for
             modern technology careers.
           </p>

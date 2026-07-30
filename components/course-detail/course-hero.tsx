@@ -80,7 +80,7 @@ export function CourseHero({ course }: CourseHeroProps) {
                 <Icon className="size-5" aria-hidden="true" />
               </span>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#df7a0f]">
-                CodeIt Course
+                codit Course
               </p>
             </div>
             <h1 className="mt-4 font-heading text-3xl font-extrabold leading-tight text-white text-balance sm:text-4xl lg:text-[2.75rem]">

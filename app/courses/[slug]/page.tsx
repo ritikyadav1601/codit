@@ -29,7 +29,7 @@ export async function generateMetadata({
 
   if (!course) {
     return {
-      title: 'Course Not Found | CodeIt',
+      title: 'Course Not Found | codit',
     }
   }
 
