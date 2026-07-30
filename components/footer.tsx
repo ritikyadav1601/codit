@@ -11,7 +11,7 @@ import Link from 'next/link'
 const SOCIAL_URL_PLACEHOLDERS = {
   instagram: 'https://www.instagram.com/codit.learn/',
   facebook: 'https://www.facebook.com/',
-  linkedin: 'https://www.linkedin.com/',
+  linkedin: 'https://www.linkedin.com/company/coditsoftwares/about/',
   x: 'https://x.com/',
 } as const
 
