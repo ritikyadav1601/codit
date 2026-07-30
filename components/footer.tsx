@@ -3,16 +3,16 @@ import {
   FacebookIcon,
   InstagramIcon,
   LinkedinIcon,
-  YoutubeIcon,
+  XIcon,
 } from '@/components/social-icons'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import Link from 'next/link'
 
 const SOCIAL_URL_PLACEHOLDERS = {
-  instagram: 'https://example.com/codeit-instagram-placeholder',
-  facebook: 'https://example.com/codeit-facebook-placeholder',
-  linkedin: 'https://example.com/codeit-linkedin-placeholder',
-  youtube: 'https://example.com/codeit-youtube-placeholder',
+  instagram: 'https://www.instagram.com/codit.learn/',
+  facebook: 'https://www.facebook.com/',
+  linkedin: 'https://www.linkedin.com/',
+  x: 'https://x.com/',
 } as const
 
 const quickLinks = [
@@ -48,9 +48,9 @@ const socialLinks = [
     icon: LinkedinIcon,
   },
   {
-    label: 'YouTube',
-    href: SOCIAL_URL_PLACEHOLDERS.youtube,
-    icon: YoutubeIcon,
+    label: 'X',
+    href: SOCIAL_URL_PLACEHOLDERS.x,
+    icon: XIcon,
   },
 ]
 

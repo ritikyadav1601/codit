@@ -14,6 +14,7 @@ import {
   MapPin,
   Phone,
 } from 'lucide-react'
+import emailjs from '@emailjs/browser'
 import Link from 'next/link'
 import { type FormEvent, useEffect, useState } from 'react'
 
@@ -34,6 +35,12 @@ const initialForm: FormValues = {
   phone: '',
   course: '',
   message: '',
+}
+
+const emailJsConfig = {
+  serviceId: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || 'service_vyqr1tm',
+  templateId: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || 'template_e1lckmo',
+  publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || 'eatWkBxTXUzgLOs48',
 }
 
 const details = [
@@ -181,10 +188,30 @@ export function Contact({ initialCourseSlug }: ContactProps) {
     setStatusMessage('Sending your enquiry...')
 
     try {
-      await new Promise((resolve) => window.setTimeout(resolve, 900))
+      const { serviceId, templateId, publicKey } = emailJsConfig
+
+      if (!serviceId || !templateId || !publicKey) {
+        throw new Error('EmailJS is not configured.')
+      }
+
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          full_name: values.fullName.trim(),
+          email: values.email.trim(),
+          reply_to: values.email.trim(),
+          phone: values.phone.trim(),
+          course: values.course,
+          message: values.message.trim() || 'No message provided.',
+        },
+        { publicKey },
+      )
+
       setStatus('success')
+      console.log('Enquiry sent successfully:', values)
       setStatusMessage(
-        'Thanks! Your enquiry has been recorded. The Codit team will contact you shortly.',
+        'Thanks! Your enquiry has been sent. The Codit team will contact you shortly.',
       )
       setValues(initialForm)
     } catch {
