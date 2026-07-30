@@ -53,8 +53,8 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
       <CourseOverview overview={course.overview} />
       <TechnologyStack technologies={course.technologies} />
       <ModuleList modules={course.modules} />
-      <ProjectsSection projects={course.projects} />
-      <SkillsSection outcomes={course.outcomes} />
+      <ProjectsSection course={course} />
+      <SkillsSection course={course} />
       <CourseCta course={course} />
     </main>
   )
