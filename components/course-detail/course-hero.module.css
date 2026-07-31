@@ -1,0 +1,30 @@
+.visualPanel { position: relative; isolation: isolate; min-width: 0; height: 360px; overflow: hidden; }
+.grid { position: absolute; inset: 0; z-index: -2; opacity: .28; background-image: radial-gradient(circle, rgba(148,163,184,.28) 1px, transparent 1px); background-size: 22px 22px; mask-image: linear-gradient(to bottom right, black, transparent 88%); }
+.glow { position: absolute; right: 16%; top: 25%; z-index: -1; width: 170px; height: 170px; border-radius: 999px; background: rgba(223,122,15,.16); filter: blur(48px); }
+.eyebrow { position: absolute; left: 22px; top: 19px; z-index: 2; color: #94a3b8; font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.iconField { position: absolute; inset: 52px 18px 18px; }
+.iconItem { --rotation: 0deg; position: absolute; display: flex; width: 82px; height: 82px; flex-direction: column; align-items: center; justify-content: center; gap: 7px; overflow: hidden; border: 1px solid rgba(255,255,255,.11); border-radius: 17px; background: rgba(15,23,42,.88); color: #df7a0f; box-shadow: 0 14px 30px rgba(0,0,0,.18); transform: rotate(var(--rotation)); animation: floatIcon 9s ease-in-out infinite; }
+.iconItem:nth-child(3n + 1) { box-shadow: 0 0 30px rgba(223,122,15,.12), 0 14px 30px rgba(0,0,0,.2); }
+.iconItem svg { width: 25px; height: 25px; stroke-width: 1.8; }
+.iconItem .brandMark { width: 27px; height: 27px; object-fit: contain; stroke: none; }
+.iconItem span { width: calc(100% - 10px); overflow: hidden; color: #cbd5e1; font-size: .61rem; font-weight: 650; line-height: 1.15; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.item1 { left: 4%; top: 9%; --rotation: -5deg; animation-duration: 10s; }
+.item2 { left: 37%; top: 0; --rotation: 4deg; animation-delay: -2.5s; animation-duration: 12s; }
+.item3 { right: 2%; top: 12%; --rotation: -3deg; animation-delay: -6s; animation-duration: 11s; }
+.item4 { left: 18%; top: 48%; --rotation: 5deg; animation-delay: -4s; animation-duration: 13s; }
+.item5 { right: 24%; top: 43%; --rotation: -4deg; animation-delay: -7s; animation-duration: 10.5s; }
+.item6 { right: 0; bottom: 0; --rotation: 5deg; animation-delay: -1.5s; animation-duration: 12.5s; }
+.item7 { left: 0; bottom: -1%; --rotation: -3deg; animation-delay: -8s; animation-duration: 11.5s; }
+.item8 { left: 47%; bottom: -2%; --rotation: 3deg; animation-delay: -5s; animation-duration: 13.5s; }
+.item9 { left: 42%; top: 26%; --rotation: -2deg; animation-delay: -9s; animation-duration: 14s; }
+@keyframes floatIcon { 0%, 100% { transform: translateY(0) rotate(var(--rotation)); } 50% { transform: translateY(-7px) rotate(calc(var(--rotation) + 2deg)); } }
+@media (max-width: 1023px) {
+  .visualPanel { height: 132px; }
+  .eyebrow { left: 16px; top: 12px; }
+  .iconField { inset: 36px 14px 12px; display: flex; align-items: center; justify-content: center; gap: clamp(7px, 2.4vw, 16px); }
+  .iconItem { position: relative; inset: auto; width: clamp(55px, 15vw, 72px); height: clamp(55px, 15vw, 72px); flex: 0 1 72px; transform: none; animation: none; }
+  .iconItem:nth-child(n + 6) { display: none; }
+  .iconItem svg { width: 22px; height: 22px; }
+}
+@media (max-width: 420px) { .iconField { gap: 6px; } .iconItem { border-radius: 14px; } .iconItem span { font-size: .54rem; } }
+@media (prefers-reduced-motion: reduce) { .iconItem { animation: none; } }

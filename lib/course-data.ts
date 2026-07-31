@@ -1,11 +1,35 @@
 import {
   BarChart3,
+  Atom,
+  Bot,
+  Braces,
   Blocks,
+  CloudUpload,
+  Code2,
+  Component,
   Database,
+  FileCode2,
+  FileSearch,
+  Frame,
+  GitBranch,
+  KeyRound,
+  Layers,
   Layout,
+  LineChart,
+  MousePointer2,
+  Navigation,
+  Network,
+  Palette,
+  PenTool,
+  Plug,
+  Radio,
   Search,
+  Send,
+  Server,
+  ShieldCheck,
   Smartphone,
   Sparkles,
+  Table2,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -18,6 +42,7 @@ export type Course = {
   shortDescription: string
   overview: string
   technologies: string[]
+  heroTechnologies: Array<{ name: string; icon: LucideIcon; brand?: string }>
   modules: string[]
   projects: string[]
   outcomes: string[]
@@ -46,6 +71,16 @@ export const courseCatalog: Course[] = [
       'TypeScript',
       'Git',
       'GitHub',
+    ],
+    heroTechnologies: [
+      { name: 'HTML', icon: FileCode2, brand: 'html5' },
+      { name: 'CSS', icon: Palette, brand: 'css' },
+      { name: 'JavaScript', icon: Code2, brand: 'javascript' },
+      { name: 'TypeScript', icon: Braces, brand: 'typescript' },
+      { name: 'React.js', icon: Atom, brand: 'react' },
+      { name: 'Next.js', icon: Component, brand: 'nextjs' },
+      { name: 'Tailwind CSS', icon: Sparkles, brand: 'tailwindcss' },
+      { name: 'Git', icon: GitBranch, brand: 'git' },
     ],
     modules: [
       'Semantic HTML and accessible page structure',
@@ -88,6 +123,16 @@ export const courseCatalog: Course[] = [
       'Socket.IO',
       'Postman',
       'Deployment basics',
+    ],
+    heroTechnologies: [
+      { name: 'Node.js', icon: Server, brand: 'nodejs' },
+      { name: 'Express.js', icon: Network, brand: 'express' },
+      { name: 'MongoDB', icon: Database, brand: 'mongodb' },
+      { name: 'MySQL', icon: Table2, brand: 'mysql' },
+      { name: 'REST APIs', icon: Plug },
+      { name: 'Socket.IO', icon: Radio, brand: 'socketio' },
+      { name: 'Postman', icon: Send, brand: 'postman' },
+      { name: 'JWT Authentication', icon: KeyRound },
     ],
     modules: [
       'Node.js runtime and backend architecture',
@@ -134,6 +179,17 @@ export const courseCatalog: Course[] = [
       'GitHub',
       'Deployment',
     ],
+    heroTechnologies: [
+      { name: 'HTML', icon: FileCode2, brand: 'html5' },
+      { name: 'CSS', icon: Palette, brand: 'css' },
+      { name: 'JavaScript', icon: Code2, brand: 'javascript' },
+      { name: 'React.js', icon: Atom, brand: 'react' },
+      { name: 'Next.js', icon: Component, brand: 'nextjs' },
+      { name: 'Node.js', icon: Server, brand: 'nodejs' },
+      { name: 'Express.js', icon: Network, brand: 'express' },
+      { name: 'MongoDB', icon: Database, brand: 'mongodb' },
+      { name: 'Git', icon: GitBranch, brand: 'git' },
+    ],
     modules: [
       'Frontend fundamentals and component-based UI',
       'React and Next.js application structure',
@@ -162,11 +218,12 @@ export const courseCatalog: Course[] = [
     slug: 'app-development',
     title: 'App Development',
     shortDescription:
-      'Create mobile apps with React Native and learn how real app workflows connect to APIs.',
+      'Create mobile apps with React Native and Flutter, and learn how real app workflows connect to APIs.',
     overview:
-      'Learn the practical foundations of mobile app development with React Native. You will build screens, navigation flows, API-connected features and understand how app projects are prepared for release.',
+      'Learn the practical foundations of mobile app development with React Native and Flutter. You will build screens, navigation flows, API-connected features and understand how app projects are prepared for release.',
     technologies: [
       'React Native',
+      'Flutter',
       'JavaScript',
       'TypeScript',
       'API integration',
@@ -174,8 +231,18 @@ export const courseCatalog: Course[] = [
       'Authentication',
       'App deployment basics',
     ],
+    heroTechnologies: [
+      { name: 'React Native', icon: Atom, brand: 'react' },
+      { name: 'Flutter', icon: Layers, brand: 'flutter' },
+      { name: 'JavaScript', icon: Code2, brand: 'javascript' },
+      { name: 'TypeScript', icon: Braces, brand: 'typescript' },
+      { name: 'API integration', icon: Plug },
+      { name: 'Navigation', icon: Navigation },
+      { name: 'Authentication', icon: ShieldCheck },
+      { name: 'App deployment basics', icon: CloudUpload },
+    ],
     modules: [
-      'React Native app structure and core components',
+      'React Native and Flutter app structure and core components',
       'Screen layouts, styling and responsive mobile UI',
       'Navigation patterns and multi-screen flows',
       'API integration and authentication flows',
@@ -195,7 +262,7 @@ export const courseCatalog: Course[] = [
     icon: Smartphone,
     metaTitle: 'App Development Course | codit',
     metaDescription:
-      'Learn App Development with React Native, JavaScript, TypeScript, APIs and mobile app projects at codit.',
+      'Learn App Development with React Native, Flutter, JavaScript, TypeScript, APIs and mobile app projects at codit.',
   },
   {
     id: 'course-ui-ux-design',
@@ -207,6 +274,9 @@ export const courseCatalog: Course[] = [
       'Learn how to design digital products with user-centered thinking. This course covers research, user flows, wireframes, visual interfaces, prototypes and clean design handoff practices.',
     technologies: [
       'Figma',
+      'Adobe XD',
+      'Canva',
+      'Adobe Illustrator',
       'Wireframing',
       'Prototyping',
       'User research',
@@ -214,12 +284,22 @@ export const courseCatalog: Course[] = [
       'Responsive design',
       'Usability testing',
     ],
+    heroTechnologies: [
+      { name: 'Figma', icon: Frame, brand: 'figma' },
+      { name: 'Adobe XD', icon: MousePointer2, brand: 'adobe-xd' },
+      { name: 'Canva', icon: Palette, brand: 'canva' },
+      { name: 'Adobe Illustrator', icon: PenTool, brand: 'adobe-illustrator' },
+      { name: 'Wireframing', icon: Layout },
+      { name: 'Prototyping', icon: Component },
+      { name: 'Design systems', icon: Blocks },
+      { name: 'Usability testing', icon: Search },
+    ],
     modules: [
       'UX fundamentals, user research and problem framing',
       'User flows, information architecture and wireframes',
       'Visual design, spacing, typography and color systems',
       'Interactive prototypes and usability review',
-      'Design systems and developer handoff in Figma',
+      'Design systems and developer handoff using Figma and Adobe XD',
     ],
     projects: [
       'Mobile app wireframe and clickable prototype',
@@ -235,7 +315,7 @@ export const courseCatalog: Course[] = [
     icon: Sparkles,
     metaTitle: 'UI/UX Design Course | codit',
     metaDescription:
-      'Learn UI/UX Design with Figma, wireframes, prototypes, design systems and practical portfolio projects at codit.',
+      'Learn UI/UX Design with Figma, Adobe XD, Canva, Adobe Illustrator, wireframes, prototypes and practical portfolio projects at codit.',
   },
   {
     id: 'course-seo-and-growth',
@@ -253,6 +333,15 @@ export const courseCatalog: Course[] = [
       'Google Search Console',
       'Google Analytics',
       'Content strategy',
+    ],
+    heroTechnologies: [
+      { name: 'On-page SEO', icon: FileSearch },
+      { name: 'Off-page SEO', icon: Network },
+      { name: 'Technical SEO', icon: Code2 },
+      { name: 'Keyword research', icon: Search },
+      { name: 'Google Search Console', icon: LineChart, brand: 'google-search-console' },
+      { name: 'Google Analytics', icon: BarChart3, brand: 'google-analytics' },
+      { name: 'Content strategy', icon: FileCode2 },
     ],
     modules: [
       'SEO fundamentals and search intent',
@@ -294,6 +383,16 @@ export const courseCatalog: Course[] = [
       'Data analysis',
       'ML fundamentals',
       'AI tools',
+    ],
+    heroTechnologies: [
+      { name: 'Python', icon: Code2, brand: 'python' },
+      { name: 'NumPy', icon: Braces, brand: 'numpy' },
+      { name: 'Pandas', icon: Table2, brand: 'pandas' },
+      { name: 'Matplotlib', icon: LineChart, brand: 'matplotlib' },
+      { name: 'SQL', icon: Database },
+      { name: 'Data analysis', icon: BarChart3 },
+      { name: 'ML fundamentals', icon: Network },
+      { name: 'AI tools', icon: Bot },
     ],
     modules: [
       'Python fundamentals for data work',
