@@ -321,7 +321,7 @@ export const courseCatalog: Course[] = [
   {
     id: 'course-seo-and-growth',
     slug: 'seo-and-growth',
-    title: 'SEO and Growth',
+    title: 'Digital Marketing',
     shortDescription:
       'Learn practical SEO and analytics skills to improve visibility, content and conversions.',
     overview:
@@ -363,9 +363,9 @@ export const courseCatalog: Course[] = [
       'Improve visibility and conversion decisions',
     ],
     icon: Search,
-    metaTitle: 'SEO and Growth Course | codit',
+    metaTitle: 'Digital Marketing Course | codit',
     metaDescription:
-      'Learn SEO and Growth with keyword research, technical SEO, analytics, content strategy and practical projects at codit.',
+      'Learn Digital Marketing with keyword research, technical SEO, analytics, content strategy and practical projects at codit.',
   },
   {
     id: 'course-data-science-and-ai',
