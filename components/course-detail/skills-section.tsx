@@ -1,5 +1,6 @@
 import type { Course } from '@/lib/course-data'
 import { CheckCircle2 } from 'lucide-react'
+import { Container } from '@/components/ui/container'
 
 type SkillsSectionProps = {
   course: Course
@@ -8,7 +9,7 @@ type SkillsSectionProps = {
 export function SkillsSection({ course }: SkillsSectionProps) {
   return (
     <section className="bg-[#0F172A] px-4 py-10 text-white sm:px-6 sm:py-12 lg:px-8">
-      <div className="mx-auto max-w-[1200px]">
+      <Container>
         <div className="grid gap-5 lg:grid-cols-2">
           <article className="rounded-2xl border border-white/[0.09] bg-[#111827] p-5 sm:p-6">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#df7a0f]">Skills and outcomes</p>
@@ -35,7 +36,7 @@ export function SkillsSection({ course }: SkillsSectionProps) {
             </ul>
           </article>
         </div>
-      </div>
+      </Container>
     </section>
   )
 }

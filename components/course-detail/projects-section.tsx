@@ -1,6 +1,7 @@
 import type { Course } from '@/lib/course-data'
 import { Braces, CheckCircle2 } from 'lucide-react'
 import { getProjectTechnologies } from './course-presentation'
+import { Container } from '@/components/ui/container'
 
 type ProjectsSectionProps = {
   course: Course
@@ -9,7 +10,7 @@ type ProjectsSectionProps = {
 export function ProjectsSection({ course }: ProjectsSectionProps) {
   return (
     <section className="bg-[#0B1120] px-4 py-10 text-white sm:px-6 sm:py-12 lg:px-8">
-      <div className="mx-auto max-w-[1200px]">
+      <Container>
         <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#df7a0f]">
           Projects You&apos;ll Build
         </p>
@@ -46,7 +47,7 @@ export function ProjectsSection({ course }: ProjectsSectionProps) {
             </article>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   )
 }

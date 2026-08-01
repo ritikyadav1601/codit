@@ -1,6 +1,7 @@
 type TechnologyStackProps = {
   technologies: string[]
 }
+import { Container } from '@/components/ui/container'
 
 export function TechnologyStack({ technologies }: TechnologyStackProps) {
   const icons: Record<TechnologyGroup['name'], typeof Code2> = {
@@ -14,7 +15,7 @@ export function TechnologyStack({ technologies }: TechnologyStackProps) {
 
   return (
     <section className="bg-[#0B1120] px-4 py-10 text-white sm:px-6 sm:py-12 lg:px-8">
-      <div className="mx-auto max-w-[1200px]">
+      <Container>
         <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#df7a0f]">
           Technology Stack
         </p>
@@ -43,7 +44,7 @@ export function TechnologyStack({ technologies }: TechnologyStackProps) {
             )
           })}
         </div>
-      </div>
+      </Container>
     </section>
   )
 }

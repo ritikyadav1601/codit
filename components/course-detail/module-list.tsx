@@ -1,11 +1,12 @@
 type ModuleListProps = {
   modules: string[]
 }
+import { Container } from '@/components/ui/container'
 
 export function ModuleList({ modules }: ModuleListProps) {
   return (
     <section id="curriculum" className="scroll-mt-24 bg-[#0F172A] px-4 py-10 text-white sm:px-6 sm:py-12 lg:px-8">
-      <div className="mx-auto max-w-[1200px]">
+      <Container>
         <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#df7a0f]">
           Learning Modules
         </p>
@@ -39,7 +40,7 @@ export function ModuleList({ modules }: ModuleListProps) {
             </details>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   )
 }

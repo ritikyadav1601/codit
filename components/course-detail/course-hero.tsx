@@ -1,6 +1,8 @@
 import type { Course } from '@/lib/course-data'
 import { ArrowRight, BookOpenCheck, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
+import Image from 'next/image'
+import { Container } from '@/components/ui/container'
 import {
   siCss,
   siExpress,
@@ -67,7 +69,7 @@ export function CourseHero({ course }: CourseHeroProps) {
   return (
     <section className="relative overflow-hidden bg-[#0B1120] px-4 pb-10 pt-8 text-white sm:px-6 sm:pb-12 sm:pt-10 lg:px-8">
       <div className="pointer-events-none absolute right-0 top-0 size-80 rounded-full bg-[#df7a0f]/6 blur-3xl" />
-      <div className="mx-auto max-w-300">
+      <Container>
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2 text-sm text-slate-400">
             <li>
@@ -112,6 +114,7 @@ export function CourseHero({ course }: CourseHeroProps) {
           </div>
 
           <aside className={`${styles.visualPanel} rounded-2xl border border-white/10 bg-[#111827]/90 shadow-2xl shadow-black/20`} aria-label={`${course.title} technology toolkit`}>
+            <Image src={course.image} alt={`${course.title} course preview`} fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover opacity-20" />
             <div className={styles.grid} aria-hidden="true" />
             <div className={styles.glow} aria-hidden="true" />
             <p className={styles.eyebrow}>Course toolkit</p>
@@ -138,7 +141,7 @@ export function CourseHero({ course }: CourseHeroProps) {
             </div>
           </aside>
         </div>
-      </div>
+      </Container>
     </section>
   )
 }

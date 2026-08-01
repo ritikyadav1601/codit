@@ -7,6 +7,7 @@ import {
 } from '@/components/social-icons'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import Link from 'next/link'
+import { Container } from '@/components/ui/container'
 
 const SOCIAL_URL_PLACEHOLDERS = {
   instagram: 'https://www.instagram.com/codit.learn/',
@@ -78,8 +79,8 @@ function FooterLink({ href, label }: { href: string; label: string }) {
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#0B1120] text-white">
-      <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+    <footer className="border-t border-black/10 text-black">
+      <Container className="py-10 sm:py-12">
         <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1fr_1.15fr] lg:gap-8">
           <div>
             <Link
@@ -103,7 +104,7 @@ export function Footer() {
                   aria-label={label}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex size-10 items-center justify-center rounded-md border border-white/10 text-[#df7a0f] transition-colors hover:border-[#df7a0f]/60 hover:bg-[#df7a0f]/10 hover:text-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]"
+                  className="inline-flex size-10 items-center justify-center rounded-md border border-black/10 text-[#df7a0f] transition-colors hover:border-[#df7a0f]/60 hover:bg-[#df7a0f]/10 hover:text-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]"
                 >
                   <Icon className="size-4" />
                 </a>
@@ -112,7 +113,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-white">
+            <h2 className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-black">
               Quick Links
             </h2>
             <ul className="mt-4 grid gap-2">
@@ -123,7 +124,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-white">
+            <h2 className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-black">
               Popular Courses
             </h2>
             <ul className="mt-4 grid gap-2">
@@ -134,7 +135,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-white">
+            <h2 className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-black">
               Contact
             </h2>
             <ul className="mt-4 grid gap-4 text-sm leading-6 text-slate-400">
@@ -169,12 +170,12 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-9 border-t border-white/10 pt-5">
+        <div className="mt-9 border-t border-black/10 pt-5">
           <p className="text-sm text-slate-500">
             © 2026 codit. All rights reserved.
           </p>
         </div>
-      </div>
+      </Container>
     </footer>
   )
 }

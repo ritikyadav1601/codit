@@ -1,182 +1,179 @@
 import Image from 'next/image'
-import {
-  ArrowRight,
-  BookOpenCheck,
-  Code2,
-  MonitorCheck,
-  UserRoundCheck,
-} from 'lucide-react'
 import Link from 'next/link'
+import SectionTag from './ui/section-tag'
 
-const trustPoints = [
-  { icon: BookOpenCheck, label: 'Project-Based Learning' },
-  { icon: Code2, label: 'Industry-Relevant Skills' },
-  { icon: UserRoundCheck, label: 'Mentor Guidance' },
+const technologies = [
+  { name: 'JavaScript', icon: '/figma/javascript.svg', rotate: 'rotate-1' },
+  { name: 'TypeScript', icon: '/figma/typescript.svg', rotate: 'rotate-[4deg]' },
+  { name: 'Next.js', icon: '/figma/nextjs.svg', rotate: '-rotate-[4deg]' },
+  { name: 'MongoDB', icon: '/figma/mongodb.svg', rotate: 'rotate-2' },
+  { name: 'Git', icon: '/figma/git.svg', rotate: 'rotate-0' },
+  { name: 'Figma', icon: '/figma/figma.svg', rotate: '-rotate-[6deg]' },
+  { name: 'HTML', icon: '/figma/html.svg', rotate: 'rotate-[7deg]' },
+  { name: 'CSS3', icon: '/figma/css3.svg', rotate: '-rotate-[5deg]' },
+  { name: 'React', icon: '/figma/react.svg', rotate: 'rotate-0' },
+  { name: 'Node.js', icon: '/figma/nodejs.svg', rotate: 'rotate-[7deg]' },
+  { name: 'Python', icon: '/figma/python.svg', rotate: '-rotate-[6deg]' },
+  { name: 'GitHub', icon: '/figma/github.svg', rotate: 'rotate-1' },
 ]
+
+const firstTechnologyRow = technologies.slice(0, 6)
+const secondTechnologyRow = technologies.slice(6)
+
+type TechnologyPillProps = (typeof technologies)[number]
+
+function TechnologyPill({ name, icon, rotate }: TechnologyPillProps) {
+  return (
+    <li className={`technology-pill flex h-10 shrink-0 items-center gap-2 rounded-full border border-black/10 bg-white px-3.5 font-heading text-xs text-black sm:h-11 sm:px-4 sm:text-sm lg:h-12 lg:px-5 lg:text-base min-[1100px]:text-xl ${rotate}`}>
+      <Image src={icon} alt="" width={32} height={32} className="size-5 object-contain sm:size-6 lg:size-7" />
+      <span>{name}</span>
+    </li>
+  )
+}
+
+function TechnologyGroup({ items, duplicate = false }: { items: typeof technologies; duplicate?: boolean }) {
+  return (
+    <ul className="technology-group flex shrink-0 items-center gap-2.5 sm:gap-3 lg:gap-4" aria-label={duplicate ? undefined : 'Technologies taught at Codit'} aria-hidden={duplicate || undefined}>
+      {items.map((technology) => <TechnologyPill key={technology.name} {...technology} />)}
+    </ul>
+  )
+}
 
 export function Hero() {
   return (
-    <section
-      id="home"
-      className="relative isolate -mt-16.25 scroll-mt-24 overflow-hidden bg-[#0B1120] text-white"
-    >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        <div className="codit-hero-grid absolute -inset-20 opacity-[0.035]" />
-        <div className="codit-hero-glow codit-hero-glow-primary absolute -left-48 top-20 h-96 w-96 rounded-full blur-3xl" />
-        <div className="codit-hero-glow codit-hero-glow-secondary absolute -bottom-48 -right-40 h-112 w-md rounded-full blur-3xl" />
+    <section id="home" className="relative isolate overflow-hidden bg-white text-[#0b1120]">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-96 -top-80 -z-10 size-232 rounded-full bg-[radial-gradient(circle,rgba(223,122,15,0.17)_0%,rgba(223,122,15,0.08)_32%,rgba(223,122,15,0.025)_52%,transparent_72%)] blur-2xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-108 -left-120 -z-10 h-240 w-280 rounded-full bg-[radial-gradient(ellipse,rgba(223,122,15,0.12)_0%,rgba(223,122,15,0.05)_38%,rgba(223,122,15,0.015)_58%,transparent_74%)] blur-2xl" />
+
+      <div className="pointer-events-none absolute left-[clamp(1.5rem,6.5vw,6.75rem)] top-14.5 hidden h-68.75 w-77.5 items-center justify-center xl:flex">
+        <div className="relative h-47.5 w-63.5 rotate-[-22deg] overflow-hidden rounded-[20px] opacity-75">
+          <Image src="/figma/hero-left.png" alt="" fill priority className="object-cover saturate-[0.9]" />
+          <span className="absolute inset-0 bg-linear-to-b from-transparent from-39% to-white" />
+        </div>
+      </div>
+      <div className="pointer-events-none absolute right-[clamp(-1.5rem,1.5vw,1.5rem)] top-62.5 hidden h-88.25 w-94.5 items-center justify-center xl:flex">
+        <div className="relative h-57 w-76 rotate-31 overflow-hidden rounded-[20px] opacity-90">
+          <Image src="/figma/hero-right.png" alt="" fill priority className="object-cover" />
+          <span className="absolute inset-0 bg-linear-to-l from-transparent from-64% to-white" />
+        </div>
+      </div>
+      <Image src="/figma/star.svg" alt="" width={70} height={70} className="pointer-events-none absolute right-[21%] top-24 hidden size-16 rotate-30 opacity-70 xl:block" />
+      <Image src="/figma/star.svg" alt="" width={70} height={70} className="pointer-events-none absolute left-[12%] top-111.25 hidden size-16 rotate-30 opacity-65 xl:block" />
+
+      <div className="mx-auto flex w-full max-w-230 flex-col items-center px-5 pb-20 pt-19 text-center sm:px-8 sm:pt-24">
+        <div className="flex w-full flex-col items-center">
+          <SectionTag title="Practical IT Training" />
+          <h1 className="mt-7 max-w-212.5 bg-[linear-gradient(113deg,transparent_84%,#df7a0f_99%),linear-gradient(90deg,#0b1120,#0b1120)] bg-clip-text font-heading text-[clamp(2.35rem,5vw,4rem)] font-extrabold leading-[1.09] tracking-tight text-transparent text-balance">
+            <span className="xl:block">Build Real Skills for a</span>{' '}
+            <span className="xl:block">Career in Technology</span>
+          </h1>
+          <p className="mt-6 max-w-180 font-heading text-sm leading-6 text-black/70 sm:text-base">
+            Learn through practical classes, real projects and mentor guidance that prepare you for web, app, design, SEO, data and AI career paths.
+          </p>
+        </div>
+        <Link href="/contact" className="mt-9 inline-flex min-h-12 items-center justify-center rounded-lg bg-[#df7a0f] px-9.25 py-3 font-heading text-base font-semibold text-white shadow-[0_0_32px_rgba(223,122,15,0.4)] transition-colors hover:bg-[#c96d0d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2">
+          Book Free Demo
+        </Link>
       </div>
 
-      <div className="relative z-10 mx-auto grid min-h-[calc(100vh-1px)] max-w-300 items-center gap-10 px-4 pb-12 pt-28 sm:px-6 sm:pb-14 sm:pt-30 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:px-8 lg:pb-16 lg:pt-24">
-        <div className="max-w-2xl">
-          <p className="inline-flex rounded-md border border-[#df7a0f]/35 bg-[#df7a0f]/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#df7a0f]">
-            Practical IT Training
-          </p>
-
-          <h1 className="mt-5 font-heading text-4xl font-extrabold leading-[1.08] text-white text-balance sm:text-5xl lg:text-[3.25rem]">
-            Build Real Skills for a Career in Technology.
-          </h1>
-
-          <p className="mt-5 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">
-            Learn through practical classes, real projects and mentor guidance
-            that prepare you for web, app, design, SEO, data and AI career
-            paths.
-          </p>
-
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Link
-              href="#courses"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#df7a0f] px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#df7a0f]/25 transition-colors hover:bg-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]"
-            >
-              Explore Courses
-              <ArrowRight className="size-4" />
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex min-h-11 items-center justify-center rounded-md border border-white/20 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:border-[#df7a0f] hover:bg-white/5 hover:text-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]"
-            >
-              Book Free Demo
-            </Link>
-          </div>
-
-          <ul className="mt-7 grid gap-3 sm:grid-cols-3">
-            {trustPoints.map(({ icon: Icon, label }) => (
-              <li
-                key={label}
-                className="flex min-h-14 items-center gap-3 rounded-md border border-white/10 bg-white/4 px-3 py-2.5"
-              >
-                <Icon className="size-4 shrink-0 text-[#df7a0f]" />
-                <span className="text-sm font-semibold leading-snug text-slate-200">
-                  {label}
-                </span>
-              </li>
-            ))}
-          </ul>
+      <div className="technology-marquee inset-x-0 overflow-hidden lg:hidden" aria-label="Technology stack">
+        <div className="technology-track technology-track-forward mb-3 flex w-max gap-2.5 sm:gap-3 lg:gap-4">
+          <TechnologyGroup items={firstTechnologyRow} />
+          <TechnologyGroup items={firstTechnologyRow} duplicate />
         </div>
-
-        <div className="relative mx-auto w-full max-w-125 lg:mr-0">
-          <div
-            aria-hidden="true"
-            className="absolute -inset-3 rounded-2xl border border-[#df7a0f]/25 bg-[#df7a0f]/10 blur-xl"
-          />
-          <div className="relative overflow-hidden rounded-xl border border-[#df7a0f]/25 bg-[#111827] shadow-2xl shadow-black/30">
-            <div className="relative aspect-4/3 w-full">
-              <Image
-                src="/images/hero-coding.png"
-                alt="A student learning to code on a laptop in a modern tech classroom"
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 500px"
-              />
-            </div>
-          </div>
-
-          <div className="absolute bottom-4 left-4 right-4 rounded-lg border border-white/10 bg-[#0B1120]/90 p-4 text-white shadow-xl backdrop-blur">
-            <div className="flex items-center gap-3">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-[#df7a0f] text-white">
-                <MonitorCheck className="size-5" />
-              </span>
-              <p className="text-sm font-bold leading-snug">
-                Learn by building real projects
-              </p>
-            </div>
-          </div>
+        <div className="technology-track technology-track-reverse flex w-max gap-2.5 sm:gap-3 lg:gap-4">
+          <TechnologyGroup items={secondTechnologyRow} />
+          <TechnologyGroup items={secondTechnologyRow} duplicate />
         </div>
+      </div>
+
+      <div className="mx-auto hidden h-42.5 w-full max-w-275 flex-col justify-center px-5 lg:flex" aria-label="Technologies taught at Codit">
+        <ul className="flex items-center gap-1 pl-[8%]">
+          {firstTechnologyRow.slice(0, 5).map((technology) => <TechnologyPill key={technology.name} {...technology} />)}
+        </ul>
+        <ul className="mt-0 flex items-center gap-1">
+          {[firstTechnologyRow[5], ...secondTechnologyRow].map((technology) => <TechnologyPill key={technology.name} {...technology} />)}
+        </ul>
       </div>
 
       <style>{`
-        .codit-hero-grid {
-          background-image:
-            linear-gradient(rgba(255, 255, 255, 0.7) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255, 255, 255, 0.7) 1px, transparent 1px);
-          background-size: 56px 56px;
-          transform: translate3d(0, 0, 0);
-          animation: codit-hero-grid-drift 34s linear infinite;
+        .technology-marquee {
+          -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+          mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+        }
+
+        .technology-track {
           will-change: transform;
         }
 
-        .codit-hero-glow {
-          background: radial-gradient(
-            circle,
-            rgba(223, 122, 15, 0.16) 0%,
-            rgba(223, 122, 15, 0.06) 36%,
-            transparent 70%
-          );
-          opacity: 0.68;
-          transform: translate3d(0, 0, 0);
-          will-change: transform;
+        .technology-track-forward {
+          animation: technology-marquee-forward 28s linear infinite;
+          transform: translateX(calc(-50% - 0.3125rem));
         }
 
-        .codit-hero-glow-primary {
-          animation: codit-hero-glow-primary 32s ease-in-out infinite;
+        .technology-track-reverse {
+          animation: technology-marquee-reverse 30s linear infinite;
         }
 
-        .codit-hero-glow-secondary {
-          animation: codit-hero-glow-secondary 38s ease-in-out infinite;
+        .technology-marquee:hover .technology-track {
+          animation-play-state: paused;
         }
 
-        @keyframes codit-hero-grid-drift {
-          from {
-            transform: translate3d(0, 0, 0);
-          }
-
-          to {
-            transform: translate3d(56px, 56px, 0);
-          }
+        .technology-pill {
+          transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
         }
 
-        @keyframes codit-hero-glow-primary {
-          0%,
-          100% {
-            transform: translate3d(0, 0, 0) scale(1);
-          }
-
-          50% {
-            transform: translate3d(5rem, 2rem, 0) scale(1.08);
-          }
+        .technology-pill:hover {
+          transform: translateY(-4px) scale(1.03);
+          border-color: rgba(223, 122, 15, 0.45);
+          box-shadow: 0 8px 20px rgba(223, 122, 15, 0.14);
         }
 
-        @keyframes codit-hero-glow-secondary {
-          0%,
-          100% {
-            transform: translate3d(0, 0, 0) scale(1);
-          }
+        @keyframes technology-marquee-forward {
+          from { transform: translateX(calc(-50% - 0.3125rem)); }
+          to { transform: translateX(0); }
+        }
 
-          50% {
-            transform: translate3d(-4rem, -2.5rem, 0) scale(1.06);
+        @keyframes technology-marquee-reverse {
+          from { transform: translateX(0); }
+          to { transform: translateX(calc(-50% - 0.3125rem)); }
+        }
+
+        @media (min-width: 640px) {
+          .technology-track-forward { transform: translateX(calc(-50% - 0.375rem)); }
+          @keyframes technology-marquee-forward {
+            from { transform: translateX(calc(-50% - 0.375rem)); }
+            to { transform: translateX(0); }
+          }
+          @keyframes technology-marquee-reverse {
+            from { transform: translateX(0); }
+            to { transform: translateX(calc(-50% - 0.375rem)); }
           }
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .codit-hero-grid,
-          .codit-hero-glow-primary,
-          .codit-hero-glow-secondary {
-            animation: none;
+          .technology-marquee {
+            -webkit-mask-image: none;
+            mask-image: none;
+            padding-inline: 1rem;
           }
 
-          .codit-hero-grid,
-          .codit-hero-glow {
-            will-change: auto;
+          .technology-track {
+            animation: none;
+            transform: none;
+            width: 100%;
+            justify-content: center;
+          }
+
+          .technology-group {
+            width: 100%;
+            flex-shrink: 1;
+            flex-wrap: wrap;
+            justify-content: center;
+          }
+
+          .technology-group[aria-hidden='true'] {
+            display: none;
           }
         }
       `}</style>

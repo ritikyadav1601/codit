@@ -58,7 +58,7 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
   }
 
   return (
-    <main className="bg-[#0B1120] text-white">
+    <main className="bg-navy text-white">
       <JsonLd
         data={{
           '@context': 'https://schema.org',

@@ -1,6 +1,7 @@
 type CourseOverviewProps = {
   overview: string
 }
+import { Container } from '@/components/ui/container'
 
 export function CourseOverview({ overview }: CourseOverviewProps) {
   const learningPoints = [
@@ -11,7 +12,7 @@ export function CourseOverview({ overview }: CourseOverviewProps) {
 
   return (
     <section className="bg-[#0F172A] px-4 py-10 text-white sm:px-6 sm:py-12 lg:px-8">
-      <div className="mx-auto grid max-w-[1200px] gap-7 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-10">
+      <Container className="grid gap-7 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-10">
         <div className="max-w-xl">
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#df7a0f]">
             Course Overview
@@ -36,7 +37,7 @@ export function CourseOverview({ overview }: CourseOverviewProps) {
             </article>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   )
 }

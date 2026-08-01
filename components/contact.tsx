@@ -17,6 +17,8 @@ import {
 import emailjs from '@emailjs/browser'
 import Link from 'next/link'
 import { type FormEvent, useEffect, useState } from 'react'
+import { Container } from '@/components/ui/container'
+import { IconBox } from '@/components/ui/icon-box'
 
 type FormValues = {
   fullName: string
@@ -238,7 +240,7 @@ export function Contact({ initialCourseSlug }: ContactProps) {
       id="contact"
       className="scroll-mt-24 bg-[#0B1120] py-12 text-white sm:py-14 lg:py-16"
     >
-      <div className="mx-auto max-w-300 px-4 sm:px-6 lg:px-8">
+      <Container>
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
           <aside className="rounded-2xl border border-[#2A3242] bg-[#111827] p-6 shadow-xl shadow-black/15 sm:p-7 lg:p-8">
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#df7a0f]">
@@ -276,9 +278,9 @@ export function Contact({ initialCourseSlug }: ContactProps) {
             <ul className="space-y-5">
               {details.map(({ icon: Icon, label, value, href }) => (
                 <li key={label} className="flex items-start gap-4">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#df7a0f]/12 text-[#df7a0f] ring-1 ring-[#df7a0f]/20">
+                  <IconBox className="size-10">
                     <Icon className="size-5" />
-                  </span>
+                  </IconBox>
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">
                       {label}
@@ -466,7 +468,7 @@ export function Contact({ initialCourseSlug }: ContactProps) {
             </button>
           </form>
         </div>
-      </div>
+      </Container>
     </section>
   )
 }

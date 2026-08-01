@@ -1,36 +1,15 @@
-import { cn } from '@/lib/utils'
 import Image from 'next/image'
+import { cn } from '@/lib/utils'
 
-type LogoProps = {
-  /** "light" for use on dark/navy backgrounds, "dark" for light backgrounds */
-  variant?: 'light' | 'dark'
-  withTagline?: boolean
-  className?: string
-}
+type LogoProps = { className?: string; variant?: 'light' | 'dark'; withTagline?: boolean }
 
-export function Logo({
-  variant = 'dark',
-  withTagline = false,
-  className,
-}: LogoProps) {
-  const codColor = variant === 'light' ? 'text-navy-foreground' : 'text-navy'
-
+export function Logo({ className }: LogoProps) {
   return (
-    <div className={cn('inline-flex flex-col leading-none', className)}>
-    <Image src="/images/logo.png" alt="Codit Logo" width={100} height={40} />
-      {withTagline && (
-        <span
-          className={cn(
-            'mt-1 text-[10px] font-medium uppercase tracking-[0.18em]',
-            variant === 'light'
-              ? 'text-navy-foreground/70'
-              : 'text-muted-foreground',
-          )}
-        >
-          Start Your Digital Journey
-        </span>
-      )}
-      <span className="sr-only">Codit - Start Your Digital Journey</span>
-    </div>
+    <span className={cn('relative inline-flex h-10.5 w-22.75 items-center font-heading text-[30px] font-bold leading-none text-[#0b1120] sm:h-12.5 sm:w-26 sm:text-[34px]', className)}>
+      <span>Cod</span>
+      <Image src="/figma/logo-code.svg" alt="" width={14} height={14} className="absolute left-7.5 top-4.5 size-2.75 sm:left-8.5 sm:top-5.25 sm:size-3" />
+      <span className="ml-1 text-[#df7a0f]">it</span>
+      <span className="sr-only">Codit</span>
+    </span>
   )
 }
