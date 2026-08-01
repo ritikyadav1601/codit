@@ -41,8 +41,8 @@ export function Courses() {
               const Icon = course.icon
               return (
                 <SwiperSlide key={course.slug}>
-                  <article className="grid items-center gap-8 lg:grid-cols-[500px_minmax(0,1fr)] lg:gap-[74px]">
-                    <div className="relative mx-auto flex aspect-square w-full max-w-[500px] items-center justify-center overflow-hidden rounded-[30px] bg-[#f6f5f8] sm:rounded-[40px]">
+                  <article className="grid items-center gap-8 lg:grid-cols-[500px_minmax(0,1fr)] lg:gap-18.5">
+                    <div className="relative mx-auto flex aspect-square w-full max-w-125 items-center justify-center overflow-hidden rounded-[30px] bg-[#f6f5f8] sm:rounded-[40px]">
                       {index === 0 ? (
                         <Image src="/figma/course-frontend.png" alt="Frontend development workspace illustration" fill priority sizes="(max-width: 1024px) 90vw, 500px" className="object-cover" />
                       ) : (
@@ -52,7 +52,7 @@ export function Courses() {
                         </>
                       )}
                     </div>
-                    <div className="flex max-w-[566px] flex-col items-start justify-center">
+                    <div className="flex max-w-141.5 flex-col items-start justify-center">
                       <h3 className="font-heading text-[clamp(1.75rem,3vw,2rem)] font-bold leading-[1.35] text-navy">{course.title}</h3>
                       <p className="mt-2 text-sm leading-6 text-black/65 sm:text-base">{course.shortDescription}</p>
                       <div className="mt-4 flex flex-wrap gap-2.5">{course.technologies.slice(0, 4).map((item) => <TechnologyPill key={item} label={item} />)}</div>
@@ -66,7 +66,7 @@ export function Courses() {
 
           <div className="mt-8 flex items-center justify-center gap-5">
             <button type="button" className="courses-prev flex size-11 items-center justify-center rounded-full border border-brand bg-white text-brand transition-all duration-250 hover:-translate-y-0.5 hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand" aria-label="Previous course"><ArrowLeft className="size-5" /></button>
-            <div className="courses-pagination !static !flex !w-auto items-center gap-2" />
+            <div className="courses-pagination static! flex! w-auto items-center gap-2" />
             <button type="button" className="courses-next flex size-11 items-center justify-center rounded-full border border-brand bg-white text-brand transition-all duration-250 hover:-translate-y-0.5 hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand" aria-label="Next course"><ArrowRight className="size-5" /></button>
           </div>
         </div>

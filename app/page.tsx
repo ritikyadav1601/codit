@@ -3,6 +3,7 @@ import { About } from '@/components/about'
 import { WhyChooseUs } from '@/components/why-choose-us'
 import { Courses } from '@/components/courses'
 import { HomeContactCta } from '@/components/home-contact-cta'
+import { Testimonials } from '@/components/testimonials'
 
 export default function Page() {
   return (
@@ -11,6 +12,7 @@ export default function Page() {
       <About />
       <WhyChooseUs />
       <Courses />
+      <Testimonials />
       <HomeContactCta />
     </main>
   )
