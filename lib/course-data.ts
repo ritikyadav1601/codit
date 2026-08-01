@@ -224,6 +224,7 @@ export const courseCatalog: Course[] = [
     technologies: [
       'React Native',
       'Flutter',
+      'Dart',
       'JavaScript',
       'TypeScript',
       'API integration',

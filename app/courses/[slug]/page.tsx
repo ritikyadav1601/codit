@@ -8,6 +8,8 @@ import { ProjectsSection } from '@/components/course-detail/projects-section'
 import { SkillsSection } from '@/components/course-detail/skills-section'
 import { TechnologyStack } from '@/components/course-detail/technology-stack'
 import { courseCatalog, getCourseBySlug } from '@/lib/course-data'
+import { JsonLd } from '@/components/json-ld'
+import { siteConfig } from '@/lib/site-config'
 
 type CoursePageProps = {
   params: Promise<{
@@ -29,13 +31,21 @@ export async function generateMetadata({
 
   if (!course) {
     return {
-      title: 'Course Not Found | codit',
+      title: 'Course Not Found',
+      robots: { index: false, follow: false },
     }
   }
 
   return {
-    title: course.metaTitle,
+    title: course.title + ' Course',
     description: course.metaDescription,
+    alternates: { canonical: `/courses/${course.slug}` },
+    openGraph: {
+      type: 'website',
+      url: `/courses/${course.slug}`,
+      title: course.metaTitle,
+      description: course.metaDescription,
+    },
   }
 }
 
@@ -49,6 +59,27 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
 
   return (
     <main className="bg-[#0B1120] text-white">
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Course',
+          name: course.title,
+          description: course.overview,
+          url: `${siteConfig.url}/courses/${course.slug}`,
+          provider: {
+            '@type': 'EducationalOrganization',
+            '@id': `${siteConfig.url}/#organization`,
+            name: siteConfig.name,
+            sameAs: siteConfig.url,
+          },
+          teaches: course.outcomes,
+          syllabusSections: course.modules.map((module) => ({
+            '@type': 'Syllabus',
+            name: module,
+          })),
+          inLanguage: 'en-IN',
+        }}
+      />
       <CourseHero course={course} />
       <CourseOverview overview={course.overview} />
       <TechnologyStack technologies={course.technologies} />

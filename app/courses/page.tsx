@@ -2,16 +2,37 @@ import type { Metadata } from 'next'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { courseCatalog } from '@/lib/course-data'
 import Link from 'next/link'
+import { JsonLd } from '@/components/json-ld'
+import { siteConfig } from '@/lib/site-config'
 
 export const metadata: Metadata = {
-  title: 'Courses | Codit',
+  title: 'Technology Courses',
   description:
     'Explore Codit courses in frontend, backend, full stack, app development, UI/UX, SEO, data science and AI.',
+  alternates: { canonical: '/courses' },
+  openGraph: {
+    url: '/courses',
+    title: 'Technology Courses | Codit',
+    description: 'Explore practical, project-based technology courses at Codit in Hisar.',
+  },
 }
 
 export default function CoursesPage() {
   return (
     <main className="bg-[#0F172A] text-white">
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Codit Technology Courses',
+          itemListElement: courseCatalog.map((course, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: course.title,
+            url: `${siteConfig.url}/courses/${course.slug}`,
+          })),
+        }}
+      />
       <section className="px-4 pb-10 pt-10 sm:px-6 sm:pb-12 sm:pt-12 lg:px-8">
         <div className="mx-auto max-w-300">
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#df7a0f]">

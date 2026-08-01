@@ -2,9 +2,15 @@ import type { Metadata } from 'next'
 import { Contact } from '@/components/contact'
 
 export const metadata: Metadata = {
-  title: 'Contact Us | Codit',
+  title: 'Contact Us',
   description:
     'Contact Codit to book a free demo, ask about courses, and choose the right learning mode.',
+  alternates: { canonical: '/contact' },
+  openGraph: {
+    url: '/contact',
+    title: 'Contact Codit | Book a Free Course Demo',
+    description: 'Contact Codit in Hisar for course guidance, batch details and a free demo.',
+  },
 }
 
 type ContactPageProps = {
