@@ -6,6 +6,7 @@ import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
 import { JsonLd } from '@/components/json-ld'
 import { siteConfig } from '@/lib/site-config'
+import { SchedulePopup } from '@/components/schedule-popup'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -114,6 +115,7 @@ export default function RootLayout({
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
         <Footer />
+        <SchedulePopup />
       </body>
     </html>
   )

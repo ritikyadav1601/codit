@@ -80,27 +80,52 @@
   --brand-foreground: #0b1b3b;
 
   --radius: 0.75rem;
+  --container-width: 71.25rem;
+  --section-space-mobile: 3.5rem;
+  --section-space-tablet: 4.5rem;
+  --section-space-desktop: 6.5rem;
+  --shadow-card: 0 18px 48px rgba(11, 17, 32, 0.09);
+  --shadow-brand: 0 12px 32px rgba(223, 122, 15, 0.24);
+  --transition-fast: 220ms ease;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
   }
+
   body {
     @apply bg-background text-foreground font-sans;
     overflow-x: clip;
   }
+
   ::selection {
     @apply bg-brand text-brand-foreground;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -2,7 +2,6 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { Container } from './container'
 import { buttonVariants } from './button'
-import { cn } from '@/lib/utils'
 
 type Props = { eyebrow?: string; title: string; description: string; primaryHref: string; primaryLabel: string; secondaryHref?: string; secondaryLabel?: string }
 

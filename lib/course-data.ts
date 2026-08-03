@@ -50,6 +50,8 @@ export type Course = {
   metaTitle: string
   metaDescription: string
   image: string
+  imageAlt?: string
+  floatingIcons?: string[]
 }
 
 export const courseCatalog: Course[] = [
@@ -376,7 +378,7 @@ export const courseCatalog: Course[] = [
   },
   {
     id: 'course-data-science-and-ai',
-    image: '/images/frontend.png',
+    image: '/images/data-science-and-ai.png',
     slug: 'data-science-and-ai',
     title: 'Data Science and AI',
     shortDescription:

@@ -130,7 +130,7 @@ export function CourseHero({ course }: CourseHeroProps) {
                       <path d={brandIcon.path} />
                     </svg>
                   ) : localBrandIcon ? (
-                    <img className={styles.brandMark} src={localBrandIcon} alt={`${name} logo`} />
+                    <Image className={styles.brandMark} src={localBrandIcon} alt={`${name} logo`} width={24} height={24} />
                   ) : (
                     <TechnologyIcon aria-hidden="true" />
                   )}

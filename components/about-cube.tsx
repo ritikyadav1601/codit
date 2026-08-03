@@ -1,11 +1,8 @@
 'use client'
 
-import { RoundedBox } from '@react-three/drei'
+import { Edges, RoundedBox } from '@react-three/drei'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import * as THREE from 'three'
 
 const outcomes = [
@@ -39,22 +36,21 @@ function drawIcon(context: CanvasRenderingContext2D, icon: string) {
 }
 
 function useOutcomeTextures() {
-  const textures = useRef<THREE.CanvasTexture[]>([])
-  if (textures.current.length === 0 && typeof document !== 'undefined') {
-    textures.current = outcomes.map((outcome) => {
+  const [textures] = useState(() => outcomes.map((outcome) => {
       const canvas = document.createElement('canvas'); canvas.width = 512; canvas.height = 512
-      const context = canvas.getContext('2d')!; context.fillStyle = '#0b1120'; context.fillRect(0, 0, 512, 512)
-      const gradient = context.createRadialGradient(80, 70, 0, 80, 70, 260); gradient.addColorStop(0, 'rgba(223,122,15,.14)'); gradient.addColorStop(1, 'rgba(223,122,15,0)'); context.fillStyle = gradient; context.fillRect(0, 0, 512, 512)
-      context.strokeStyle = 'rgba(255,255,255,.14)'; context.lineWidth = 2; context.strokeRect(1, 1, 510, 510)
+      const context = canvas.getContext('2d')!; context.fillStyle = '#160d1d'; context.fillRect(0, 0, 512, 512)
+      const plum = context.createRadialGradient(430, 360, 0, 390, 330, 330); plum.addColorStop(0, 'rgba(108,45,94,.34)'); plum.addColorStop(1, 'rgba(108,45,94,0)'); context.fillStyle = plum; context.fillRect(0, 0, 512, 512)
+      const gradient = context.createRadialGradient(80, 70, 0, 80, 70, 260); gradient.addColorStop(0, 'rgba(230,117,33,.2)'); gradient.addColorStop(1, 'rgba(230,117,33,0)'); context.fillStyle = gradient; context.fillRect(0, 0, 512, 512)
+      context.save(); context.shadowColor = 'rgba(241,92,31,.72)'; context.shadowBlur = 18; context.strokeStyle = 'rgba(238,93,34,.72)'; context.lineWidth = 4; context.strokeRect(4, 4, 504, 504); context.restore()
+      context.strokeStyle = 'rgba(255,205,177,.32)'; context.lineWidth = 1.5; context.strokeRect(7, 7, 498, 498)
       drawIcon(context, outcome.icon)
       context.fillStyle = '#ffffff'; context.font = '600 32px Arial'; context.fillText(outcome.title, 54, 294)
-      context.fillStyle = 'rgba(255,255,255,.58)'; context.font = '20px Arial'; context.fillText(outcome.phrase, 54, 338)
+      context.fillStyle = 'rgba(255,239,230,.64)'; context.font = '20px Arial'; context.fillText(outcome.phrase, 54, 338)
       context.fillStyle = '#df7a0f'; context.fillRect(54, 380, 52, 5)
       const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace; texture.needsUpdate = true; return texture
-    })
-  }
-  useEffect(() => () => textures.current.forEach((texture) => texture.dispose()), [])
-  return textures.current
+    }))
+  useEffect(() => () => textures.forEach((texture) => texture.dispose()), [textures])
+  return textures
 }
 
 function OutcomeCube({ faceIndex, reducedMotion, compact, hovered, pointer, onFaceChange }: { faceIndex: number; reducedMotion: boolean; compact: boolean; hovered: boolean; pointer: React.MutableRefObject<{ x: number; y: number }>; onFaceChange: (face: number) => void }) {
@@ -66,8 +62,10 @@ function OutcomeCube({ faceIndex, reducedMotion, compact, hovered, pointer, onFa
     cube.current.quaternion.slerp(target.current, 1 - Math.exp(-delta * 5.25))
     const amplitude = reducedMotion ? 0 : hovered ? .006 : .018
     const cursorStrength = compact ? .022 : .038
-    visual.current.rotation.x = THREE.MathUtils.damp(visual.current.rotation.x, pointer.current.y * -cursorStrength + Math.sin(state.clock.elapsedTime * .32) * amplitude, 3, delta)
-    visual.current.rotation.y = THREE.MathUtils.damp(visual.current.rotation.y, pointer.current.x * cursorStrength + Math.sin(state.clock.elapsedTime * .24) * amplitude * 1.35, 3, delta)
+    const presentationTiltX = compact ? .25 : .34
+    const presentationTiltY = compact ? -.34 : -.48
+    visual.current.rotation.x = THREE.MathUtils.damp(visual.current.rotation.x, presentationTiltX + pointer.current.y * -cursorStrength + Math.sin(state.clock.elapsedTime * .32) * amplitude, 3, delta)
+    visual.current.rotation.y = THREE.MathUtils.damp(visual.current.rotation.y, presentationTiltY + pointer.current.x * cursorStrength + Math.sin(state.clock.elapsedTime * .24) * amplitude * 1.35, 3, delta)
     visual.current.position.y = reducedMotion ? 0 : Math.sin(state.clock.elapsedTime * .42) * .025
   })
   const snap = () => {
@@ -78,20 +76,88 @@ function OutcomeCube({ faceIndex, reducedMotion, compact, hovered, pointer, onFa
     target.current.copy(orientations[closest]); onFaceChange(closest); velocity.current = { x: 0, y: 0 }
   }
   return <group ref={cube} scale={compact ? .9 : 1} onPointerDown={(event) => { event.stopPropagation(); if (reducedMotion) return; dragging.current = true; last.current = { x: event.clientX, y: event.clientY }; (event.target as Element).setPointerCapture?.(event.pointerId) }} onPointerMove={(event) => { if (!dragging.current || reducedMotion) return; const dx = THREE.MathUtils.clamp(event.clientX - last.current.x, -24, 24); const dy = THREE.MathUtils.clamp(event.clientY - last.current.y, -24, 24); velocity.current = { x: dx, y: dy }; last.current = { x: event.clientX, y: event.clientY }; target.current.premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(dy * .006, dx * .006, 0))) }} onPointerUp={snap} onPointerCancel={snap}>
-    <group ref={visual}><RoundedBox args={[2.6, 2.6, 2.6]} radius={.07} smoothness={4}><meshStandardMaterial color="#0b1120" roughness={.7} metalness={.12} /></RoundedBox>
-    {transforms.map((transform, index) => <mesh key={outcomes[index].title} position={transform.position} rotation={transform.rotation}><planeGeometry args={[2.43, 2.43]} /><meshStandardMaterial map={textures[index]} roughness={.72} /></mesh>)}</group>
+    <group ref={visual}><RoundedBox args={[2.6, 2.6, 2.6]} radius={.13} smoothness={7}><meshStandardMaterial color="#0d0812" roughness={.5} metalness={.3} /><Edges scale={1.004} threshold={12} color="#ff6a2f" /></RoundedBox>
+      {transforms.map((transform, index) => <mesh key={outcomes[index].title} position={transform.position} rotation={transform.rotation}><planeGeometry args={[2.32, 2.32]} /><meshStandardMaterial map={textures[index]} roughness={.64} /></mesh>)}</group>
   </group>
 }
 
 export default function AboutCube() {
-  const rootRef = useRef<HTMLDivElement>(null); const pointer = useRef({ x: 0, y: 0 }); const [faceIndex, setFaceIndex] = useState(0); const [hovered, setHovered] = useState(false); const [visible, setVisible] = useState(false); const [reducedMotion, setReducedMotion] = useState(false); const [compact, setCompact] = useState(false); const [webgl, setWebgl] = useState(true)
-  useEffect(() => { const motion = window.matchMedia('(prefers-reduced-motion: reduce)'); const tablet = window.matchMedia('(max-width: 1023px)'); const update = () => { setReducedMotion(motion.matches); setCompact(tablet.matches) }; update(); motion.addEventListener('change', update); tablet.addEventListener('change', update); try { const canvas = document.createElement('canvas'); setWebgl(Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'))) } catch { setWebgl(false) } return () => { motion.removeEventListener('change', update); tablet.removeEventListener('change', update) } }, [])
+  const rootRef = useRef<HTMLDivElement>(null); const pointer = useRef({ x: 0, y: 0 }); const [faceIndex, setFaceIndex] = useState(0); const [hovered, setHovered] = useState(false); const [visible, setVisible] = useState(true); const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches); const [compact, setCompact] = useState(() => window.matchMedia('(max-width: 1023px)').matches); const [webgl] = useState(() => { try { const canvas = document.createElement('canvas'); return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl')) } catch { return false } })
+  useEffect(() => { const motion = window.matchMedia('(prefers-reduced-motion: reduce)'); const tablet = window.matchMedia('(max-width: 1023px)'); const update = () => { setReducedMotion(motion.matches); setCompact(tablet.matches) }; motion.addEventListener('change', update); tablet.addEventListener('change', update); return () => { motion.removeEventListener('change', update); tablet.removeEventListener('change', update) } }, [])
   useEffect(() => { if (!rootRef.current) return; const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { rootMargin: '100px' }); observer.observe(rootRef.current); return () => observer.disconnect() }, [])
-  useEffect(() => { if (!rootRef.current || reducedMotion) return; gsap.registerPlugin(ScrollTrigger); const context = gsap.context(() => { gsap.from('.about-cube-stage', { opacity: 0, scale: .88, rotate: 6, duration: 1.05, ease: 'power3.out', scrollTrigger: { trigger: rootRef.current, start: 'top 82%', once: true } }) }, rootRef); return () => context.revert() }, [reducedMotion])
-  const current = outcomes[faceIndex]; const changeFace = (direction: number) => setFaceIndex((currentFace) => (currentFace + direction + outcomes.length) % outcomes.length)
-  return <div ref={rootRef} className="about-cube-stage relative aspect-4/5 w-full max-w-64 sm:max-w-72 lg:max-w-94" onMouseEnter={() => setHovered(true)} onMouseLeave={() => { setHovered(false); pointer.current = { x: 0, y: 0 } }} onMouseMove={(event) => { if (reducedMotion) return; const bounds = event.currentTarget.getBoundingClientRect(); pointer.current = { x: ((event.clientX - bounds.left) / bounds.width) * 2 - 1, y: ((event.clientY - bounds.top) / bounds.height) * 2 - 1 } }} aria-label="Interactive cube showing Codit learning outcomes">
-    <div className="absolute inset-x-0 top-0 h-[76%] cursor-grab overflow-hidden active:cursor-grabbing" role="img" aria-label={`Learning outcome: ${current.title}. Drag the cube or use the controls below.`}>{webgl ? <Canvas dpr={[1, 1.5]} camera={{ position: [0, .15, compact ? 6.9 : 6.5], fov: 40 }} frameloop={visible ? 'always' : 'never'} gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}><ambientLight intensity={1.45} /><directionalLight position={[-3, 4, 4]} intensity={compact ? 1.5 : 2} color="#e5e7eb" /><pointLight position={[3, 1, 4]} intensity={compact ? 8 : 12} distance={8} color="#df7a0f" /><OutcomeCube faceIndex={faceIndex} reducedMotion={reducedMotion} compact={compact} hovered={hovered} pointer={pointer} onFaceChange={setFaceIndex} /></Canvas> : <div className="absolute inset-[10%] rounded-[18px] border border-white/14 bg-[#0b1120] p-5 shadow-[0_20px_45px_rgba(0,0,0,.4)]"><div className="flex size-11 items-center justify-center rounded-lg border border-[#df7a0f]/35 text-xl text-[#df7a0f]">&lt;/&gt;</div><p className="mt-5 font-heading text-base font-semibold text-white">{current.title}</p><p className="mt-2 text-xs text-white/55">{current.phrase}</p></div>}</div>
-    <div className="absolute inset-x-0 bottom-[12%] text-center"><p className="font-heading text-xs font-medium text-white/65">{current.title}</p></div>
-    <div className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-3"><button type="button" onClick={() => changeFace(-1)} className="flex size-9 items-center justify-center rounded-full border border-white/15 bg-[#0b1120]/90 text-white transition-colors hover:border-[#df7a0f]/60 hover:text-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f]" aria-label="Show previous learning outcome"><ChevronLeft className="size-4" /></button><span className="min-w-12 text-center text-[10px] text-white/45">{faceIndex + 1} / {outcomes.length}</span><button type="button" onClick={() => changeFace(1)} className="flex size-9 items-center justify-center rounded-full border border-white/15 bg-[#0b1120]/90 text-white transition-colors hover:border-[#df7a0f]/60 hover:text-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f]" aria-label="Show next learning outcome"><ChevronRight className="size-4" /></button></div>
-  </div>
+  useEffect(() => {
+    if (!visible || reducedMotion || hovered) return
+    const autoplay = window.setInterval(() => setFaceIndex((currentIndex) => (currentIndex + 1) % outcomes.length), 5000)
+    return () => window.clearInterval(autoplay)
+  }, [hovered, reducedMotion, visible])
+  const current = outcomes[faceIndex]
+  return (
+    <div
+      ref={rootRef}
+      className="relative aspect-square w-full max-w-[300px] opacity-100 sm:max-w-[350px] md:max-w-[380px]"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => {
+        setHovered(false)
+        pointer.current = { x: 0, y: 0 }
+      }}
+      onMouseMove={(event) => {
+        if (reducedMotion) return
+        const bounds = event.currentTarget.getBoundingClientRect()
+        pointer.current = {
+          x: ((event.clientX - bounds.left) / bounds.width) * 2 - 1,
+          y: ((event.clientY - bounds.top) / bounds.height) * 2 - 1,
+        }
+      }}
+      aria-label="Interactive cube showing Codit learning outcomes"
+    >
+      <div
+        className="absolute inset-x-0 top-0 h-[92%] cursor-grab overflow-hidden active:cursor-grabbing"
+        role="img"
+        aria-label={`Learning outcome: ${current.title}. Drag the cube to inspect other outcomes.`}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-full"
+          style={{
+            background:
+              'radial-gradient(ellipse at 50% 51%, rgba(235,91,28,.38) 0%, rgba(145,40,25,.2) 30%, rgba(75,20,35,.1) 52%, transparent 73%)',
+            filter: 'blur(20px)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-[7%] left-1/2 h-[18%] w-[58%] -translate-x-1/2 rounded-full bg-[#e35f20]/35 blur-2xl"
+        />
+        {webgl ? (
+          <Canvas
+            dpr={[1, 1.5]}
+            camera={{ position: [0, 0.15, compact ? 6.9 : 6.5], fov: 40 }}
+            frameloop={visible ? 'always' : 'never'}
+            gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+          >
+            <ambientLight intensity={1.05} color="#fff4ee" />
+            <directionalLight position={[-3, 4, 4]} intensity={compact ? 1.25 : 1.7} color="#f8eaff" />
+            <pointLight position={[3, 1, 4]} intensity={compact ? 8 : 11.5} distance={9} color="#ff642f" />
+            <pointLight position={[-4, -2, 3]} intensity={compact ? 2.2 : 3.6} distance={11} color="#7b315e" />
+            <OutcomeCube
+              faceIndex={faceIndex}
+              reducedMotion={reducedMotion}
+              compact={compact}
+              hovered={hovered}
+              pointer={pointer}
+              onFaceChange={setFaceIndex}
+            />
+          </Canvas>
+        ) : (
+          <div className="absolute inset-[10%] rounded-[18px] border border-[#ffd8c2]/20 bg-[#160d1d] p-5 shadow-[0_20px_45px_rgba(0,0,0,.4)]">
+            <div className="flex size-11 items-center justify-center rounded-lg border border-[#df7a0f]/35 text-xl text-[#df7a0f]">
+              &lt;/&gt;
+            </div>
+            <p className="mt-5 font-heading text-base font-semibold text-white">{current.title}</p>
+            <p className="mt-2 text-xs text-white/55">{current.phrase}</p>
+          </div>
+        )}
+      </div>
+    </div>
+  )
 }

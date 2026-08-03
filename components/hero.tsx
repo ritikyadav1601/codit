@@ -42,37 +42,76 @@ function TechnologyGroup({ items, duplicate = false }: { items: typeof technolog
 
 export function Hero() {
   return (
-    <section id="home" className="relative isolate overflow-hidden bg-white text-[#0b1120] lg:flex lg:h-[835px] lg:flex-col">
-      <div aria-hidden="true" className="hero-glow hero-glow-right pointer-events-none absolute -right-96 -top-80 -z-10 size-232 rounded-full bg-[radial-gradient(circle,rgba(223,122,15,0.17)_0%,rgba(223,122,15,0.08)_32%,rgba(223,122,15,0.025)_52%,transparent_72%)] blur-2xl" />
-      <div aria-hidden="true" className="hero-glow hero-glow-left pointer-events-none absolute -bottom-108 -left-120 -z-10 h-240 w-280 rounded-full bg-[radial-gradient(ellipse,rgba(223,122,15,0.12)_0%,rgba(223,122,15,0.05)_38%,rgba(223,122,15,0.015)_58%,transparent_74%)] blur-2xl" />
+    <section id="home" className="relative isolate overflow-hidden bg-white text-[#0b1120]">
+      <div
+        aria-hidden="true"
+        className="hero-glow hero-glow-right pointer-events-none absolute -right-96 -top-80 -z-10 size-[928px] rounded-full bg-[radial-gradient(circle,rgba(223,122,15,0.17)_0%,rgba(223,122,15,0.08)_32%,rgba(223,122,15,0.025)_52%,transparent_72%)] blur-2xl"
+      />
+      <div
+        aria-hidden="true"
+        className="hero-glow hero-glow-left pointer-events-none absolute -bottom-108 -left-[480px] -z-10 h-[960px] w-[1120px] rounded-full bg-[radial-gradient(ellipse,rgba(223,122,15,0.12)_0%,rgba(223,122,15,0.05)_38%,rgba(223,122,15,0.015)_58%,transparent_74%)] blur-2xl"
+      />
 
-      <div className="hero-mockup-enter hero-mockup-enter-left hero-enter pointer-events-none absolute left-[clamp(1.5rem,6.5vw,6.75rem)] top-7 hidden h-76 w-85.5 items-center justify-center xl:flex">
+      <div className="hero-mockup-enter hero-mockup-enter-left hero-enter pointer-events-none absolute left-[clamp(1.5rem,6.5vw,6.75rem)] top-7 hidden h-[304px] w-[342px] items-center justify-center xl:flex">
         <div className="hero-mockup-left relative h-53 w-70.75 rotate-[-22deg] overflow-hidden rounded-[20px] opacity-75">
-          <Image src="/figma/hero-left.png" alt="" fill priority className="object-cover saturate-[0.9]" />
-          <span className="absolute inset-0 bg-linear-to-b from-transparent from-39% to-white" />
+          <Image
+            src="/figma/hero-left.png"
+            alt=""
+            fill
+            priority
+            className="object-cover saturate-[0.9]"
+          />
+          <span className="absolute inset-0 bg-gradient-to-b from-transparent from-39% to-white" />
         </div>
       </div>
-      <div className="hero-mockup-enter hero-mockup-enter-right hero-enter pointer-events-none absolute right-[clamp(-1.5rem,1.5vw,1.5rem)] top-62.5 hidden h-88.25 w-94.5 items-center justify-center xl:flex">
-        <div className="hero-mockup-right relative h-57 w-76 rotate-20 overflow-hidden rounded-[20px] opacity-90">
-          <Image src="/figma/hero-right.png" alt="" fill priority className="object-cover" />
-          <span className="absolute inset-0 bg-linear-to-l from-transparent from-64% to-white" />
-        </div>
-      </div>
-      <Image src="/figma/star.svg" alt="" width={70} height={70} className="hero-star hero-star-one pointer-events-none absolute right-[21%] top-24 hidden size-16 rotate-30 opacity-70 xl:block" />
-      <Image src="/figma/star.svg" alt="" width={70} height={70} className="hero-star hero-star-two pointer-events-none absolute left-[12%] top-111.25 hidden size-16 rotate-30 opacity-65 xl:block" />
 
-      <Container className="flex max-w-230 flex-col items-center pb-20 pt-19 text-center sm:pt-24 lg:flex-1 lg:justify-center lg:pb-8 lg:pt-0">
+      <div className="hero-mockup-enter hero-mockup-enter-right hero-enter pointer-events-none absolute right-[clamp(-1.5rem,1.5vw,1.5rem)] top-[250px] hidden h-[353px] w-[378px] items-center justify-center xl:flex">
+        <div className="hero-mockup-right relative h-[228px] w-[304px] rotate-20 overflow-hidden rounded-[20px] opacity-90">
+          <Image
+            src="/figma/hero-right.png"
+            alt=""
+            fill
+            priority
+            className="object-cover"
+          />
+          <span className="absolute inset-0 bg-gradient-to-l from-transparent from-64% to-white" />
+        </div>
+      </div>
+
+      <Image
+        src="/figma/star.svg"
+        alt=""
+        width={70}
+        height={70}
+        className="hero-star hero-star-one pointer-events-none absolute right-[21%] top-24 hidden size-16 rotate-30 opacity-70 xl:block"
+      />
+      <Image
+        src="/figma/star.svg"
+        alt=""
+        width={70}
+        height={70}
+        className="hero-star hero-star-two pointer-events-none absolute left-[12%] top-[445px] hidden size-16 rotate-30 opacity-65 xl:block"
+      />
+
+      <Container className="flex max-w-[920px] flex-col items-center pb-20 pt-16 text-center sm:pt-24 lg:pb-12 lg:pt-32">
         <div className="flex w-full flex-col items-center">
-          <div className="hero-enter hero-enter-badge"><SectionTag title="Practical IT Training" /></div>
-          <h1 className="hero-enter hero-enter-heading mt-7 max-w-212.5 bg-[linear-gradient(113deg,transparent_84%,#df7a0f_99%),linear-gradient(90deg,#0b1120,#0b1120)] bg-clip-text font-heading text-[clamp(2.35rem,5vw,4rem)] font-extrabold leading-[1.09] tracking-tight text-transparent text-balance">
-            <span className="xl:block">Build Real Skills for a</span>{' '}
-            <span className="xl:block">Career in Technology</span>
+          <div className="hero-enter hero-enter-badge">
+            <SectionTag title="Practical IT Training" />
+          </div>
+
+          <h1 className="hero-enter hero-enter-heading mt-7 max-w-[850px] bg-[linear-gradient(113deg,transparent_84%,#df7a0f_99%),linear-gradient(90deg,#0b1120,#0b1120)] bg-clip-text font-heading text-[clamp(2.35rem,5vw,4rem)] font-extrabold leading-[1.09] tracking-tight text-transparent text-balance">
+            Build Real Skills for a Career in Technology
           </h1>
-          <p className="hero-enter hero-enter-copy mt-6 max-w-180 font-heading text-sm leading-6 text-black/70 sm:text-base">
+
+          <p className="hero-enter hero-enter-copy mt-6 max-w-[720px] font-heading text-sm leading-6 text-black/70 sm:text-base">
             Learn through practical classes, real projects and mentor guidance that prepare you for web, app, design, SEO, data and AI career paths.
           </p>
         </div>
-        <Link href="/contact" className="hero-cta hero-enter hero-enter-cta mt-9 inline-flex min-h-12 items-center justify-center rounded-lg bg-[#df7a0f] px-9.25 py-3 font-heading text-base font-semibold text-white shadow-[0_0_32px_rgba(223,122,15,0.4)] hover:bg-[#c96d0d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2">
+
+        <Link
+          href="/contact"
+          className="hero-cta hero-enter hero-enter-cta mt-9 inline-flex min-h-12 items-center justify-center rounded-lg bg-[#df7a0f] px-9 py-3 font-heading text-base font-semibold text-white shadow-[0_0_32px_rgba(223,122,15,0.4)] transition-all hover:bg-[#c96d0d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2"
+        >
           Book Free Demo
         </Link>
       </Container>

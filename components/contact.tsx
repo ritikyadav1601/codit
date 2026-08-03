@@ -14,11 +14,11 @@ import {
   MapPin,
   Phone,
 } from 'lucide-react'
-import emailjs from '@emailjs/browser'
 import Link from 'next/link'
 import { type FormEvent, useEffect, useState } from 'react'
 import { Container } from '@/components/ui/container'
 import { IconBox } from '@/components/ui/icon-box'
+import { submitEnquiry } from '@/lib/enquiry'
 
 type FormValues = {
   fullName: string
@@ -39,12 +39,6 @@ const initialForm: FormValues = {
   message: '',
 }
 
-const emailJsConfig = {
-  serviceId: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || 'service_vyqr1tm',
-  templateId: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || 'template_e1lckmo',
-  publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || 'eatWkBxTXUzgLOs48',
-}
-
 const details = [
   {
     icon: MapPin,
@@ -63,13 +57,6 @@ const details = [
     value: 'info@codit.in',
     href: 'mailto:info@codit.in',
   },
-]
-
-const contactReasons = [
-  'Free Career Guidance',
-  'Flexible Batches',
-  'Industry Mentors',
-  'Quick Admission Support',
 ]
 
 type ContactProps = {
@@ -101,36 +88,11 @@ function validateForm(values: FormValues) {
 }
 
 export function Contact({ initialCourseSlug }: ContactProps) {
-  const [values, setValues] = useState<FormValues>(initialForm)
+  const initialCourse = courseSelectOptions.find((course) => course.slug === initialCourseSlug)?.title ?? ''
+  const [values, setValues] = useState<FormValues>(() => ({ ...initialForm, course: initialCourse }))
   const [errors, setErrors] = useState<FormErrors>({})
   const [status, setStatus] = useState<FormStatus>('idle')
   const [statusMessage, setStatusMessage] = useState('')
-
-  useEffect(() => {
-    if (!initialCourseSlug) {
-      return
-    }
-
-    const selectedCourse = courseSelectOptions.find(
-      (course) => course.slug === initialCourseSlug,
-    )
-
-    if (!selectedCourse) {
-      return
-    }
-
-    setValues((current) => ({
-      ...current,
-      course: selectedCourse.title,
-    }))
-    setErrors((current) => {
-      const next = { ...current }
-      delete next.course
-      return next
-    })
-    setStatus('idle')
-    setStatusMessage('')
-  }, [initialCourseSlug])
 
   useEffect(() => {
     const handleCourseEnquiry = (event: Event) => {
@@ -190,28 +152,9 @@ export function Contact({ initialCourseSlug }: ContactProps) {
     setStatusMessage('Sending your enquiry...')
 
     try {
-      const { serviceId, templateId, publicKey } = emailJsConfig
-
-      if (!serviceId || !templateId || !publicKey) {
-        throw new Error('EmailJS is not configured.')
-      }
-
-      await emailjs.send(
-        serviceId,
-        templateId,
-        {
-          full_name: values.fullName.trim(),
-          email: values.email.trim(),
-          reply_to: values.email.trim(),
-          phone: values.phone.trim(),
-          course: values.course,
-          message: values.message.trim() || 'No message provided.',
-        },
-        { publicKey },
-      )
+      await submitEnquiry(values)
 
       setStatus('success')
-      console.log('Enquiry sent successfully:', values)
       setStatusMessage(
         'Thanks! Your enquiry has been sent. The Codit team will contact you shortly.',
       )
@@ -253,25 +196,6 @@ export function Contact({ initialCourseSlug }: ContactProps) {
               Ready to start your digital journey? Share your details and our
               team will help you choose the right course, batch and next steps.
             </p>
-
-            {/* <div className="my-7 h-px bg-[#2A3242]" /> */}
-
-            {/* <div>
-              <p className="font-heading text-lg font-bold text-white">
-                Why Choose Codit?
-              </p>
-              <ul className="mt-4 grid gap-3">
-                {contactReasons.map((reason) => (
-                  <li
-                    key={reason}
-                    className="flex items-center gap-3 text-sm font-semibold text-slate-300"
-                  >
-                    <CheckCircle2 className="size-4 shrink-0 text-[#df7a0f]" />
-                    <span>{reason}</span>
-                  </li>
-                ))}
-              </ul>
-            </div> */}
 
             <div className="my-7 h-px bg-[#2A3242]" />
 

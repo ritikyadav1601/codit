@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 
 import { Container } from '@/components/ui/container'
 import SectionTag from '@/components/ui/section-tag'
+import { IconButton } from '@/components/ui/icon-button'
 
 const testimonials = [
   {
@@ -116,7 +117,7 @@ export function Testimonials() {
           </div>
 
           <Container>
-          <div className="mx-auto mt-10 overflow-hidden sm:mt-12" aria-live="polite">
+          <div className="mx-auto mt-10 sm:mt-12" aria-live="polite" tabIndex={0} onKeyDown={(event) => { if (event.key === 'ArrowLeft') showPrevious(); if (event.key === 'ArrowRight') showNext() }} aria-label="Testimonials carousel. Use left and right arrow keys to navigate.">
             <div
               key={activeIndex}
               className="testimonial-track flex items-center justify-center gap-4 lg:gap-5"
@@ -133,22 +134,20 @@ export function Testimonials() {
           </div>
 
           <div className="relative z-20 mt-4 flex items-center justify-center gap-2">
-            <button
-              type="button"
+            <IconButton
               onClick={showPrevious}
-              className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-navy transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-              aria-label="Previous testimonial"
+              className="size-10 cursor-pointer"
+              label="Previous testimonial"
             >
               <ArrowLeft className="pointer-events-none size-5" strokeWidth={1.6} />
-            </button>
-            <button
-              type="button"
+            </IconButton>
+            <IconButton
               onClick={showNext}
-              className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-navy transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-              aria-label="Next testimonial"
+              className="size-10 cursor-pointer"
+              label="Next testimonial"
             >
               <ArrowRight className="pointer-events-none size-5" strokeWidth={1.6} />
-            </button>
+            </IconButton>
           </div>
           </Container>
       </div>
