@@ -60,8 +60,8 @@ function TestimonialCard({ testimonial, active }: { testimonial: Testimonial; ac
       />
       <div className="relative z-10 flex min-w-0 flex-1 flex-col">
         <blockquote
-          className={`font-heading text-[11px] italic leading-[1.6] sm:text-xs ${
-            active ? 'line-clamp-5 text-black' : 'line-clamp-4 pr-10 text-black/70'
+          className={`font-heading italic leading-[1.6] text-base ${
+            active ? 'line-clamp-5 text-black' : 'line-clamp-2 pr-10 text-black/70'
           }`}
         >
           {testimonial.quote}
@@ -103,11 +103,11 @@ export function Testimonials() {
   }
 
   return (
-    <section className="overflow-hidden bg-white py-8 sm:py-12 lg:py-16">
-      <div className="overflow-hidden rounded-[28px] bg-[#f6f5f8] py-9 sm:rounded-[30px] sm:py-10 lg:rounded-4xl lg:py-13">
+    <section className="overflow-hidden bg-white py-8 sm:py-10 lg:py-12">
+      <div className="overflow-hidden rounded-[28px] bg-[#f6f5f8] py-12 sm:rounded-[34px] sm:py-16 lg:rounded-[40px] lg:py-22.5">
           <div className="mx-auto flex max-w-145 flex-col items-center px-5 text-center sm:px-8">
             <SectionTag title="Testimonials" />
-            <h2 className="mt-3 bg-[linear-gradient(130deg,transparent_81%,#df7a0f_97%),linear-gradient(90deg,#0b1120,#0b1120)] bg-clip-text font-heading text-[clamp(1.7rem,3vw,2.35rem)] font-medium leading-[1.35] tracking-[-0.02em] text-transparent">
+            <h2 className="mt-3 bg-[linear-gradient(130deg,transparent_81%,#df7a0f_97%),linear-gradient(90deg,#0b1120,#0b1120)] bg-clip-text font-heading text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.5] tracking-[-0.02em] text-transparent">
               What Our Clients Say
             </h2>
             <p className="mt-2 max-w-125 font-heading text-xs leading-5 text-black/65 sm:text-sm">
@@ -116,7 +116,7 @@ export function Testimonials() {
           </div>
 
           <Container>
-          <div className="mx-auto mt-7 overflow-hidden sm:mt-8" aria-live="polite">
+          <div className="mx-auto mt-10 overflow-hidden sm:mt-12" aria-live="polite">
             <div
               key={activeIndex}
               className="testimonial-track flex items-center justify-center gap-4 lg:gap-5"

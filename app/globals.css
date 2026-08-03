@@ -99,18 +99,8 @@
   }
 }
 
-@layer components {
-  .courses-slider { scrollbar-width: none; overscroll-behavior-inline: contain; }
-  .courses-slider::-webkit-scrollbar { display: none; }
-  .courses-pagination .swiper-pagination-bullet { width: 0.625rem; height: 0.625rem; margin: 0 !important; background: rgb(11 17 32 / 0.18); opacity: 1; transition: width 250ms ease, background-color 250ms ease; }
-  .courses-pagination .swiper-pagination-bullet-active { width: 2rem; border-radius: 999px; background: var(--brand); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .courses-swiper .swiper-wrapper { transition-duration: 0ms !important; }
-}

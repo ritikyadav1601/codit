@@ -1,76 +1,27 @@
-'use client'
-
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { Autoplay, A11y, Navigation, Pagination } from 'swiper/modules'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import 'swiper/css'
-import 'swiper/css/pagination'
+import { ArrowRight } from 'lucide-react'
 
 import { courseCatalog } from '@/lib/course-data'
 import { Container } from '@/components/ui/container'
-import { Section } from '@/components/ui/section'
-import { TechnologyPill } from '@/components/ui/technology-pill'
-import { buttonVariants } from '@/components/ui/button'
 import SectionTag from './ui/section-tag'
 
 export function Courses() {
-  return (
-    <Section id="courses" className="scroll-mt-24 overflow-hidden bg-white pt-8 text-navy sm:pt-12">
-      <Container>
-        <div className="mx-auto flex max-w-180 flex-col items-center gap-4 text-center">
-          <SectionTag title="Courses" />
-          <h2 className="mt-2 font-heading text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.18] tracking-tight text-navy">Choose Your Career Path</h2>
-          <p className="max-w-160 text-sm leading-6 text-black/65 sm:text-base">Explore focused programs designed around practical tools, projects and career-ready skills.</p>
-        </div>
-
-        <div className="relative mt-12 sm:mt-16 lg:mt-20">
-          <Swiper
-            modules={[Autoplay, Navigation, Pagination, A11y]}
-            slidesPerView={1}
-            speed={700}
-            loop
-            autoplay={{ delay: 4500, disableOnInteraction: false, pauseOnMouseEnter: true }}
-            navigation={{ prevEl: '.courses-prev', nextEl: '.courses-next' }}
-            pagination={{ el: '.courses-pagination', clickable: true }}
-            className="courses-swiper"
-            aria-label="Available courses"
-          >
-            {courseCatalog.map((course, index) => {
-              const Icon = course.icon
-              return (
-                <SwiperSlide key={course.slug}>
-                  <article className="grid items-center gap-8 lg:grid-cols-[500px_minmax(0,1fr)] lg:gap-18.5">
-                    <div className="relative mx-auto flex aspect-square w-full max-w-125 items-center justify-center overflow-hidden rounded-[30px] bg-[#f6f5f8] sm:rounded-[40px]">
-                      {index === 0 ? (
-                        <Image src="/figma/course-frontend.png" alt="Frontend development workspace illustration" fill priority sizes="(max-width: 1024px) 90vw, 500px" className="object-cover" />
-                      ) : (
-                        <>
-                          <span className="flex size-32 items-center justify-center rounded-[28px] bg-white text-brand shadow-[0_18px_45px_rgba(11,17,32,0.09)] sm:size-40"><Icon className="size-16 sm:size-20" strokeWidth={1.4} /></span>
-                          <div className="absolute inset-x-6 bottom-8 flex flex-wrap justify-center gap-2">{course.technologies.slice(0, 4).map((item) => <TechnologyPill key={item} label={item} className="bg-white" />)}</div>
-                        </>
-                      )}
-                    </div>
-                    <div className="flex max-w-141.5 flex-col items-start justify-center">
-                      <h3 className="font-heading text-[clamp(1.75rem,3vw,2rem)] font-bold leading-[1.35] text-navy">{course.title}</h3>
-                      <p className="mt-2 text-sm leading-6 text-black/65 sm:text-base">{course.shortDescription}</p>
-                      <div className="mt-4 flex flex-wrap gap-2.5">{course.technologies.slice(0, 4).map((item) => <TechnologyPill key={item} label={item} />)}</div>
-                      <Link href={`/courses/${course.slug}`} className={buttonVariants({ variant: 'outline', size: 'lg', className: 'mt-10 border-brand bg-white px-9 text-brand hover:bg-brand hover:text-white' })}>Learn More</Link>
-                    </div>
-                  </article>
-                </SwiperSlide>
-              )
-            })}
-          </Swiper>
-
-          <div className="mt-8 flex items-center justify-center gap-5">
-            <button type="button" className="courses-prev flex size-11 items-center justify-center rounded-full border border-brand bg-white text-brand transition-all duration-250 hover:-translate-y-0.5 hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand" aria-label="Previous course"><ArrowLeft className="size-5" /></button>
-            <div className="courses-pagination static! flex! w-auto items-center gap-2" />
-            <button type="button" className="courses-next flex size-11 items-center justify-center rounded-full border border-brand bg-white text-brand transition-all duration-250 hover:-translate-y-0.5 hover:bg-brand hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand" aria-label="Next course"><ArrowRight className="size-5" /></button>
+  return <section id="courses" className="relative overflow-hidden bg-white py-16 text-[#0b1120] sm:py-20 lg:py-28">
+    <div aria-hidden="true" className="pointer-events-none absolute -right-80 top-10 size-150 rounded-full bg-[radial-gradient(circle,rgba(223,122,15,.12),transparent_68%)] blur-2xl" />
+    <Container className="relative">
+      <div className="mx-auto flex max-w-180 flex-col items-center text-center"><SectionTag title="Courses" /><h2 className="mt-4 font-heading text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.5] tracking-[-.02em]">Choose Your Career Path</h2><p className="mt-2 max-w-160 font-heading text-sm leading-6 text-black/70 sm:text-base">Explore focused programs designed around practical tools, projects and career-ready skills.</p></div>
+      <div className="mt-12 grid gap-5 sm:mt-16 md:grid-cols-2 lg:mt-20 lg:grid-cols-3 lg:gap-7.5">
+        {courseCatalog.map((course, index) => <article key={course.slug} className="group flex min-w-0 flex-col overflow-hidden rounded-[20px] border border-black/10 bg-white transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-[#df7a0f]/35 hover:shadow-[0_20px_48px_rgba(11,17,32,.1)]">
+          <div className="relative h-56 overflow-hidden bg-[#fff7f3] sm:h-63.75"><Image src={course.image} alt={`${course.title} course illustration`} fill sizes="(max-width:768px) 92vw,(max-width:1024px) 46vw,360px" className="object-cover transition-transform duration-500 group-hover:scale-[1.025]" priority={index < 3} /></div>
+          <div className="flex flex-1 flex-col p-4.5">
+            <h3 className="font-heading text-xl font-bold leading-[1.5] sm:text-2xl">{course.title}</h3>
+            <p className="mt-2.5 font-heading text-sm leading-6 text-black/70 sm:text-base">{course.shortDescription}</p>
+            <div className="mt-4 flex flex-wrap gap-2.5">{course.technologies.slice(0,4).map((technology) => <span key={technology} className="inline-flex min-h-9 items-center rounded-full bg-[#f6f5f8] px-4 text-xs font-semibold text-black/70 sm:text-sm">{technology}</span>)}</div>
+            <Link href={`/courses/${course.slug}`} className="mt-auto inline-flex w-fit items-center gap-2 pt-7 font-heading text-sm font-semibold text-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] sm:text-base">Learn More <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></Link>
           </div>
-        </div>
-      </Container>
-    </Section>
-  )
+        </article>)}
+      </div>
+    </Container>
+  </section>
 }

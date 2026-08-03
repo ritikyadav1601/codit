@@ -82,7 +82,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
-      <body className="overflow-x-clip bg-navy antialiased">
+      <body className="overflow-x-clip bg-white antialiased">
         <JsonLd
           data={[
             {

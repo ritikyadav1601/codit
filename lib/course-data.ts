@@ -55,7 +55,7 @@ export type Course = {
 export const courseCatalog: Course[] = [
   {
     id: 'course-frontend-development',
-    image: '/figma/course-frontend.png',
+    image: '/images/frontend.png',
     slug: 'frontend-development',
     title: 'Frontend Development',
     shortDescription:
@@ -109,7 +109,7 @@ export const courseCatalog: Course[] = [
   },
   {
     id: 'course-backend-development',
-    image: '/figma/course-art-2.png',
+    image: '/images/backend.png',
     slug: 'backend-development',
     title: 'Backend Development',
     shortDescription:
@@ -162,7 +162,7 @@ export const courseCatalog: Course[] = [
   },
   {
     id: 'course-full-stack-development',
-    image: '/figma/course-art-3.png',
+    image: '/images/fullstack.png',
     slug: 'full-stack-development',
     title: 'Full Stack Development',
     shortDescription:
@@ -219,7 +219,7 @@ export const courseCatalog: Course[] = [
   },
   {
     id: 'course-app-development',
-    image: '/figma/course-art-4.png',
+    image: '/images/app-devlopment.png',
     slug: 'app-development',
     title: 'App Development',
     shortDescription:
@@ -272,7 +272,7 @@ export const courseCatalog: Course[] = [
   },
   {
     id: 'course-ui-ux-design',
-    image: '/figma/course-art-1.png',
+    image: '/images/ui-ux.png',
     slug: 'ui-ux-design',
     title: 'UI/UX Design',
     shortDescription:
@@ -326,7 +326,7 @@ export const courseCatalog: Course[] = [
   },
   {
     id: 'course-seo-and-growth',
-    image: '/figma/course-art-2.png',
+    image: '/images/digital-marketing.png',
     slug: 'seo-and-growth',
     title: 'Digital Marketing',
     shortDescription:
@@ -376,7 +376,7 @@ export const courseCatalog: Course[] = [
   },
   {
     id: 'course-data-science-and-ai',
-    image: '/figma/course-art-3.png',
+    image: '/images/frontend.png',
     slug: 'data-science-and-ai',
     title: 'Data Science and AI',
     shortDescription:

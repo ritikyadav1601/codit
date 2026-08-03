@@ -34,13 +34,13 @@ export function Navbar() {
   }, [open])
 
   return (
-    <header className="sticky top-0 z-50 h-18 border-b border-black/8 bg-white lg:h-20.5">
+    <header className="sticky top-0 z-50 h-18 border-b border-black/10 bg-white lg:h-22.5">
       <Container className="flex h-full items-center justify-between" role="navigation" aria-label="Primary navigation">
         <Link href="/#home" aria-label="Codit home" className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f]">
-          <Logo />
+          <Logo className="lg:h-15 lg:w-29 lg:text-[41px]" />
         </Link>
 
-        <div className="hidden items-center gap-8 lg:flex">
+        <div className="hidden items-center gap-10 lg:flex">
           {links.map((link, index) => (
             <Link
               key={link.href}
@@ -55,7 +55,7 @@ export function Navbar() {
           ))}
         </div>
 
-        <Link href="/contact" className={buttonVariants({ className: 'hidden px-7 font-heading font-semibold lg:inline-flex' })}>
+        <Link href="/contact" className={buttonVariants({ className: 'hidden! px-7 font-heading font-semibold lg:inline-flex!' })}>
           Contact Us
         </Link>
 

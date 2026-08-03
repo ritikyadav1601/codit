@@ -1,53 +1,28 @@
+'use client'
+
+import dynamic from 'next/dynamic'
 import Image from 'next/image'
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
 import { Container } from '@/components/ui/container'
-import SectionTag from './ui/section-tag'
 
-const points = [
-  {
-    icon: '/figma/about-learn.svg',
-    title: 'Learn from fundamentals',
-    description: 'Start with clear concepts before moving into tools, frameworks and practical workflows.',
-  },
-  {
-    icon: '/figma/about-build.svg',
-    title: 'Build real-world projects',
-    description: 'Practice with assignments and portfolio-style projects that mirror real work.',
-  },
-  {
-    icon: '/figma/about-mentor.svg',
-    title: 'Expert Mentorship',
-    description: 'Learn with mentor support that help to choose the right path and prepare confidently.',
-  },
-]
+const AboutCube = dynamic(() => import('@/components/about-cube'), { ssr: false })
 
-export function About() {
-  return (
-    <section id="about" className="overflow-hidden rounded-[28px] bg-[#f6f5f8] px-5 py-14 sm:rounded-[34px] sm:px-8 sm:py-16 lg:rounded-[40px] lg:py-22.5">
-      <Container className="px-0 sm:px-0 lg:px-0">
-        <div className="flex flex-col items-center gap-4 text-center">
-         <SectionTag title="About Codit" />
-          <h2 className="font-heading text-[clamp(2rem,4vw,3rem)] font-medium leading-normal tracking-[-0.02em] text-[#0b1120]">
-            Learn. Build. Succeed<span className="text-[#df7a0f]">.</span>
-          </h2>
-        </div>
-
-        <div className="mt-11 grid gap-8 md:grid-cols-3 md:gap-0 lg:mt-10.75">
-          {points.map(({ icon, title, description }, index) => (
-            <article key={title} className="relative px-0 md:px-9 xl:px-13.5 first:md:pl-0 last:md:pr-0">
-              {index > 0 && <span aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-px bg-black/10 md:block" />}
-              <span className="flex size-13.5 items-center justify-center rounded-[12px] bg-[#df7a0f]/15">
-                <Image src={icon} alt="" width={25} height={25} className="size-6.25" />
-              </span>
-              <h3 className="mt-6.25 font-heading text-xl font-medium leading-[1.3] text-black lg:text-[22px]">
-                {title}
-              </h3>
-              <p className="mt-2.5 max-w-77 font-heading text-sm leading-[1.6] text-[#544f4f]/80 sm:text-base">
-                {description}
-              </p>
-            </article>
-          ))}
-        </div>
-      </Container>
-    </section>
-  )
+export function AboutSection() {
+  const sectionRef = useRef<HTMLElement>(null)
+  useEffect(() => { if (!sectionRef.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; gsap.registerPlugin(ScrollTrigger); const context = gsap.context(() => { gsap.from('.about-copy > *', { opacity: 0, y: 24, duration: .8, stagger: .14, ease: 'power3.out', scrollTrigger: { trigger: sectionRef.current, start: 'top 76%', once: true } }) }, sectionRef); return () => context.revert() }, [])
+  return <section ref={sectionRef} id="about" className="relative mt-8 min-h-145 overflow-hidden rounded-[28px] bg-[#09070c] sm:rounded-[34px] lg:min-h-180 lg:rounded-[40px]">
+    <Image src="/figma/about-background-figma.webp" alt="" fill sizes="100vw" className="object-cover object-center opacity-62" />
+    <div className="absolute inset-0 bg-black/58" />
+    <Container className="relative z-10 grid min-h-145 items-center gap-8 py-12 sm:py-14 md:grid-cols-[.78fr_1fr] md:gap-12 lg:min-h-180 lg:gap-24 lg:py-18">
+      <div className="order-1 flex min-w-0 items-center justify-center md:order-none"><AboutCube /></div>
+      <div className="about-copy order-2 mx-auto max-w-111 text-center md:order-none md:mx-0 md:text-left">
+        <span className="inline-flex rounded-full border border-[#df7a0f] bg-[#df7a0f]/10 px-7 py-2 font-sans text-xs font-bold uppercase leading-4 tracking-[.18em] text-white/70">ABOUT COD IT</span>
+        <h2 className="mt-5 font-heading text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.5] text-white">Learn. Build.<br />Succeed<span className="text-[#df7a0f]">.</span></h2>
+        <p className="mt-4 font-heading text-sm leading-6 text-white/70 sm:text-base">Learn through practical classes, real projects and mentor guidance that prepare you for web, app, design, SEO, data and AI career paths.</p>
+      </div>
+    </Container>
+  </section>
 }

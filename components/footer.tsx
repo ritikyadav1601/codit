@@ -69,7 +69,7 @@ function FooterLink({ href, label }: { href: string; label: string }) {
     <li>
       <Link
         href={href}
-        className="inline-flex rounded-sm text-sm font-medium leading-6 text-slate-400 transition-colors hover:text-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]"
+        className="inline-flex rounded-sm text-sm font-normal leading-6 text-black/60 transition-colors hover:text-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2"
       >
         {label}
       </Link>
@@ -79,8 +79,8 @@ function FooterLink({ href, label }: { href: string; label: string }) {
 
 export function Footer() {
   return (
-    <footer className="border-t border-black/10 text-black">
-      <Container className="py-10 sm:py-12">
+    <footer className="rounded-t-[28px] border-t border-black/10 bg-[#f6f5f8] text-black sm:rounded-t-[34px] lg:rounded-t-[40px]">
+      <Container className="py-12 sm:py-16">
         <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1fr_1.15fr] lg:gap-8">
           <div>
             <Link
@@ -91,7 +91,7 @@ export function Footer() {
               <Logo variant="light" />
             </Link>
 
-            <p className="mt-4 max-w-xs text-sm leading-6 text-slate-400">
+            <p className="mt-4 max-w-xs text-sm leading-6 text-black/60">
               Practical IT training focused on modern skills, real projects and
               career growth.
             </p>
@@ -138,7 +138,7 @@ export function Footer() {
             <h2 className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-black">
               Contact
             </h2>
-            <ul className="mt-4 grid gap-4 text-sm leading-6 text-slate-400">
+            <ul className="mt-4 grid gap-4 text-sm leading-6 text-black/60">
               <li className="flex gap-3">
                 <MapPin className="mt-1 size-4 shrink-0 text-[#df7a0f]" aria-hidden="true" />
                 <span>{contact.address}</span>
@@ -150,7 +150,7 @@ export function Footer() {
                     <a
                       key={phone.href}
                       href={phone.href}
-                      className="rounded-sm font-medium text-slate-300 transition-colors hover:text-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]"
+                      className="rounded-sm font-medium text-black/65 transition-colors hover:text-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2"
                     >
                       {phone.label}
                     </a>
@@ -161,7 +161,7 @@ export function Footer() {
                 <Mail className="mt-1 size-4 shrink-0 text-[#df7a0f]" aria-hidden="true" />
                 <a
                   href={contact.email.href}
-                  className="rounded-sm font-medium text-slate-300 transition-colors hover:text-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]"
+                  className="rounded-sm font-medium text-black/65 transition-colors hover:text-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2"
                 >
                   {contact.email.label}
                 </a>
@@ -171,8 +171,8 @@ export function Footer() {
         </div>
 
         <div className="mt-9 border-t border-black/10 pt-5">
-          <p className="text-sm text-slate-500">
-            © 2026 codit. All rights reserved.
+          <p className="text-sm text-black/50">
+            © 2026 Codit. All rights reserved.
           </p>
         </div>
       </Container>

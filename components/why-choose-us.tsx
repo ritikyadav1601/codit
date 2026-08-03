@@ -16,7 +16,7 @@ export function WhyChooseUs() {
       <Container className="grid gap-14 md:grid-cols-2 lg:grid-cols-[566px_444px] lg:items-center lg:justify-between lg:gap-0">
         <div className="max-w-141.5">
           <SectionTag title="Why Choose Us?" />
-          <h2 className="mt-4 max-w-141.5 bg-[linear-gradient(113deg,transparent_81%,#df7a0f_97%),linear-gradient(90deg,#0b1120,#0b1120)] bg-clip-text font-heading lg:text-[48px] sm:text-[36px] sm:text-3xl text-2xl font-medium leading-normal tracking-[-0.02em] text-transparent">
+          <h2 className="mt-4 max-w-141.5 bg-[linear-gradient(113deg,transparent_81%,#df7a0f_97%),linear-gradient(90deg,#0b1120,#0b1120)] bg-clip-text font-heading text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.5] tracking-[-0.02em] text-transparent">
             Everything you need to launch a tech career
           </h2>
           <p className="mt-4 max-w-127.5 font-heading text-base leading-6 text-black/70">
