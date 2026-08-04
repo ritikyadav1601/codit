@@ -1,181 +1,21 @@
-import { Logo } from '@/components/logo'
-import {
-  FacebookIcon,
-  InstagramIcon,
-  LinkedinIcon,
-  XIcon,
-} from '@/components/social-icons'
-import { Mail, MapPin, Phone } from 'lucide-react'
 import Link from 'next/link'
+import { Logo } from '@/components/logo'
+import { FacebookIcon, InstagramIcon, LinkedinIcon } from '@/components/social-icons'
 import { Container } from '@/components/ui/container'
 
-const SOCIAL_URL_PLACEHOLDERS = {
-  instagram: 'https://www.instagram.com/codit.learn/',
-  facebook: 'https://www.facebook.com/',
-  linkedin: 'https://www.linkedin.com/company/coditsoftwares/about/',
-  x: 'https://x.com/',
-} as const
-
-const quickLinks = [
-  { label: 'Home', href: '/#home' },
-  { label: 'About', href: '/#about' },
-  { label: 'Why Us', href: '/#why' },
-  { label: 'Courses', href: '/courses' },
-  { label: 'Contact', href: '/contact' },
-]
-
-const popularCourses = [
-  { label: 'Frontend Development', href: '/courses/frontend-development' },
-  { label: 'Full Stack Development', href: '/courses/full-stack-development' },
-  { label: 'App Development', href: '/courses/app-development' },
-  { label: 'UI/UX Design', href: '/courses/ui-ux-design' },
-  { label: 'Data Science and AI', href: '/courses/data-science-and-ai' },
-]
-
-const socialLinks = [
-  {
-    label: 'Instagram',
-    href: SOCIAL_URL_PLACEHOLDERS.instagram,
-    icon: InstagramIcon,
-  },
-  {
-    label: 'Facebook',
-    href: SOCIAL_URL_PLACEHOLDERS.facebook,
-    icon: FacebookIcon,
-  },
-  {
-    label: 'LinkedIn',
-    href: SOCIAL_URL_PLACEHOLDERS.linkedin,
-    icon: LinkedinIcon,
-  },
-  {
-    label: 'X',
-    href: SOCIAL_URL_PLACEHOLDERS.x,
-    icon: XIcon,
-  },
-]
-
-const contact = {
-  address: 'Shiven, 1st Floor, Near Lazeez Hotel, Fawara Chowk, Hisar',
-  phones: [
-    { label: '7500500858', href: 'tel:7500500858' },
-    { label: '7500500847', href: 'tel:7500500847' },
-  ],
-  email: { label: 'info@codit.in', href: 'mailto:info@codit.in' },
-}
-
-function FooterLink({ href, label }: { href: string; label: string }) {
-  return (
-    <li>
-      <Link
-        href={href}
-        className="inline-flex rounded-sm text-sm font-normal leading-6 text-black/60 transition-colors hover:text-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2"
-      >
-        {label}
-      </Link>
-    </li>
-  )
-}
+const mainLinks = [{ label: 'Home', href: '/' }, { label: 'About Us', href: '/about' }, { label: 'Why Us', href: '/#why' }, { label: 'Blog', href: '/blog' }, { label: 'Contact', href: '/contact' }]
+const courses = [['Frontend Development', 'frontend-development'], ['Backend Development', 'backend-development'], ['Full Stack Development', 'full-stack-development'], ['App Development', 'app-development'], ['UI/UX Designing', 'ui-ux-design'], ['Digital Marketing', 'seo-and-growth'], ['Data Science and AI', 'data-science-and-ai']]
+const socials = [{ label: 'Instagram', href: 'https://www.instagram.com/codit.learn/', icon: InstagramIcon }, { label: 'Facebook', href: 'https://www.facebook.com/', icon: FacebookIcon }, { label: 'LinkedIn', href: 'https://www.linkedin.com/company/coditsoftwares/about/', icon: LinkedinIcon }]
+const linkClass = 'rounded-sm text-sm leading-6 text-black/60 transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand'
 
 export function Footer() {
-  return (
-    <footer className="rounded-t-[28px] border-t border-black/10 bg-[#f6f5f8] text-black sm:rounded-t-[34px] lg:rounded-t-[40px]">
-      <Container className="py-12 sm:py-16">
-        <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1fr_1.15fr] lg:gap-8">
-          <div>
-            <Link
-              href="/#home"
-              aria-label="codit home"
-              className="inline-flex rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]"
-            >
-              <Logo variant="light" />
-            </Link>
-
-            <p className="mt-4 max-w-xs text-sm leading-6 text-black/60">
-              Practical IT training focused on modern skills, real projects and
-              career growth.
-            </p>
-
-            <div className="mt-5 flex items-center gap-3">
-              {socialLinks.map(({ label, href, icon: Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex size-10 items-center justify-center rounded-md border border-black/10 text-[#df7a0f] transition-colors hover:border-[#df7a0f]/60 hover:bg-[#df7a0f]/10 hover:text-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]"
-                >
-                  <Icon className="size-4" />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <h2 className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-black">
-              Quick Links
-            </h2>
-            <ul className="mt-4 grid gap-2">
-              {quickLinks.map((link) => (
-                <FooterLink key={link.href} {...link} />
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h2 className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-black">
-              Popular Courses
-            </h2>
-            <ul className="mt-4 grid gap-2">
-              {popularCourses.map((course) => (
-                <FooterLink key={course.href} {...course} />
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h2 className="font-heading text-sm font-bold uppercase tracking-[0.14em] text-black">
-              Contact
-            </h2>
-            <ul className="mt-4 grid gap-4 text-sm leading-6 text-black/60">
-              <li className="flex gap-3">
-                <MapPin className="mt-1 size-4 shrink-0 text-[#df7a0f]" aria-hidden="true" />
-                <span>{contact.address}</span>
-              </li>
-              <li className="flex gap-3">
-                <Phone className="mt-1 size-4 shrink-0 text-[#df7a0f]" aria-hidden="true" />
-                <span className="flex flex-wrap gap-x-3 gap-y-1">
-                  {contact.phones.map((phone) => (
-                    <a
-                      key={phone.href}
-                      href={phone.href}
-                      className="rounded-sm font-medium text-black/65 transition-colors hover:text-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2"
-                    >
-                      {phone.label}
-                    </a>
-                  ))}
-                </span>
-              </li>
-              <li className="flex gap-3">
-                <Mail className="mt-1 size-4 shrink-0 text-[#df7a0f]" aria-hidden="true" />
-                <a
-                  href={contact.email.href}
-                  className="rounded-sm font-medium text-black/65 transition-colors hover:text-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2"
-                >
-                  {contact.email.label}
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="mt-9 border-t border-black/10 pt-5">
-          <p className="text-sm text-black/50">
-            © 2026 Codit. All rights reserved.
-          </p>
-        </div>
-      </Container>
-    </footer>
-  )
+  return <footer className="rounded-t-[28px] bg-[#f6f5f8] text-black sm:rounded-t-[34px] lg:rounded-t-[40px]"><Container className="py-12 sm:py-16 lg:py-20">
+    <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.35fr_.65fr_1fr_.7fr] lg:gap-12">
+      <div><Link href="/" aria-label="Codit home" className="inline-flex rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"><Logo className="h-12" /></Link><p className="mt-4 max-w-xs text-sm leading-6 text-black/60">Learn through practical classes, real projects and mentor guidance.</p></div>
+      <div><h2 className="font-heading text-sm font-semibold text-black/70">Main</h2><ul className="mt-5 grid gap-2">{mainLinks.map((item) => <li key={item.href}><Link className={linkClass} href={item.href}>{item.label}</Link></li>)}</ul></div>
+      <div><h2 className="font-heading text-sm font-semibold text-black/70">Our Courses</h2><ul className="mt-5 grid gap-2">{courses.map(([label, slug]) => <li key={slug}><Link className={linkClass} href={`/courses/${slug}`}>{label}</Link></li>)}</ul></div>
+      <div><h2 className="font-heading text-sm font-semibold text-black/70">Find Us On</h2><div className="mt-5 flex gap-3">{socials.map(({ label, href, icon: Icon }) => <a key={label} href={href} aria-label={label} target="_blank" rel="noreferrer" className="inline-flex size-9 items-center justify-center rounded-full border border-brand/25 text-brand hover:bg-brand/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"><Icon className="size-4" /></a>)}</div></div>
+    </div>
+    <div className="mt-14 flex flex-col gap-3 border-t border-black/10 pt-6 text-sm text-black/50 sm:flex-row sm:items-center sm:justify-between"><p>© 2026 codit. All rights reserved.</p><p>Terms and Conditions | Privacy Policy</p></div>
+  </Container></footer>
 }

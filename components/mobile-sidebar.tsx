@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { X } from 'lucide-react'
+import { ChevronDown, X } from 'lucide-react'
 import { Logo } from '@/components/logo'
 import { cn } from '@/lib/utils'
 
@@ -10,10 +10,13 @@ type MobileSidebarProps = {
     open: boolean
     onClose: () => void
     links: Array<{ label: string; href: string; active?: boolean }>
+    courses?: Array<{ label: string; href: string }>
+    coursesActive?: boolean
 }
 
-export function MobileSidebar({ open, onClose, links }: MobileSidebarProps) {
+export function MobileSidebar({ open, onClose, links, courses = [], coursesActive = false }: MobileSidebarProps) {
     const sidebarRef = useRef<HTMLDivElement>(null)
+    const [coursesOpen, setCoursesOpen] = useState(false)
 
     useEffect(() => {
         if (!open) return
@@ -88,7 +91,7 @@ export function MobileSidebar({ open, onClose, links }: MobileSidebarProps) {
                 )}
             >
                 <div className="flex items-center justify-between border-b border-black/10 px-5 py-4">
-                    <Link href="/#home" onClick={onClose} className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] rounded-sm">
+                    <Link href="/" onClick={onClose} className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] rounded-sm">
                         <Logo />
                     </Link>
                     <button
@@ -103,7 +106,7 @@ export function MobileSidebar({ open, onClose, links }: MobileSidebarProps) {
 
                 <nav className="flex flex-1 flex-col overflow-y-auto px-4 py-6">
                     <div className="flex flex-col gap-1">
-                        {links.map((link) => (
+                        {links.slice(0, -1).map((link) => (
                             <Link
                                 key={link.href}
                                 href={link.href}
@@ -114,6 +117,40 @@ export function MobileSidebar({ open, onClose, links }: MobileSidebarProps) {
                                         ? 'bg-[#df7a0f]/10 font-semibold text-[#df7a0f]'
                                         : 'text-[#0b1120]/75 hover:bg-[#df7a0f]/5 hover:text-[#df7a0f]',
                                 )}
+                            >
+                                {link.label}
+                            </Link>
+                        ))}
+                        <div className={cn('flex items-center rounded-lg hover:bg-[#df7a0f]/5 hover:text-[#df7a0f]', coursesActive ? 'bg-[#df7a0f]/10 font-semibold text-[#df7a0f]' : 'text-[#0b1120]/75')}>
+                            <Link href="/courses" onClick={onClose} className="flex min-h-12 flex-1 items-center rounded-l-lg px-4 py-3 font-heading text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f]">Courses</Link>
+                            <button
+                                type="button"
+                                onClick={() => setCoursesOpen((value) => !value)}
+                                className="inline-flex size-12 shrink-0 items-center justify-center rounded-r-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f]"
+                                aria-expanded={coursesOpen}
+                                aria-controls="mobile-course-links"
+                                aria-label="Toggle course links"
+                            >
+                                <ChevronDown className={cn('size-4 transition-transform duration-200', coursesOpen && 'rotate-180')} />
+                            </button>
+                        </div>
+                        <div id="mobile-course-links" className={cn('grid overflow-hidden transition-[grid-template-rows] duration-200', coursesOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')}>
+                            <div className="min-h-0">
+                                <div className="ml-4 flex flex-col border-l border-[#df7a0f]/25 pl-2">
+                                    {courses.map((course) => (
+                                        <Link key={course.href} href={course.href} onClick={onClose} className="rounded-lg px-4 py-2.5 font-heading text-sm text-[#0b1120]/70 hover:bg-[#df7a0f]/5 hover:text-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f]">
+                                            {course.label}
+                                        </Link>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                        {links.slice(-1).map((link) => (
+                            <Link
+                                key={link.href}
+                                href={link.href}
+                                onClick={onClose}
+                                className="rounded-lg px-4 py-3 font-heading text-base text-[#0b1120]/75 transition-colors hover:bg-[#df7a0f]/5 hover:text-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f]"
                             >
                                 {link.label}
                             </Link>

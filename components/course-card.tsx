@@ -9,15 +9,15 @@ type CourseCardProps = { course: Course; priority?: boolean; variant?: 'compact'
 
 export function CourseCard({ course, priority = false, variant = 'featured' }: CourseCardProps) {
   if (variant === 'compact') {
-    return <article id={course.slug} className="group flex min-w-0 flex-col overflow-hidden rounded-[20px] border border-black/10 bg-white transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-brand/35 hover:shadow-[var(--shadow-card)]">
-      <div className="relative aspect-[1.42] overflow-hidden bg-[#fff7f3]">
-        <Image src={course.image} alt={course.imageAlt ?? `${course.title} course illustration`} fill priority={priority} sizes="(max-width:768px) 92vw,(max-width:1024px) 46vw,360px" className="object-cover transition-transform duration-500 group-hover:scale-[1.025]" />
+    return <article id={course.slug} className="group flex min-w-0 flex-col overflow-hidden rounded-[17px] border border-black/10 bg-white shadow-[0_6px_20px_rgba(11,17,32,.025)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_16px_38px_rgba(11,17,32,.09)]">
+      <div className="relative aspect-[1.48] overflow-hidden bg-[#fff5ef]">
+        <Image src={course.image} alt={course.imageAlt} fill priority={priority} sizes="(max-width:639px) calc(100vw - 40px),(max-width:1023px) 46vw,290px" className="object-cover transition-transform duration-500 group-hover:scale-[1.025]" />
       </div>
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-heading text-xl font-bold leading-[1.3] sm:text-[22px]">{course.title}</h3>
-        <p className="mt-2.5 text-sm leading-6 text-black/70 sm:text-base">{course.shortDescription}</p>
-        <div className="mt-4 flex flex-wrap gap-2.5">{course.technologies.slice(0, 4).map((technology) => <TechnologyPill key={technology} label={technology} className="border-0" />)}</div>
-        <Link href={`/courses/${course.slug}`} className={buttonVariants({ variant: 'text', className: 'mt-auto w-fit pt-7 focus-visible:ring-offset-2' })}>Learn More <ArrowRight className="size-4" /></Link>
+      <div className="flex flex-1 flex-col p-4 sm:p-[18px]">
+        <h3 className="font-heading text-[17px] font-bold leading-[1.3]">{course.title}</h3>
+        <p className="mt-2 text-[13px] leading-5 text-black/60">{course.shortDescription}</p>
+        <div className="mt-3 flex flex-wrap gap-2">{course.technologies.slice(0, 4).map((technology) => <TechnologyPill key={technology} label={technology} className="border-0 bg-[#f7f7f7] px-2.5 py-1 text-[11px]" />)}</div>
+        <Link href={`/courses/${course.slug}`} className={buttonVariants({ variant: 'text', className: 'mt-auto w-fit pt-5 text-[12px] focus-visible:ring-offset-2' })}>Learn More <ArrowRight className="size-3.5" /></Link>
       </div>
     </article>
   }

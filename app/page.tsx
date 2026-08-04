@@ -2,7 +2,6 @@ import { Hero } from '@/components/hero'
 import { AboutSection } from '@/components/about'
 import { WhyChooseUs } from '@/components/why-choose-us'
 import { Courses } from '@/components/courses'
-import { HomeContactCta } from '@/components/home-contact-cta'
 import { Testimonials } from '@/components/testimonials'
 
 export default function Page() {
@@ -13,7 +12,6 @@ export default function Page() {
       <WhyChooseUs />
       <Courses />
       <Testimonials />
-      <HomeContactCta />
     </main>
   )
 }

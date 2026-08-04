@@ -1,12 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { CourseCta } from '@/components/course-detail/course-cta'
 import { CourseHero } from '@/components/course-detail/course-hero'
-import { CourseOverview } from '@/components/course-detail/course-overview'
-import { ModuleList } from '@/components/course-detail/module-list'
-import { ProjectsSection } from '@/components/course-detail/projects-section'
-import { SkillsSection } from '@/components/course-detail/skills-section'
-import { TechnologyStack } from '@/components/course-detail/technology-stack'
+import { RelatedCourses } from '@/components/course-detail/related-courses'
 import { courseCatalog, getCourseBySlug } from '@/lib/course-data'
 import { JsonLd } from '@/components/json-ld'
 import { siteConfig } from '@/lib/site-config'
@@ -58,7 +53,7 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
   }
 
   return (
-    <main className="bg-navy text-white">
+    <main className="bg-white text-navy">
       <JsonLd
         data={{
           '@context': 'https://schema.org',
@@ -75,18 +70,13 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
           teaches: course.outcomes,
           syllabusSections: course.modules.map((module) => ({
             '@type': 'Syllabus',
-            name: module,
+            name: module.title,
           })),
           inLanguage: 'en-IN',
         }}
       />
       <CourseHero course={course} />
-      <CourseOverview overview={course.overview} />
-      <TechnologyStack technologies={course.technologies} />
-      <ModuleList modules={course.modules} />
-      <ProjectsSection course={course} />
-      <SkillsSection course={course} />
-      <CourseCta course={course} />
+      <RelatedCourses course={course} />
     </main>
   )
 }

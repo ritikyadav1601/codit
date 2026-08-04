@@ -1,0 +1,16 @@
+.content { animation: heroReveal .65s cubic-bezier(.22,1,.36,1) both; }
+.cursorLeft { animation: floatLeft 5s ease-in-out infinite; }
+.cursorRight { animation: floatRight 5.6s ease-in-out infinite -.8s; }
+.starOne { animation: starDrift 7s ease-in-out infinite; }
+.starTwo { animation: starDrift 8s ease-in-out infinite -1.4s; }
+.glow { animation: glowPulse 7s ease-in-out infinite; }
+
+@keyframes heroReveal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes floatLeft { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(5px,-7px,0); } }
+@keyframes floatRight { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(-5px,-8px,0); } }
+@keyframes starDrift { 0%,100% { transform: rotate(30deg) scale(1); } 50% { transform: rotate(36deg) scale(1.06); } }
+@keyframes glowPulse { 0%,100% { opacity: .72; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .content, .cursorLeft, .cursorRight, .starOne, .starTwo, .glow { animation: none; }
+}

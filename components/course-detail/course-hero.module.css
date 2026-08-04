@@ -28,3 +28,8 @@
 }
 @media (max-width: 420px) { .iconField { gap: 6px; } .iconItem { border-radius: 14px; } .iconItem span { font-size: .54rem; } }
 @media (prefers-reduced-motion: reduce) { .iconItem { animation: none; } }
+
+.toolItem { animation: toolReveal .5s cubic-bezier(.22,1,.36,1) both; transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease; }
+.toolItem:hover { transform: translateY(-3px); border-color: rgba(223,122,15,.3); box-shadow: 0 10px 24px rgba(11,17,32,.08); }
+@keyframes toolReveal { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .toolItem { animation: none; transition: none; } }

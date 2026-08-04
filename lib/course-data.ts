@@ -34,6 +34,18 @@ import {
 } from 'lucide-react'
 
 export const COURSE_ENQUIRY_EVENT = 'codit:course-enquiry'
+export const OPEN_ENQUIRY_EVENT = 'codit:open-enquiry'
+
+export type CourseModule = {
+  title: string
+  description: string
+}
+
+export type CourseProject = {
+  title: string
+  description: string
+  technologies: string[]
+}
 
 export type Course = {
   id: string
@@ -43,18 +55,24 @@ export type Course = {
   overview: string
   technologies: string[]
   heroTechnologies: Array<{ name: string; icon: LucideIcon; brand?: string }>
-  modules: string[]
-  projects: string[]
+  modules: CourseModule[]
+  projects: CourseProject[]
   outcomes: string[]
   icon: LucideIcon
   metaTitle: string
   metaDescription: string
   image: string
-  imageAlt?: string
+  imageAlt: string
   floatingIcons?: string[]
 }
 
-export const courseCatalog: Course[] = [
+type CourseSource = Omit<Course, 'modules' | 'projects' | 'imageAlt'> & {
+  modules: string[]
+  projects: string[]
+  imageAlt?: string
+}
+
+const courseSources: CourseSource[] = [
   {
     id: 'course-frontend-development',
     image: '/images/frontend.png',
@@ -65,16 +83,17 @@ export const courseCatalog: Course[] = [
     overview:
       'Build a practical frontend foundation with semantic HTML, modern CSS, JavaScript, React and Next.js. You will learn how professional interfaces are structured, styled, connected to APIs and prepared for deployment.',
     technologies: [
-      'HTML',
-      'CSS',
       'JavaScript',
       'Bootstrap',
-      'Tailwind CSS',
+      'HTML',
+      'CSS3',
+      'Angular.js',
+      'Vue.js',
       'React.js',
-      'Next.js',
+      'Materialize',
+      'Tailwind CSS',
+      'Material UI',
       'TypeScript',
-      'Git',
-      'GitHub',
     ],
     heroTechnologies: [
       { name: 'HTML', icon: FileCode2, brand: 'html5' },
@@ -429,6 +448,20 @@ export const courseCatalog: Course[] = [
       'Learn Data Science and AI with Python, Pandas, SQL, visualization, machine learning basics and real projects at codit.',
   },
 ]
+
+export const courseCatalog: Course[] = courseSources.map((course) => ({
+  ...course,
+  imageAlt: course.imageAlt ?? `${course.title} course illustration`,
+  modules: course.modules.map((title) => ({
+    title,
+    description: 'Focused learning with practical application.',
+  })),
+  projects: course.projects.map((title, index) => ({
+    title,
+    description: 'Apply the course concepts in a focused, practical build.',
+    technologies: course.technologies.slice(index, index + 3),
+  })),
+}))
 
 export function getCourseBySlug(slug: string) {
   return courseCatalog.find((course) => course.slug === slug)

@@ -1,8 +1,7 @@
-import Link from 'next/link'
 import { Mail, MapPin, Phone } from 'lucide-react'
 
 import { Container } from '@/components/ui/container'
-import { buttonVariants } from '@/components/ui/button'
+import { EnquiryButton } from '@/components/enquiry-button'
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from '@/components/social-icons'
 import SectionTag from '@/components/ui/section-tag'
 
@@ -16,7 +15,7 @@ export function HomeContactCta() {
   return <section className="overflow-hidden bg-white py-16 sm:py-20 lg:py-28">
     <Container className="grid items-center gap-10 lg:grid-cols-[1fr_1.18fr] lg:gap-12">
       <div className="max-w-113"><SectionTag title="Contact Us" /><h2 className="mt-4 font-heading text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.5] text-[#0b1120]">Let&apos;s Talk<span className="text-[#df7a0f]">.</span></h2><p className="mt-2 font-heading text-sm leading-6 text-black/70 sm:text-base">Learn through practical classes, real projects and mentor guidance.</p>
-        <Link href="/contact" className={buttonVariants({ size: 'lg', className: 'mt-10 px-9 font-heading font-semibold shadow-[0_0_32px_rgba(223,122,15,.4)]' })}>Schedule a Free Class</Link>
+        <EnquiryButton className="mt-10 h-12 px-9 font-heading font-semibold shadow-[0_0_32px_rgba(223,122,15,.4)]">Schedule a Free Class</EnquiryButton>
         <div className="mt-7 flex items-center gap-6"><span className="font-heading text-sm text-black/70 sm:text-base">Find Us On:</span><div className="flex gap-3.5"><a href="https://www.instagram.com/codit.learn/" aria-label="Instagram" className="text-[#df7a0f]"><InstagramIcon className="size-8.5" /></a><a href="https://www.facebook.com/" aria-label="Facebook" className="text-[#df7a0f]"><FacebookIcon className="size-8.5" /></a><a href="https://www.linkedin.com/company/coditsoftwares/about/" aria-label="LinkedIn" className="text-[#df7a0f]"><LinkedinIcon className="size-8.5" /></a></div></div>
       </div>
       <div className="relative aspect-640/493 overflow-hidden rounded-[24px] bg-[#f6f5f8]">

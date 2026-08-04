@@ -1,145 +1,96 @@
 import type { Course } from '@/lib/course-data'
-import { ArrowRight, BookOpenCheck, ChevronRight } from 'lucide-react'
-import Link from 'next/link'
 import Image from 'next/image'
 import { Container } from '@/components/ui/container'
+import { InnerPageHero } from '@/components/inner-page-hero'
 import {
-  siCss,
-  siExpress,
-  siFigma,
-  siFlutter,
-  siGit,
-  siGoogleanalytics,
-  siGooglesearchconsole,
-  siHtml5,
-  siJavascript,
-  siMongodb,
-  siMysql,
-  siNextdotjs,
-  siNodedotjs,
-  siNumpy,
-  siPandas,
-  siPostman,
-  siPython,
-  siReact,
-  siSocketdotio,
-  siTailwindcss,
-  siTypescript,
+  siAngular, siBootstrap, siDart, siExpress, siFigma, siFlutter, siGit,
+  siGoogleanalytics, siGooglesearchconsole, siMaterialdesignicons, siMongodb,
+  siMui, siMysql, siNextdotjs, siNodedotjs, siNumpy, siPandas, siPostman,
+  siPython, siReact, siSocketdotio, siTailwindcss, siTypescript, siVuedotjs,
+  type SimpleIcon,
 } from 'simple-icons'
 import styles from './course-hero.module.css'
 
-const brandIcons = {
-  html5: siHtml5,
-  css: siCss,
-  javascript: siJavascript,
-  typescript: siTypescript,
+const localMarks: Record<string, string> = {
+  JavaScript: '/figma/javascript.svg',
+  HTML: '/figma/html.svg',
+  CSS3: '/figma/css3.svg',
+  'React.js': '/figma/react.svg',
+  'Adobe XD': '/technology-icons/adobe-xd.svg',
+  Canva: '/technology-icons/canva.svg',
+  'Adobe Illustrator': '/technology-icons/adobe-illustrator.svg',
+  Matplotlib: '/technology-icons/matplotlib.svg',
+}
+
+const brandMarks: Record<string, SimpleIcon> = {
+  Bootstrap: siBootstrap,
+  'Angular.js': siAngular,
+  'Vue.js': siVuedotjs,
+  Materialize: { ...siMaterialdesignicons, hex: 'EF6F8E' },
+  'Tailwind CSS': siTailwindcss,
+  'Material UI': siMui,
+  TypeScript: siTypescript,
+  'React Native': siReact,
+  Flutter: siFlutter,
+  Dart: siDart,
+  'Next.js': siNextdotjs,
+  Git: siGit,
+  'Node.js': siNodedotjs,
+  'Express.js': siExpress,
+  MongoDB: siMongodb,
+  MySQL: siMysql,
+  'Socket.IO': siSocketdotio,
+  Postman: siPostman,
+  Figma: siFigma,
+  Python: siPython,
+  NumPy: siNumpy,
+  Pandas: siPandas,
+  'Google Analytics': siGoogleanalytics,
+  'Google Search Console': siGooglesearchconsole,
   react: siReact,
-  nextjs: { ...siNextdotjs, hex: 'FFFFFF' },
-  tailwindcss: siTailwindcss,
+  flutter: siFlutter,
+  nextjs: siNextdotjs,
   git: siGit,
   nodejs: siNodedotjs,
-  express: { ...siExpress, hex: 'FFFFFF' },
+  express: siExpress,
   mongodb: siMongodb,
   mysql: siMysql,
+  socketio: siSocketdotio,
   postman: siPostman,
-  socketio: { ...siSocketdotio, hex: 'FFFFFF' },
-  flutter: siFlutter,
   figma: siFigma,
-  'google-analytics': siGoogleanalytics,
-  'google-search-console': siGooglesearchconsole,
   python: siPython,
   numpy: siNumpy,
   pandas: siPandas,
-} as const
-
-const localBrandIcons: Record<string, string> = {
-  'adobe-xd': '/technology-icons/adobe-xd.svg',
-  canva: '/technology-icons/canva.svg',
-  'adobe-illustrator': '/technology-icons/adobe-illustrator.svg',
-  matplotlib: '/technology-icons/matplotlib.svg',
+  'google-analytics': siGoogleanalytics,
+  'google-search-console': siGooglesearchconsole,
 }
 
-type CourseHeroProps = {
-  course: Course
+function TechnologyMark({ name, brand, fallback: Fallback }: { name: string; brand?: string; fallback: Course['icon'] }) {
+  const local = localMarks[name]
+  const brandIcon = brandMarks[name] ?? (brand ? brandMarks[brand] : undefined)
+  if (local) return <Image src={local} alt="" width={35} height={35} className="size-5.5 sm:size-8.75 object-contain" />
+  if (brandIcon) return <svg viewBox="0 0 24 24" className="size-5.5 sm:size-8.75" fill={`#${brandIcon.hex}`} aria-hidden="true"><path d={brandIcon.path} /></svg>
+  return <Fallback className="size-5 text-brand" aria-hidden="true" />
 }
 
-export function CourseHero({ course }: CourseHeroProps) {
-  const Icon = course.icon
-
+export function CourseHero({ course }: { course: Course }) {
   return (
-    <section className="relative overflow-hidden bg-[#0B1120] px-4 pb-10 pt-8 text-white sm:px-6 sm:pb-12 sm:pt-10 lg:px-8">
-      <div className="pointer-events-none absolute right-0 top-0 size-80 rounded-full bg-[#df7a0f]/6 blur-3xl" />
+    <section className="relative overflow-hidden bg-white text-[#0b1120]">
+      <InnerPageHero badge="Our Courses" title={course.title} description={course.shortDescription} ctaLabel="Request a call" accentMode="course" course={course.title} />
       <Container>
-        <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-2 text-sm text-slate-400">
-            <li>
-              <Link href="/#home" className="rounded-sm transition-colors hover:text-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true"><ChevronRight className="size-4" /></li>
-            <li>
-              <Link href="/courses" className="rounded-sm transition-colors hover:text-[#df7a0f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]">
-                Courses
-              </Link>
-            </li>
-            <li aria-hidden="true"><ChevronRight className="size-4" /></li>
-            <li aria-current="page" className="font-semibold text-slate-200">{course.title}</li>
-          </ol>
-        </nav>
-
-        <div className="mt-7 grid gap-7 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] lg:items-center lg:gap-10">
-          <div className="min-w-0 max-w-3xl">
-            <div className="flex items-center gap-3">
-              <span className="flex size-10 items-center justify-center rounded-lg bg-[#df7a0f]/15 text-[#df7a0f] ring-1 ring-[#df7a0f]/25">
-                <Icon className="size-5" aria-hidden="true" />
-              </span>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#df7a0f]">codit Course</p>
-            </div>
-            <h1 className="mt-4 font-heading text-3xl font-extrabold leading-tight text-white text-balance sm:text-4xl lg:text-[2.75rem]">{course.title}</h1>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">{course.shortDescription}</p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {course.technologies.slice(0, 5).map((technology) => (
-                <span key={technology} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-slate-200">{technology}</span>
-              ))}
-            </div>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link href={`/contact?course=${course.slug}`} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#df7a0f] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#c96b0b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]">
-                Enquire Now <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-              <Link href="#curriculum" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold text-slate-200 transition hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f]">
-                <BookOpenCheck className="size-4 text-[#df7a0f]" aria-hidden="true" /> View Curriculum
-              </Link>
-            </div>
-          </div>
-
-          <aside className={`${styles.visualPanel} rounded-2xl border border-white/10 bg-[#111827]/90 shadow-2xl shadow-black/20`} aria-label={`${course.title} technology toolkit`}>
-            <Image src={course.image} alt={`${course.title} course preview`} fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover opacity-20" />
-            <div className={styles.grid} aria-hidden="true" />
-            <div className={styles.glow} aria-hidden="true" />
-            <p className={styles.eyebrow}>Course toolkit</p>
-            <div className={styles.iconField}>
-              {course.heroTechnologies.map(({ name, icon: TechnologyIcon, brand }, index) => {
-                const brandIcon = brand ? brandIcons[brand as keyof typeof brandIcons] : undefined
-                const localBrandIcon = brand ? localBrandIcons[brand] : undefined
-
-                return (
-                <div key={name} className={`${styles.iconItem} ${styles[`item${index + 1}`]}`} title={name}>
-                  {brandIcon ? (
-                    <svg className={styles.brandMark} role="img" aria-label={`${name} logo`} viewBox="0 0 24 24" fill={`#${brandIcon.hex}`}>
-                      <path d={brandIcon.path} />
-                    </svg>
-                  ) : localBrandIcon ? (
-                    <Image className={styles.brandMark} src={localBrandIcon} alt={`${name} logo`} width={24} height={24} />
-                  ) : (
-                    <TechnologyIcon aria-hidden="true" />
-                  )}
-                  <span>{name}</span>
-                </div>
-                )
-              })}
-            </div>
-          </aside>
+        <div className="pb-20 pt-4 text-center sm:pb-24">
+          <p className="font-heading text-xs font-semibold uppercase tracking-[.08em] text-black/65">Tools we use to build</p>
+          <ul className="mx-auto mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4 lg:gap-5">
+            {course.technologies.map((name, index) => {
+              const technology = course.heroTechnologies.find((item) => item.name.toLowerCase() === name.toLowerCase())
+              return (
+                <li key={name} style={{ animationDelay: `${index * 45}ms` }} className={`${styles.toolItem} sm:text-2xl lg:text-[26px] flex min-h-12 w-full max-w-65.5 items-center justify-center gap-3 rounded-full border border-black/10 bg-white px-4 text-sm font-normal`}>
+                  <TechnologyMark name={name} brand={technology?.brand} fallback={technology?.icon ?? course.icon} />
+                  <span className="truncate">{name}</span>
+                </li>
+              )
+            })}
+          </ul>
         </div>
       </Container>
     </section>
