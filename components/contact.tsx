@@ -18,6 +18,7 @@ import Link from 'next/link'
 import { type FormEvent, useEffect, useState } from 'react'
 import { Container } from '@/components/ui/container'
 import { IconBox } from '@/components/ui/icon-box'
+import { SectionHeader } from '@/components/ui/section-header'
 import { submitEnquiry } from '@/lib/enquiry'
 
 type FormValues = {
@@ -169,8 +170,8 @@ export function Contact({ initialCourseSlug }: ContactProps) {
 
   function fieldClass(field: keyof FormValues) {
     return cn(
-      'mt-2 w-full rounded-lg border bg-[#0B1120] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-[#df7a0f] focus:ring-3 focus:ring-[#df7a0f]/20',
-      errors[field] ? 'border-red-400' : 'border-[#2A3242]',
+      'mt-2 min-h-12 w-full rounded-xl border bg-[#fafafa] px-4 py-3 text-sm text-navy outline-none transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-black/40 hover:border-black/20 focus:border-brand focus:bg-white focus:ring-3 focus:ring-brand/15',
+      errors[field] ? 'border-red-500' : 'border-black/10',
     )
   }
 
@@ -181,23 +182,30 @@ export function Contact({ initialCourseSlug }: ContactProps) {
   return (
     <section
       id="contact"
-      className="scroll-mt-24 bg-[#0B1120] py-12 text-white sm:py-14 lg:py-16"
+      className="scroll-mt-24 overflow-hidden bg-[#f7f7f8] py-14 sm:py-18 lg:py-24"
     >
       <Container>
-        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
-          <aside className="rounded-2xl border border-[#2A3242] bg-[#111827] p-6 shadow-xl shadow-black/15 sm:p-7 lg:p-8">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#df7a0f]">
-              Book Free Demo
+        <SectionHeader
+          eyebrow="Contact Us"
+          title="Let’s start your learning journey"
+          description="Tell us what you want to learn and our team will help you choose the right course, batch and next step."
+          className="mb-10 sm:mb-12"
+        />
+
+        <div className="grid items-stretch gap-6 lg:grid-cols-[0.88fr_1.12fr] lg:gap-8">
+          <aside className="rounded-3xl border border-black/8 bg-white p-6 shadow-[0_18px_55px_rgba(11,17,32,0.07)] sm:p-8 lg:p-10">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">
+              Book a Free Demo
             </p>
-            <h2 className="mt-3 max-w-md font-heading text-4xl font-extrabold leading-tight text-white text-balance">
+            <h2 className="mt-3 max-w-md font-heading text-3xl font-semibold leading-tight text-navy text-balance sm:text-4xl">
               Talk to Codit admissions
             </h2>
-            <p className="mt-4 max-w-md text-base leading-7 text-slate-300">
+            <p className="mt-4 max-w-md text-base leading-7 text-black/60">
               Ready to start your digital journey? Share your details and our
               team will help you choose the right course, batch and next steps.
             </p>
 
-            <div className="my-7 h-px bg-[#2A3242]" />
+            <div className="my-7 h-px bg-black/8" />
 
             <ul className="space-y-5">
               {details.map(({ icon: Icon, label, value, href }) => (
@@ -206,18 +214,18 @@ export function Contact({ initialCourseSlug }: ContactProps) {
                     <Icon className="size-5" />
                   </IconBox>
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">
+                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-black/45">
                       {label}
                     </p>
                     {href ? (
                       <Link
                         href={href}
-                        className="mt-1 block text-base font-semibold leading-7 text-white transition-colors hover:text-[#df7a0f]"
+                        className="mt-1 block text-base font-semibold leading-7 text-navy transition-colors hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand"
                       >
                         {value}
                       </Link>
                     ) : (
-                      <p className="mt-1 text-base font-semibold leading-7 text-white">
+                      <p className="mt-1 text-base font-semibold leading-7 text-navy">
                         {value}
                       </p>
                     )}
@@ -230,13 +238,13 @@ export function Contact({ initialCourseSlug }: ContactProps) {
           <form
             noValidate
             onSubmit={handleSubmit}
-            className="rounded-2xl border border-[#2A3242] bg-[#111827] p-5 shadow-xl shadow-black/15 sm:p-6 lg:p-8"
+            className="rounded-3xl border border-black/8 bg-white p-5 shadow-[0_18px_55px_rgba(11,17,32,0.07)] sm:p-8 lg:p-10"
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="fullName"
-                  className="text-sm font-bold text-white"
+                  className="text-sm font-bold text-navy"
                 >
                   Full Name
                 </label>
@@ -259,7 +267,7 @@ export function Contact({ initialCourseSlug }: ContactProps) {
               </div>
 
               <div>
-                <label htmlFor="email" className="text-sm font-bold text-white">
+                <label htmlFor="email" className="text-sm font-bold text-navy">
                   Email
                 </label>
                 <input
@@ -282,7 +290,7 @@ export function Contact({ initialCourseSlug }: ContactProps) {
               </div>
 
               <div>
-                <label htmlFor="phone" className="text-sm font-bold text-white">
+                <label htmlFor="phone" className="text-sm font-bold text-navy">
                   Phone Number
                 </label>
                 <input
@@ -305,7 +313,7 @@ export function Contact({ initialCourseSlug }: ContactProps) {
               </div>
 
               <div>
-                <label htmlFor="course" className="text-sm font-bold text-white">
+                <label htmlFor="course" className="text-sm font-bold text-navy">
                   Course of Interest
                 </label>
                 <select
@@ -317,14 +325,14 @@ export function Contact({ initialCourseSlug }: ContactProps) {
                   aria-invalid={Boolean(errors.course)}
                   aria-describedby={errorId('course')}
                 >
-                  <option value="" className="bg-[#111827]">
+                  <option value="" className="bg-white">
                     Select course
                   </option>
                   {courseSelectOptions.map((course) => (
                     <option
                       key={course.slug}
                       value={course.title}
-                      className="bg-[#111827]"
+                      className="bg-white"
                     >
                       {course.title}
                     </option>
@@ -338,8 +346,8 @@ export function Contact({ initialCourseSlug }: ContactProps) {
               </div>
 
               <div className="sm:col-span-2">
-                <label htmlFor="message" className="text-sm font-bold text-white">
-                  Message <span className="font-medium text-slate-400">(optional)</span>
+                <label htmlFor="message" className="text-sm font-bold text-navy">
+                  Message <span className="font-medium text-black/45">(optional)</span>
                 </label>
                 <textarea
                   id="message"
@@ -365,10 +373,10 @@ export function Contact({ initialCourseSlug }: ContactProps) {
                 className={cn(
                   'mt-5 flex items-start gap-3 rounded-md border px-4 py-3 text-sm font-medium',
                   status === 'success'
-                    ? 'border-green-400/30 bg-green-400/10 text-green-200'
+                    ? 'border-green-600/20 bg-green-50 text-green-800'
                     : status === 'error'
-                      ? 'border-red-400/30 bg-red-400/10 text-red-200'
-                      : 'border-[#df7a0f]/30 bg-[#df7a0f]/10 text-slate-100',
+                      ? 'border-red-600/20 bg-red-50 text-red-800'
+                      : 'border-brand/25 bg-brand/8 text-navy',
                 )}
               >
                 {status === 'loading' ? (
@@ -385,7 +393,7 @@ export function Contact({ initialCourseSlug }: ContactProps) {
             <button
               type="submit"
               disabled={status === 'loading'}
-              className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#df7a0f] px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#df7a0f] hover:shadow-lg hover:shadow-[#df7a0f]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111827] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70"
+              className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white shadow-[0_10px_28px_rgba(223,122,15,0.34),0_0_22px_rgba(223,122,15,0.16)] transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[#c96c0b] hover:shadow-[0_14px_34px_rgba(223,122,15,0.42),0_0_28px_rgba(223,122,15,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-3 focus-visible:ring-offset-white disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70 disabled:shadow-none"
             >
               {status === 'loading' && <Loader2 className="size-4 animate-spin" />}
               {status === 'loading' ? 'Sending...' : 'Book Free Demo'}

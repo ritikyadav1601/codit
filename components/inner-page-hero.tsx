@@ -26,19 +26,19 @@ export function InnerPageHero({
   const isBlog = accentMode === "blog";
 
   return (
-    <section className="relative isolate bg-white px-0 py-16 sm:py-20 lg:pb-44 lg:pt-[76px]">
+    <section className="relative isolate bg-white px-0 py-16 sm:py-20 lg:pb-44 lg:pt-19">
       <div
         aria-hidden="true"
         className={cn(
           styles.glow,
-          "pointer-events-none absolute -right-52 -top-52 -z-10 size-[470px] rounded-full bg-[radial-gradient(circle,rgba(223,122,15,.14),transparent_68%)] blur-2xl",
+          "pointer-events-none absolute -right-52 -top-52 -z-10 size-117.5 rounded-full bg-[radial-gradient(circle,rgba(223,122,15,.14),transparent_68%)] blur-2xl",
         )}
       />
       <div
         aria-hidden="true"
         className={cn(
           styles.glow,
-          "pointer-events-none absolute -bottom-64 -left-56 -z-10 size-[500px] rounded-full bg-[radial-gradient(circle,rgba(223,122,15,.13),transparent_68%)] blur-2xl",
+          "pointer-events-none absolute -bottom-64 -left-56 -z-10 size-125 rounded-full bg-[radial-gradient(circle,rgba(223,122,15,.13),transparent_68%)] blur-2xl",
         )}
       />
       <Container className="relative flex flex-col items-center text-center">
@@ -49,7 +49,7 @@ export function InnerPageHero({
           <h1 className="mt-5 bg-[linear-gradient(115deg,#0b1120_0%,#0b1120_78%,#df7a0f_96%)] bg-clip-text font-heading text-[clamp(2.375rem,5.2vw,4rem)] font-extrabold leading-[1.16] tracking-[-.04em] text-transparent [-webkit-background-clip:text] [-webkit-text-fill-color:transparent]">
             {title}
           </h1>
-          <p className="mt-5 max-w-[550px] text-[15px] leading-6 text-black/70 sm:text-base">
+          <p className="mt-5 max-w-137.5 text-[15px] leading-6 text-black/70 sm:text-base">
             {description}
           </p>
           <EnquiryButton
@@ -68,8 +68,8 @@ export function InnerPageHero({
             isCourse
               ? "-left-6 top-38.75"
               : isBlog
-                ? "-left-6 top-[185px]"
-                : "-left-6 top-[145px]",
+                ? "-left-6 top-46.25"
+                : "-left-6 top-36.25",
           )}
         >
           <Image
@@ -89,10 +89,10 @@ export function InnerPageHero({
             styles.cursorRight,
             "pointer-events-none absolute hidden flex-col items-start lg:flex",
             isCourse
-              ? "right-20 top-[275px]"
+              ? "right-20 top-68.75"
               : isBlog
-                ? "right-20 top-[300px]"
-                : "right-20 top-[265px]",
+                ? "right-20 top-75"
+                : "right-20 top-66.25",
           )}
         >
           <Image

@@ -25,7 +25,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
     typeof params?.course === 'string' ? params.course : params?.course?.[0]
 
   return (
-    <main className="bg-navy">
+    <main className="bg-white">
       <Contact initialCourseSlug={course} />
     </main>
   )
