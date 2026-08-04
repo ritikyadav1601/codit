@@ -115,8 +115,8 @@ export function InnerPageHero({
           aria-hidden="true"
           className={cn(
             styles.starOne,
-            "pointer-events-none absolute hidden size-[70px] opacity-60 md:block",
-            isCourse ? "right-[190px] -top-4" : "right-[190px] -top-5",
+            "pointer-events-none absolute hidden size-17.5 opacity-60 md:block",
+            isCourse ? "right-47.5 -top-4" : "right-47.5 -top-5",
           )}
         />
         <Image
@@ -127,7 +127,7 @@ export function InnerPageHero({
           aria-hidden="true"
           className={cn(
             styles.starTwo,
-            "pointer-events-none absolute hidden opacity-60 md:block md:size-14 lg:size-[70px]",
+            "pointer-events-none absolute hidden opacity-60 md:block md:size-14 lg:size-17.5",
             isCourse
               ? "left-42.5 top-71.25"
               : isBlog

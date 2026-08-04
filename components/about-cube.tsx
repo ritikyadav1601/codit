@@ -53,7 +53,7 @@ function useOutcomeTextures() {
   return textures
 }
 
-function OutcomeCube({ faceIndex, reducedMotion, compact, hovered, pointer, onFaceChange }: { faceIndex: number; reducedMotion: boolean; compact: boolean; hovered: boolean; pointer: React.MutableRefObject<{ x: number; y: number }>; onFaceChange: (face: number) => void }) {
+function OutcomeCube({ faceIndex, reducedMotion, compact, hovered, pointer, scrollOffset, onFaceChange }: { faceIndex: number; reducedMotion: boolean; compact: boolean; hovered: boolean; pointer: React.MutableRefObject<{ x: number; y: number }>; scrollOffset: React.MutableRefObject<number>; onFaceChange: (face: number) => void }) {
   const cube = useRef<THREE.Group>(null); const visual = useRef<THREE.Group>(null); const target = useRef(orientations[faceIndex].clone())
   const dragging = useRef(false); const last = useRef({ x: 0, y: 0 }); const velocity = useRef({ x: 0, y: 0 }); const textures = useOutcomeTextures()
   useEffect(() => { target.current.copy(orientations[faceIndex]) }, [faceIndex])
@@ -64,8 +64,10 @@ function OutcomeCube({ faceIndex, reducedMotion, compact, hovered, pointer, onFa
     const cursorStrength = compact ? .022 : .038
     const presentationTiltX = compact ? .25 : .34
     const presentationTiltY = compact ? -.34 : -.48
-    visual.current.rotation.x = THREE.MathUtils.damp(visual.current.rotation.x, presentationTiltX + pointer.current.y * -cursorStrength + Math.sin(state.clock.elapsedTime * .32) * amplitude, 3, delta)
-    visual.current.rotation.y = THREE.MathUtils.damp(visual.current.rotation.y, presentationTiltY + pointer.current.x * cursorStrength + Math.sin(state.clock.elapsedTime * .24) * amplitude * 1.35, 3, delta)
+    const mobileAutoplay = compact && !reducedMotion ? state.clock.elapsedTime * .1 : 0
+    const scrollTilt = compact && !reducedMotion ? scrollOffset.current * .18 : 0
+    visual.current.rotation.x = THREE.MathUtils.damp(visual.current.rotation.x, presentationTiltX + pointer.current.y * -cursorStrength + scrollTilt + Math.sin(state.clock.elapsedTime * .32) * amplitude, 3, delta)
+    visual.current.rotation.y = THREE.MathUtils.damp(visual.current.rotation.y, presentationTiltY + pointer.current.x * cursorStrength + mobileAutoplay + scrollTilt * .65 + Math.sin(state.clock.elapsedTime * .24) * amplitude * 1.35, 3, delta)
     visual.current.position.y = reducedMotion ? 0 : Math.sin(state.clock.elapsedTime * .42) * .025
   })
   const snap = () => {
@@ -82,19 +84,31 @@ function OutcomeCube({ faceIndex, reducedMotion, compact, hovered, pointer, onFa
 }
 
 export default function AboutCube() {
-  const rootRef = useRef<HTMLDivElement>(null); const pointer = useRef({ x: 0, y: 0 }); const [faceIndex, setFaceIndex] = useState(0); const [hovered, setHovered] = useState(false); const [visible, setVisible] = useState(true); const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches); const [compact, setCompact] = useState(() => window.matchMedia('(max-width: 1023px)').matches); const [webgl] = useState(() => { try { const canvas = document.createElement('canvas'); return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl')) } catch { return false } })
+  const rootRef = useRef<HTMLDivElement>(null); const pointer = useRef({ x: 0, y: 0 }); const scrollOffset = useRef(0); const [faceIndex, setFaceIndex] = useState(0); const [hovered, setHovered] = useState(false); const [visible, setVisible] = useState(true); const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches); const [compact, setCompact] = useState(() => window.matchMedia('(max-width: 1023px)').matches); const [webgl] = useState(() => { try { const canvas = document.createElement('canvas'); return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl')) } catch { return false } })
   useEffect(() => { const motion = window.matchMedia('(prefers-reduced-motion: reduce)'); const tablet = window.matchMedia('(max-width: 1023px)'); const update = () => { setReducedMotion(motion.matches); setCompact(tablet.matches) }; motion.addEventListener('change', update); tablet.addEventListener('change', update); return () => { motion.removeEventListener('change', update); tablet.removeEventListener('change', update) } }, [])
   useEffect(() => { if (!rootRef.current) return; const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { rootMargin: '100px' }); observer.observe(rootRef.current); return () => observer.disconnect() }, [])
   useEffect(() => {
+    if (!compact || reducedMotion) { scrollOffset.current = 0; return }
+    const updateFromScroll = () => {
+      if (!rootRef.current) return
+      const bounds = rootRef.current.getBoundingClientRect()
+      const center = bounds.top + bounds.height / 2
+      scrollOffset.current = THREE.MathUtils.clamp((window.innerHeight / 2 - center) / window.innerHeight, -1, 1)
+    }
+    updateFromScroll()
+    window.addEventListener('scroll', updateFromScroll, { passive: true })
+    return () => window.removeEventListener('scroll', updateFromScroll)
+  }, [compact, reducedMotion])
+  useEffect(() => {
     if (!visible || reducedMotion || hovered) return
-    const autoplay = window.setInterval(() => setFaceIndex((currentIndex) => (currentIndex + 1) % outcomes.length), 5000)
+    const autoplay = window.setInterval(() => setFaceIndex((currentIndex) => (currentIndex + 1) % outcomes.length), compact ? 6500 : 5000)
     return () => window.clearInterval(autoplay)
-  }, [hovered, reducedMotion, visible])
+  }, [compact, hovered, reducedMotion, visible])
   const current = outcomes[faceIndex]
   return (
     <div
       ref={rootRef}
-      className="relative aspect-square w-full max-w-[300px] opacity-100 sm:max-w-[350px] md:max-w-[380px]"
+      className="relative aspect-square w-full max-w-[300px] touch-pan-y opacity-100 sm:max-w-[350px] md:max-w-[380px]"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => {
         setHovered(false)
@@ -113,7 +127,7 @@ export default function AboutCube() {
       <div
         className="absolute inset-x-0 top-0 h-[92%] cursor-grab overflow-hidden active:cursor-grabbing"
         role="img"
-        aria-label={`Learning outcome: ${current.title}. Drag the cube to inspect other outcomes.`}
+        aria-label={`Learning outcome: ${current.title}. ${compact ? 'The cube rotates automatically as you view and scroll.' : 'Drag the cube to inspect other outcomes.'}`}
       >
         <div
           aria-hidden="true"
@@ -145,6 +159,7 @@ export default function AboutCube() {
               compact={compact}
               hovered={hovered}
               pointer={pointer}
+              scrollOffset={scrollOffset}
               onFaceChange={setFaceIndex}
             />
           </Canvas>

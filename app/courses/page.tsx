@@ -6,7 +6,6 @@ import { Container } from '@/components/ui/container'
 import { Section } from '@/components/ui/section'
 import { SectionHeader } from '@/components/ui/section-header'
 import { CourseCard } from '@/components/course-card'
-import { Button } from '@/components/ui/button'
 import { InnerPageHero } from '@/components/inner-page-hero'
 
 export const metadata: Metadata = { title: 'Technology Courses', description: 'Explore Codit courses in frontend, backend, full stack, app development, UI/UX, SEO, data science and AI.', alternates: { canonical: '/courses' }, openGraph: { url: '/courses', title: 'Technology Courses | Codit', description: 'Explore practical, project-based technology courses at Codit in Hisar.' } }
