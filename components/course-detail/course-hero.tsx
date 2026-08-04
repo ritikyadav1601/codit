@@ -74,13 +74,43 @@ function TechnologyMark({ name, brand, fallback: Fallback }: { name: string; bra
 }
 
 export function CourseHero({ course }: { course: Course }) {
+  const midpoint = Math.ceil(course.technologies.length / 2)
+  const toolRows = [course.technologies.slice(0, midpoint), course.technologies.slice(midpoint)]
+
+  const renderTools = (names: string[], duplicate = false) => (
+    <ul
+      className={styles.toolGroup}
+      aria-label={duplicate ? undefined : `${course.title} tools`}
+      aria-hidden={duplicate || undefined}
+    >
+      {names.map((name) => {
+        const technology = course.heroTechnologies.find((item) => item.name.toLowerCase() === name.toLowerCase())
+        return (
+          <li key={name} className={styles.marqueeToolItem}>
+            <TechnologyMark name={name} brand={technology?.brand} fallback={technology?.icon ?? course.icon} />
+            <span>{name}</span>
+          </li>
+        )
+      })}
+    </ul>
+  )
+
   return (
     <section className="relative overflow-hidden bg-white text-[#0b1120]">
       <InnerPageHero badge="Our Courses" title={course.title} description={course.shortDescription} ctaLabel="Request a call" accentMode="course" course={course.title} />
       <Container>
         <div className="pb-20 pt-4 text-center sm:pb-24">
           <p className="font-heading text-xs font-semibold uppercase tracking-[.08em] text-black/65">Tools we use to build</p>
-          <ul className="mx-auto mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4 lg:gap-5">
+          <div className={`${styles.toolMarquee} mt-7 lg:hidden`} aria-label="Course technology stack">
+            {toolRows.map((row, index) => (
+              <div key={row.join('-')} className={`${styles.toolTrack} ${index === 0 ? styles.toolTrackForward : styles.toolTrackReverse}`}>
+                {renderTools(row)}
+                {renderTools(row, true)}
+              </div>
+            ))}
+          </div>
+
+          <ul className="mx-auto mt-7 hidden flex-wrap items-center justify-center gap-5 lg:flex">
             {course.technologies.map((name, index) => {
               const technology = course.heroTechnologies.find((item) => item.name.toLowerCase() === name.toLowerCase())
               return (

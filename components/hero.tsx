@@ -25,7 +25,7 @@ type TechnologyPillProps = (typeof technologies)[number]
 
 function TechnologyPill({ name, icon, rotate }: TechnologyPillProps) {
   return (
-    <li className={`technology-pill flex h-10 shrink-0 items-center gap-2 rounded-full border border-black/10 bg-white px-3.5 font-heading text-xs text-black sm:h-11 sm:px-4 sm:text-sm lg:h-12 lg:px-5 lg:text-base min-[1100px]:text-xl xl:h-16 xl:px-6.5 xl:text-[26px] ${rotate}`}>
+    <li className={`technology-pill flex h-10 shrink-0 items-center gap-2 rounded-full border border-black/10 bg-white px-3.5 font-heading text-xs text-black sm:h-11 sm:px-4 sm:text-sm lg:h-12 lg:px-5 lg:text-base xl:text-lg xl:h-16 xl:px-6.5 2xl:text-[26px] ${rotate}`}>
       <Image src={icon} alt="" width={43} height={43} className="size-5 object-contain sm:size-6 lg:size-7 xl:size-10.5" />
       <span>{name}</span>
     </li>
@@ -42,7 +42,7 @@ function TechnologyGroup({ items, duplicate = false }: { items: typeof technolog
 
 export function Hero() {
   return (
-    <section id="home" className="relative isolate overflow-hidden bg-white text-[#0b1120]">
+    <section id="home" className="relative isolate bg-white text-[#0b1120]">
       <div
         aria-hidden="true"
         className="hero-glow hero-glow-right pointer-events-none absolute -right-96 -top-80 -z-10 size-[928px] rounded-full bg-[radial-gradient(circle,rgba(223,122,15,0.17)_0%,rgba(223,122,15,0.08)_32%,rgba(223,122,15,0.025)_52%,transparent_72%)] blur-2xl"
@@ -128,10 +128,10 @@ export function Hero() {
       </div>
 
       <div className="hero-enter hero-enter-technology mx-auto hidden h-47.5 w-full max-w-328 shrink-0 flex-col justify-center px-5 lg:flex" aria-label="Technologies taught at Codit">
-        <ul className="flex items-center gap-1 pl-[8%]">
+        <ul className="flex w-full items-center justify-center gap-1">
           {firstTechnologyRow.slice(0, 5).map((technology) => <TechnologyPill key={technology.name} {...technology} />)}
         </ul>
-        <ul className="mt-0 flex items-center gap-1">
+        <ul className="mt-0 flex w-full items-center justify-center gap-1">
           {[firstTechnologyRow[5], ...secondTechnologyRow].map((technology) => <TechnologyPill key={technology.name} {...technology} />)}
         </ul>
       </div>
