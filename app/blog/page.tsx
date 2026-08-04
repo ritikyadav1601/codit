@@ -10,6 +10,9 @@ export const metadata: Metadata = { title: 'Blog', description: 'Read Codit arti
 export default function BlogPage() {
   return <main className="overflow-hidden bg-white text-navy">
     <InnerPageHero badge="Blog" title="Our Latest Blog" description="At Codit, we believe that great careers are built through practical learning, expert mentorship, and real-world experience." ctaLabel="Request a call" accentMode="blog" />
-    <Section className="relative pb-28 pt-0 lg:pb-36"><Container><h2 className="font-heading text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.5]">Recent Blog</h2><div className="mt-10 grid min-w-0 grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{blogPosts.map((post, index) => <BlogCard key={post.slug} post={post} priority={index < 3} />)}</div></Container></Section>
+    <Section className="relative pb-28 pt-0 lg:pb-36">
+      <Container>
+        <h2 className="font-heading text-[clamp(2rem,4vw,3rem)] font-medium leading-normal">Recent Blog</h2>
+        <div className="mt-10 grid min-w-0 grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{blogPosts.map((post, index) => <BlogCard key={post.slug} post={post} priority={index < 3} />)}</div></Container></Section>
   </main>
 }
