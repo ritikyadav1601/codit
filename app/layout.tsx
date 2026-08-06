@@ -2,12 +2,10 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Inter, Poppins } from 'next/font/google'
 import './globals.css'
-import { Navbar } from '@/components/navbar'
-import { Footer } from '@/components/footer'
 import { JsonLd } from '@/components/json-ld'
 import { siteConfig } from '@/lib/site-config'
-import { SchedulePopup } from '@/components/schedule-popup'
-import { HomeContactCta } from '@/components/home-contact-cta'
+import { getCourses } from '@/lib/sanity-content'
+import { SiteShell } from '@/components/site-shell'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -77,11 +75,12 @@ export const viewport: Viewport = {
   themeColor: '#0b1b3b',
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const courseNames = (await getCourses()).map((course) => course.title)
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
       <body className="overflow-x-clip bg-white antialiased">
@@ -112,12 +111,8 @@ export default function RootLayout({
             },
           ]}
         />
-        <Navbar />
-        {children}
+        <SiteShell courseNames={courseNames}>{children}</SiteShell>
         {process.env.NODE_ENV === 'production' && <Analytics />}
-        <HomeContactCta />
-        <Footer />
-        <SchedulePopup />
       </body>
     </html>
   )

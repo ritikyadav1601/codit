@@ -7,29 +7,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Container } from '@/components/ui/container'
 import SectionTag from '@/components/ui/section-tag'
 import { IconButton } from '@/components/ui/icon-button'
-
-const testimonials = [
-  {
-    quote: 'Made our event registration incredibly smooth. QR check-ins were fast, badge printing was instant, and attendees had a seamless experience from start to finish.',
-    name: 'Sarah Johnson',
-    role: 'Event Manager',
-    avatar: '/figma/testimonial-sarah.png',
-  },
-  {
-    quote: 'The lead retrieval feature helped our team capture and follow up with the right people without slowing down the event.',
-    name: 'Michael Chen',
-    role: 'Exhibition Director',
-    avatar: '/figma/testimonial-michael.png',
-  },
-  {
-    quote: 'From registration to on-site support, the entire experience felt organized, reliable and easy for our attendees.',
-    name: 'Emily Carter',
-    role: 'Conference Organizer',
-    avatar: '/figma/testimonial-emily.png',
-  },
-] as const
-
-type Testimonial = (typeof testimonials)[number]
+import type { Testimonial } from '@/lib/sanity-content'
 
 function TestimonialCard({ testimonial, active }: { testimonial: Testimonial; active: boolean }) {
   return (
@@ -86,8 +64,10 @@ function TestimonialCard({ testimonial, active }: { testimonial: Testimonial; ac
   )
 }
 
-export function Testimonials() {
+export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) {
   const [activeIndex, setActiveIndex] = useState(0)
+
+  if (!testimonials.length) return null
 
   const visibleTestimonials = [
     testimonials[activeIndex],

@@ -2,7 +2,7 @@ import { Hero } from '@/components/hero'
 import { AboutSection } from '@/components/about'
 import { WhyChooseUs } from '@/components/why-choose-us'
 import { Courses } from '@/components/courses'
-import { Testimonials } from '@/components/testimonials'
+import { TestimonialsSection } from '@/components/testimonials-section'
 
 export default function Page() {
   return (
@@ -11,7 +11,7 @@ export default function Page() {
       <AboutSection />
       <WhyChooseUs />
       <Courses />
-      <Testimonials />
+      <TestimonialsSection />
     </main>
   )
 }

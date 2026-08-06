@@ -34,7 +34,7 @@ export function BlogCard({
           {post.excerpt}
         </p>
         <Link
-          href={`/blog#${post.slug}`}
+          href={`/blog/${post.slug}`}
           className={buttonVariants({
             variant: "text",
             className: "mt-5 text-sm sm:text-base",

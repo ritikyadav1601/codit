@@ -1,406 +1,121 @@
 'use client'
 
-import {
-  COURSE_ENQUIRY_EVENT,
-  courseNames,
-  courseSelectOptions,
-} from '@/lib/course-data'
-import { cn } from '@/lib/utils'
+import { type FormEvent, useMemo, useState } from 'react'
 import {
   AlertCircle,
+  BarChart3,
+  Blocks,
   CheckCircle2,
+  Code2,
+  Database,
+  LayoutTemplate,
   Loader2,
   Mail,
   MapPin,
   Phone,
+  Search,
+  Smartphone,
 } from 'lucide-react'
-import Link from 'next/link'
-import { type FormEvent, useEffect, useState } from 'react'
-import { Container } from '@/components/ui/container'
-import { IconBox } from '@/components/ui/icon-box'
-import { SectionHeader } from '@/components/ui/section-header'
+
 import { submitEnquiry } from '@/lib/enquiry'
+import { cn } from '@/lib/utils'
+import { Container } from '@/components/ui/container'
 
-type FormValues = {
-  fullName: string
-  email: string
-  phone: string
-  course: string
-  message: string
-}
+type ContactProps = { initialCourseSlug?: string; courseOptions: Array<{ slug: string; title: string }> }
+type Status = 'idle' | 'loading' | 'success' | 'error'
 
-type FormErrors = Partial<Record<keyof FormValues, string>>
-type FormStatus = 'idle' | 'loading' | 'success' | 'error'
+const courseIcons = [LayoutTemplate, Database, Smartphone, BarChart3, Search, Blocks, Code2]
 
-const initialForm: FormValues = {
-  fullName: '',
-  email: '',
-  phone: '',
-  course: '',
-  message: '',
-}
-
-const details = [
-  {
-    icon: MapPin,
-    label: 'Visit Us',
-    value: 'Shiven, 1st Floor, Near Lazeez Hotel, Fawara Chowk, Hisar',
-  },
-  {
-    icon: Phone,
-    label: 'Call Us',
-    value: '7500500858, 7500500847',
-    href: 'tel:7500500858',
-  },
-  {
-    icon: Mail,
-    label: 'Email',
-    value: 'info@codit.in',
-    href: 'mailto:info@codit.in',
-  },
-]
-
-type ContactProps = {
-  initialCourseSlug?: string
-}
-
-function validateForm(values: FormValues) {
-  const errors: FormErrors = {}
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-  const phoneDigits = values.phone.replace(/\D/g, '')
-
-  if (values.fullName.trim().length < 2) {
-    errors.fullName = 'Enter your full name.'
-  }
-
-  if (!emailPattern.test(values.email.trim())) {
-    errors.email = 'Enter a valid email address.'
-  }
-
-  if (phoneDigits.length < 10 || phoneDigits.length > 15) {
-    errors.phone = 'Enter a valid phone number.'
-  }
-
-  if (!values.course) {
-    errors.course = 'Select a course.'
-  }
-
-  return errors
-}
-
-export function Contact({ initialCourseSlug }: ContactProps) {
-  const initialCourse = courseSelectOptions.find((course) => course.slug === initialCourseSlug)?.title ?? ''
-  const [values, setValues] = useState<FormValues>(() => ({ ...initialForm, course: initialCourse }))
-  const [errors, setErrors] = useState<FormErrors>({})
-  const [status, setStatus] = useState<FormStatus>('idle')
-  const [statusMessage, setStatusMessage] = useState('')
-
-  useEffect(() => {
-    const handleCourseEnquiry = (event: Event) => {
-      const courseTitle = (event as CustomEvent<string>).detail
-
-      if (!courseTitle || !courseNames.includes(courseTitle)) {
-        return
-      }
-
-      setValues((current) => ({
-        ...current,
-        course: courseTitle,
-      }))
-      setErrors((current) => {
-        const next = { ...current }
-        delete next.course
-        return next
-      })
-      setStatus('idle')
-      setStatusMessage('')
-    }
-
-    window.addEventListener(COURSE_ENQUIRY_EVENT, handleCourseEnquiry)
-
-    return () => {
-      window.removeEventListener(COURSE_ENQUIRY_EVENT, handleCourseEnquiry)
-    }
-  }, [])
-
-  function updateField(field: keyof FormValues, value: string) {
-    setValues((current) => ({
-      ...current,
-      [field]: value,
-    }))
-    setErrors((current) => {
-      const next = { ...current }
-      delete next[field]
-      return next
-    })
-    setStatus('idle')
-    setStatusMessage('')
-  }
+export function Contact({ initialCourseSlug, courseOptions }: ContactProps) {
+  const initialCourse = useMemo(
+    () => courseOptions.find((course) => course.slug === initialCourseSlug)?.title ?? courseOptions[0]?.title ?? '',
+    [initialCourseSlug, courseOptions],
+  )
+  const [firstName, setFirstName] = useState('')
+  const [lastName, setLastName] = useState('')
+  const [email, setEmail] = useState('')
+  const [phone, setPhone] = useState('')
+  const [course, setCourse] = useState(initialCourse)
+  const [date, setDate] = useState('2026-08-10')
+  const [time, setTime] = useState('15:00')
+  const [status, setStatus] = useState<Status>('idle')
+  const [message, setMessage] = useState('')
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-
-    const nextErrors = validateForm(values)
-    setErrors(nextErrors)
-
-    if (Object.keys(nextErrors).length > 0) {
+    if (!firstName.trim() || !email.includes('@') || phone.replace(/\D/g, '').length < 10 || !course) {
       setStatus('error')
-      setStatusMessage('Please fix the highlighted fields and try again.')
+      setMessage('Please enter your name, email, phone number, and select a course.')
       return
     }
-
     setStatus('loading')
-    setStatusMessage('Sending your enquiry...')
-
+    setMessage('Sending your enquiry...')
     try {
-      await submitEnquiry(values)
-
+      await submitEnquiry({
+        fullName: `${firstName} ${lastName}`.trim(),
+        email,
+        phone,
+        course,
+        message: `Preferred demo: ${date} at ${time}`,
+      })
       setStatus('success')
-      setStatusMessage(
-        'Thanks! Your enquiry has been sent. The Codit team will contact you shortly.',
-      )
-      setValues(initialForm)
+      setMessage('Thanks! The Codit team will contact you shortly.')
     } catch {
       setStatus('error')
-      setStatusMessage(
-        'Something went wrong while sending your enquiry. Please call us directly.',
-      )
+      setMessage('Something went wrong. Please call us directly.')
     }
   }
 
-  function fieldClass(field: keyof FormValues) {
-    return cn(
-      'mt-2 min-h-12 w-full rounded-xl border bg-[#fafafa] px-4 py-3 text-sm text-navy outline-none transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-black/40 hover:border-black/20 focus:border-brand focus:bg-white focus:ring-3 focus:ring-brand/15',
-      errors[field] ? 'border-red-500' : 'border-black/10',
-    )
-  }
-
-  function errorId(field: keyof FormValues) {
-    return errors[field] ? `${field}-error` : undefined
-  }
+  const fieldClass = 'h-12 w-full rounded-lg border-0 bg-[#f7f7f7] px-4 text-base text-[#585858] outline-none ring-brand/20 transition focus:ring-3'
 
   return (
-    <section
-      id="contact"
-      className="scroll-mt-24 overflow-hidden bg-[#f7f7f8] py-14 sm:py-18 lg:py-24"
-    >
-      <Container>
-        <SectionHeader
-          eyebrow="Contact Us"
-          title="Let’s start your learning journey"
-          description="Tell us what you want to learn and our team will help you choose the right course, batch and next step."
-          className="mb-10 sm:mb-12"
-        />
-
-        <div className="grid items-stretch gap-6 lg:grid-cols-[0.88fr_1.12fr] lg:gap-8">
-          <aside className="rounded-3xl border border-black/8 bg-white p-6 shadow-[0_18px_55px_rgba(11,17,32,0.07)] sm:p-8 lg:p-10">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">
-              Book a Free Demo
-            </p>
-            <h2 className="mt-3 max-w-md font-heading text-3xl font-semibold leading-tight text-navy text-balance sm:text-4xl">
-              Talk to Codit admissions
-            </h2>
-            <p className="mt-4 max-w-md text-base leading-7 text-black/60">
-              Ready to start your digital journey? Share your details and our
-              team will help you choose the right course, batch and next steps.
-            </p>
-
-            <div className="my-7 h-px bg-black/8" />
-
-            <ul className="space-y-5">
-              {details.map(({ icon: Icon, label, value, href }) => (
-                <li key={label} className="flex items-start gap-4">
-                  <IconBox className="size-10">
-                    <Icon className="size-5" />
-                  </IconBox>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-black/45">
-                      {label}
-                    </p>
-                    {href ? (
-                      <Link
-                        href={href}
-                        className="mt-1 block text-base font-semibold leading-7 text-navy transition-colors hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand"
-                      >
-                        {value}
-                      </Link>
-                    ) : (
-                      <p className="mt-1 text-base font-semibold leading-7 text-navy">
-                        {value}
-                      </p>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </aside>
-
-          <form
-            noValidate
-            onSubmit={handleSubmit}
-            className="rounded-3xl border border-black/8 bg-white p-5 shadow-[0_18px_55px_rgba(11,17,32,0.07)] sm:p-8 lg:p-10"
-          >
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="fullName"
-                  className="text-sm font-bold text-navy"
-                >
-                  Full Name
-                </label>
-                <input
-                  id="fullName"
-                  name="fullName"
-                  placeholder="Enter your full name"
-                  value={values.fullName}
-                  onChange={(event) => updateField('fullName', event.target.value)}
-                  className={fieldClass('fullName')}
-                  aria-invalid={Boolean(errors.fullName)}
-                  aria-describedby={errorId('fullName')}
-                  autoComplete="name"
-                />
-                {errors.fullName && (
-                  <p id="fullName-error" className="mt-2 text-sm text-red-300">
-                    {errors.fullName}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label htmlFor="email" className="text-sm font-bold text-navy">
-                  Email
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  placeholder="you@example.com"
-                  value={values.email}
-                  onChange={(event) => updateField('email', event.target.value)}
-                  className={fieldClass('email')}
-                  aria-invalid={Boolean(errors.email)}
-                  aria-describedby={errorId('email')}
-                  autoComplete="email"
-                />
-                {errors.email && (
-                  <p id="email-error" className="mt-2 text-sm text-red-300">
-                    {errors.email}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label htmlFor="phone" className="text-sm font-bold text-navy">
-                  Phone Number
-                </label>
-                <input
-                  id="phone"
-                  name="phone"
-                  type="tel"
-                  placeholder="Enter your phone number"
-                  value={values.phone}
-                  onChange={(event) => updateField('phone', event.target.value)}
-                  className={fieldClass('phone')}
-                  aria-invalid={Boolean(errors.phone)}
-                  aria-describedby={errorId('phone')}
-                  autoComplete="tel"
-                />
-                {errors.phone && (
-                  <p id="phone-error" className="mt-2 text-sm text-red-300">
-                    {errors.phone}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label htmlFor="course" className="text-sm font-bold text-navy">
-                  Course of Interest
-                </label>
-                <select
-                  id="course"
-                  name="course"
-                  value={values.course}
-                  onChange={(event) => updateField('course', event.target.value)}
-                  className={fieldClass('course')}
-                  aria-invalid={Boolean(errors.course)}
-                  aria-describedby={errorId('course')}
-                >
-                  <option value="" className="bg-white">
-                    Select course
-                  </option>
-                  {courseSelectOptions.map((course) => (
-                    <option
-                      key={course.slug}
-                      value={course.title}
-                      className="bg-white"
-                    >
-                      {course.title}
-                    </option>
-                  ))}
-                </select>
-                {errors.course && (
-                  <p id="course-error" className="mt-2 text-sm text-red-300">
-                    {errors.course}
-                  </p>
-                )}
-              </div>
-
-              <div className="sm:col-span-2">
-                <label htmlFor="message" className="text-sm font-bold text-navy">
-                  Message <span className="font-medium text-black/45">(optional)</span>
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  placeholder="Tell us about your goals or preferred course timing."
-                  value={values.message}
-                  onChange={(event) => updateField('message', event.target.value)}
-                  className={cn(fieldClass('message'), 'min-h-32 resize-y')}
-                  aria-invalid={Boolean(errors.message)}
-                  aria-describedby={errorId('message')}
-                />
-                {errors.message && (
-                  <p id="message-error" className="mt-2 text-sm text-red-300">
-                    {errors.message}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {status !== 'idle' && (
-              <div
-                role={status === 'error' ? 'alert' : 'status'}
-                className={cn(
-                  'mt-5 flex items-start gap-3 rounded-md border px-4 py-3 text-sm font-medium',
-                  status === 'success'
-                    ? 'border-green-600/20 bg-green-50 text-green-800'
-                    : status === 'error'
-                      ? 'border-red-600/20 bg-red-50 text-red-800'
-                      : 'border-brand/25 bg-brand/8 text-navy',
-                )}
-              >
-                {status === 'loading' ? (
-                  <Loader2 className="mt-0.5 size-4 shrink-0 animate-spin" />
-                ) : status === 'success' ? (
-                  <CheckCircle2 className="mt-0.5 size-4 shrink-0" />
-                ) : (
-                  <AlertCircle className="mt-0.5 size-4 shrink-0" />
-                )}
-                <span>{statusMessage}</span>
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={status === 'loading'}
-              className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white shadow-[0_10px_28px_rgba(223,122,15,0.34),0_0_22px_rgba(223,122,15,0.16)] transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[#c96c0b] hover:shadow-[0_14px_34px_rgba(223,122,15,0.42),0_0_28px_rgba(223,122,15,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-3 focus-visible:ring-offset-white disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70 disabled:shadow-none"
-            >
-              {status === 'loading' && <Loader2 className="size-4 animate-spin" />}
-              {status === 'loading' ? 'Sending...' : 'Book Free Demo'}
-            </button>
-          </form>
+    <section className="relative overflow-hidden bg-white py-16 sm:py-20 lg:min-h-[875px] lg:py-[90px]">
+      <div className="pointer-events-none absolute -right-28 -top-24 size-96 rounded-full bg-[#df7a0f]/10 blur-[95px]" />
+      <div className="pointer-events-none absolute -left-40 bottom-0 size-80 rounded-full bg-[#df7a0f]/8 blur-[100px]" />
+      <Container className="relative grid items-start gap-12 lg:grid-cols-[1.03fr_.97fr] lg:gap-20">
+        <div className="pt-2 lg:pt-0">
+          <div className="inline-flex rounded-full border border-brand bg-brand/10 px-7 py-2 text-xs font-bold uppercase tracking-[.18em] text-black/70">Contact Us</div>
+          <h1 className="mt-6 max-w-[560px] font-heading text-[clamp(2.7rem,5.2vw,4rem)] font-extrabold leading-[1.5] tracking-[-.03em] text-[#0b1120]">
+            Let&apos;s Talk About <span className="text-brand">Your Goals</span>
+          </h1>
+          <p className="mt-4 max-w-[540px] text-base leading-6 text-black/70">At Cod It, we believe that great careers are built through practical learning, expert mentorship, and real-world experience.</p>
+          <div className="mt-10 grid gap-4 rounded-[20px] bg-[#f6f5f8] p-5 text-[#0b1120]">
+            <a href="tel:+917500500847" className="flex items-center gap-2 hover:text-brand"><Phone className="size-5 shrink-0 fill-brand text-brand" />+91 75005-00847 | +91 75005-00858</a>
+            <a href="mailto:info@codit.in" className="flex items-center gap-2 hover:text-brand"><Mail className="size-5 shrink-0 fill-brand text-brand" />info@codit.in</a>
+            <p className="flex items-start gap-2"><MapPin className="mt-0.5 size-5 shrink-0 fill-brand text-brand" />Shiven 1st Floor, Near Lazeez Hotel, Fawara Chowk, Hisar</p>
+          </div>
         </div>
+
+        <form onSubmit={handleSubmit} noValidate className="rounded-[20px] bg-white p-6 shadow-[0_0_100px_rgba(0,0,0,.12)] sm:p-7">
+          <h2 className="font-heading text-2xl font-semibold leading-snug text-black">You Can reach us anytime</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <Field label="First Name"><input value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder="Ajay" autoComplete="given-name" className={fieldClass} /></Field>
+            <Field label="Last Name"><input value={lastName} onChange={(e) => setLastName(e.target.value)} placeholder="Kumar" autoComplete="family-name" className={fieldClass} /></Field>
+            <Field label="Email"><input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="codit@gmail.com" type="email" autoComplete="email" className={fieldClass} /></Field>
+            <Field label="Phone No"><input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 00000-00000" type="tel" autoComplete="tel" className={fieldClass} /></Field>
+          </div>
+          <fieldset className="mt-4">
+            <legend className="mb-2 text-sm uppercase text-black">Select Course</legend>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {courseOptions.map((item, index) => {
+                const Icon = courseIcons[index % courseIcons.length]
+                const active = course === item.title
+                return <button key={item.slug} type="button" onClick={() => setCourse(item.title)} className={cn('flex min-h-11 items-center gap-2 rounded-lg border px-3 text-left text-sm transition', active ? 'border-brand bg-brand font-medium text-white' : 'border-[#0b1120]/20 text-[#0b1120]/80 hover:border-brand')}><Icon className="size-5 shrink-0" strokeWidth={1.6} />{item.title}</button>
+              })}
+            </div>
+          </fieldset>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <Field label="Select Date"><input value={date} onChange={(e) => setDate(e.target.value)} type="date" className={fieldClass} /></Field>
+            <Field label="Select Time"><input value={time} onChange={(e) => setTime(e.target.value)} type="time" className={fieldClass} /></Field>
+          </div>
+          {status !== 'idle' && <div role={status === 'error' ? 'alert' : 'status'} className={cn('mt-4 flex items-center gap-2 rounded-lg px-3 py-2 text-sm', status === 'success' ? 'bg-green-50 text-green-800' : status === 'error' ? 'bg-red-50 text-red-800' : 'bg-orange-50 text-[#0b1120]')}>{status === 'loading' ? <Loader2 className="size-4 animate-spin" /> : status === 'success' ? <CheckCircle2 className="size-4" /> : <AlertCircle className="size-4" />}{message}</div>}
+          <button disabled={status === 'loading'} type="submit" className="mt-7 flex h-12 w-full items-center justify-center rounded-lg bg-brand font-heading text-sm font-semibold text-white shadow-[0_0_32px_rgba(223,122,15,.35)] transition hover:bg-[#c96c0b] disabled:opacity-60">{status === 'loading' ? 'Sending...' : 'Book a Demo'}</button>
+        </form>
       </Container>
     </section>
   )
+}
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return <label className="grid gap-1.5 text-sm uppercase text-black"><span>{label}</span>{children}</label>
 }

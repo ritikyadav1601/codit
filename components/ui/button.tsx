@@ -12,7 +12,7 @@ const buttonVariants = cva(
         primary: 'border-brand bg-brand text-white shadow-sm hover:-translate-y-0.5 hover:bg-[#c96d0d] hover:shadow-[var(--shadow-brand)]',
         secondary: 'border-navy bg-navy text-white hover:-translate-y-0.5 hover:bg-navy/90',
         outline: 'border-brand bg-transparent text-brand hover:-translate-y-0.5 hover:bg-brand hover:text-white hover:shadow-[var(--shadow-brand)]',
-        text: 'border-transparent bg-transparent px-0 text-brand hover:text-[#bd640b] [&_svg]:transition-transform [&:hover_svg]:translate-x-1',
+        text: 'border-transparent bg-transparent px-0! text-brand hover:text-[#bd640b] [&_svg]:transition-transform [&:hover_svg]:translate-x-1',
         ghost: 'border-transparent bg-transparent text-navy hover:bg-black/5',
         destructive: 'border-transparent bg-destructive/10 text-destructive hover:bg-destructive/20',
         link: 'border-transparent bg-transparent px-0 text-brand underline-offset-4 hover:underline',

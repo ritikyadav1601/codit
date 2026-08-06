@@ -2,20 +2,22 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { X } from "lucide-react";
-import { OPEN_ENQUIRY_EVENT, courseNames } from "@/lib/course-data";
+import { AlertCircle, CheckCircle2, Loader2, X } from "lucide-react";
+import { OPEN_ENQUIRY_EVENT } from "@/lib/course-data";
 import { submitEnquiry } from "@/lib/enquiry";
 
-export function SchedulePopup() {
+export function SchedulePopup({ courseNames }: { courseNames: string[] }) {
   const [open, setOpen] = useState(false);
   const [course, setCourse] = useState("");
-  const [status, setStatus] = useState("");
+  const [, setStatus] = useState("");
+  const [submissionState, setSubmissionState] = useState<"idle" | "sending" | "success" | "error">("idle");
   const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const show = (event: Event) => {
       setCourse((event as CustomEvent<string | undefined>).detail ?? "");
       setStatus("");
+      setSubmissionState("idle");
       setOpen(true);
     };
     window.addEventListener(OPEN_ENQUIRY_EVENT, show);
@@ -41,6 +43,7 @@ export function SchedulePopup() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setSubmissionState("sending");
     const form = new FormData(event.currentTarget);
     setStatus("Sending…");
     try {
@@ -53,7 +56,9 @@ export function SchedulePopup() {
       });
       setStatus("Thanks! We’ll contact you shortly.");
       event.currentTarget.reset();
+      setSubmissionState("success");
     } catch {
+      setSubmissionState("error");
       setStatus("Could not send. Please call us directly.");
     }
   }
@@ -81,7 +86,7 @@ export function SchedulePopup() {
 
       {open && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/45 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-70 flex items-center justify-center bg-black/45 p-4 backdrop-blur-sm"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setOpen(false);
           }}
@@ -155,14 +160,11 @@ export function SchedulePopup() {
                   ))}
                 </select>
               </label>
-              <button className="mt-2 h-12 rounded-lg bg-brand font-heading font-semibold text-white hover:bg-[#c96d0d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
-                Submit Request
+              <button disabled={submissionState === "sending" || submissionState === "success"} className="mt-2 flex h-12 items-center justify-center rounded-lg bg-brand font-heading font-semibold text-white hover:bg-[#c96d0d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-65">
+                {submissionState === "sending" ? <><Loader2 className="mr-2 size-4 animate-spin" />Sending…</> : submissionState === "success" ? "Request sent" : "Submit Request"}
               </button>
-              {status && (
-                <p role="status" className="text-center text-sm text-black/65">
-                  {status}
-                </p>
-              )}
+              {submissionState === "success" && <p role="status" className="flex items-center justify-center gap-2 rounded-lg bg-green-50 p-3 text-center text-sm font-medium text-green-800"><CheckCircle2 className="size-4 shrink-0" />Sent successfully. We&apos;ll contact you shortly.</p>}
+              {submissionState === "error" && <p role="alert" className="rounded-lg bg-red-50 p-3 text-center text-sm font-medium text-red-800"><span className="flex items-center justify-center gap-2"><AlertCircle className="size-4 shrink-0" />Your request was not sent.</span><a href="tel:+917500500858" className="mt-1 inline-block underline underline-offset-2">Call +91 75005-00858</a></p>}
             </form>
           </div>
         </div>

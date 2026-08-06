@@ -1,9 +1,10 @@
 import { Container } from '@/components/ui/container'
-import { courseCatalog } from '@/lib/course-data'
+import { getCourses } from '@/lib/sanity-content'
 import SectionTag from './ui/section-tag'
 import { CourseCard } from './course-card'
 
-export function Courses() {
+export async function Courses() {
+  const courses = await getCourses()
   return (
     <section id="courses" className="relative overflow-hidden bg-white py-16 text-[#0b1120] sm:py-20 lg:py-28">
       <div
@@ -22,7 +23,7 @@ export function Courses() {
         </div>
 
         <div className="mt-12 grid gap-5 sm:mt-16 md:grid-cols-2 lg:mt-20 lg:grid-cols-3 lg:gap-7">
-          {courseCatalog.map((course, index) => <CourseCard key={course.slug} course={course} priority={index < 3} variant="compact" />)}
+          {courses.map((course, index) => <CourseCard key={course.slug} course={course} priority={index < 3} variant="compact" />)}
         </div>
       </Container>
     </section>

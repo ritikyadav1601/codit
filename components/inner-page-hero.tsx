@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/container";
 import { EnquiryButton } from "@/components/enquiry-button";
 import { cn } from "@/lib/utils";
 import styles from "./inner-page-hero.module.css";
+import SectionTag from "./ui/section-tag";
 
 type InnerPageHeroProps = {
   badge: string;
@@ -31,21 +32,19 @@ export function InnerPageHero({
         aria-hidden="true"
         className={cn(
           styles.glow,
-          "pointer-events-none absolute -right-52 -top-52 -z-10 size-117.5 rounded-full bg-[radial-gradient(circle,rgba(223,122,15,.14),transparent_68%)] blur-2xl",
+          "pointer-events-none absolute -right-20 -top-20 -z-10 size-63.25 rounded-full bg-[radial-gradient(circle,#DF7A0F,transparent_40%)] blur-3xl",
         )}
       />
       <div
         aria-hidden="true"
         className={cn(
           styles.glow,
-          "pointer-events-none absolute -bottom-64 -left-56 -z-10 size-125 rounded-full bg-[radial-gradient(circle,rgba(223,122,15,.13),transparent_68%)] blur-2xl",
+          "pointer-events-none absolute -bottom-64 -left-30 -z-10 size-63.25 rounded-full bg-[#DF7A0F] opacity-40 blur-[174px]",
         )}
       />
       <Container className="relative flex flex-col items-center text-center">
         <div className={cn(styles.content, "flex flex-col items-center")}>
-          <p className="inline-flex min-h-8 items-center rounded-full border border-brand bg-brand/10 px-7 py-2 text-[11px] font-bold uppercase leading-4 tracking-[2px] text-black/65 sm:text-xs">
-            {badge}
-          </p>
+          <SectionTag title={badge}  />
           <h1 className="mt-5 bg-[linear-gradient(115deg,#0b1120_0%,#0b1120_78%,#df7a0f_96%)] bg-clip-text font-heading text-[clamp(2.375rem,5.2vw,4rem)] font-extrabold leading-[1.16] tracking-[-.04em] text-transparent [-webkit-background-clip:text] [-webkit-text-fill-color:transparent]">
             {title}
           </h1>
@@ -64,12 +63,7 @@ export function InnerPageHero({
           aria-hidden="true"
           className={cn(
             styles.cursorLeft,
-            "pointer-events-none absolute hidden flex-col items-start lg:flex",
-            isCourse
-              ? "-left-6 top-38.75"
-              : isBlog
-                ? "-left-6 top-46.25"
-                : "-left-6 top-36.25",
+            "pointer-events-none absolute hidden flex-col items-start lg:flex left-0 top-38.75"
           )}
         >
           <Image
@@ -80,19 +74,14 @@ export function InnerPageHero({
             className="size-6"
           />
           <span className="ml-7 mt-0.5 rounded-[6px] bg-brand px-2.5 py-1 font-heading text-xs font-semibold text-white">
-            Robert Fox
+            Build Your Career
           </span>
         </div>
         <div
           aria-hidden="true"
           className={cn(
             styles.cursorRight,
-            "pointer-events-none absolute hidden flex-col items-start lg:flex",
-            isCourse
-              ? "right-20 top-68.75"
-              : isBlog
-                ? "right-20 top-75"
-                : "right-20 top-66.25",
+            "pointer-events-none absolute hidden flex-col items-start lg:flex right-20 top-68.75"
           )}
         >
           <Image
@@ -103,7 +92,7 @@ export function InnerPageHero({
             className="size-6"
           />
           <span className="ml-7 mt-0.5 rounded-[6px] bg-[#0f62df] px-2.5 py-1 font-heading text-xs font-semibold text-white">
-            Olivia
+            Learn by Doing
           </span>
         </div>
 

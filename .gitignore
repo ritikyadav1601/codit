@@ -12,5 +12,6 @@ __v0_jsx-dev-runtime.ts
 # Common ignores
 node_modules
 .next/
+.sanity/
 .DS_Store
 .vercel

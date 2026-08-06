@@ -462,14 +462,3 @@ export const courseCatalog: Course[] = courseSources.map((course) => ({
     technologies: course.technologies.slice(index, index + 3),
   })),
 }))
-
-export function getCourseBySlug(slug: string) {
-  return courseCatalog.find((course) => course.slug === slug)
-}
-
-export const courseNames = courseCatalog.map((course) => course.title)
-
-export const courseSelectOptions = courseCatalog.map(({ slug, title }) => ({
-  slug,
-  title,
-}))

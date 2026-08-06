@@ -2,9 +2,15 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { CourseHero } from '@/components/course-detail/course-hero'
 import { RelatedCourses } from '@/components/course-detail/related-courses'
-import { courseCatalog, getCourseBySlug } from '@/lib/course-data'
+import { getCourse, getCourses } from '@/lib/sanity-content'
 import { JsonLd } from '@/components/json-ld'
 import { siteConfig } from '@/lib/site-config'
+import { CourseOverview } from '@/components/course-detail/course-overview'
+import { ModuleList } from '@/components/course-detail/module-list'
+import { ProjectsSection } from '@/components/course-detail/projects-section'
+import { SkillsSection } from '@/components/course-detail/skills-section'
+import { TechnologyStack } from '@/components/course-detail/technology-stack'
+import { CourseCta } from '@/components/course-detail/course-cta'
 
 type CoursePageProps = {
   params: Promise<{
@@ -12,8 +18,8 @@ type CoursePageProps = {
   }>
 }
 
-export function generateStaticParams() {
-  return courseCatalog.map((course) => ({
+export async function generateStaticParams() {
+  return (await getCourses()).map((course) => ({
     slug: course.slug,
   }))
 }
@@ -22,7 +28,7 @@ export async function generateMetadata({
   params,
 }: CoursePageProps): Promise<Metadata> {
   const { slug } = await params
-  const course = getCourseBySlug(slug)
+  const course = await getCourse(slug)
 
   if (!course) {
     return {
@@ -46,7 +52,7 @@ export async function generateMetadata({
 
 export default async function CourseDetailPage({ params }: CoursePageProps) {
   const { slug } = await params
-  const course = getCourseBySlug(slug)
+  const [course, courses] = await Promise.all([getCourse(slug), getCourses()])
 
   if (!course) {
     notFound()
@@ -76,7 +82,13 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
         }}
       />
       <CourseHero course={course} />
-      <RelatedCourses course={course} />
+      <CourseOverview overview={course.overview} />
+      <ModuleList modules={course.modules} />
+      <ProjectsSection course={course} />
+      <SkillsSection course={course} />
+      <TechnologyStack technologies={course.technologies} />
+      <CourseCta course={course} />
+      <RelatedCourses course={course} courses={courses} />
     </main>
   )
 }

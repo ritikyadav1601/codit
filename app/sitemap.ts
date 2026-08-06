@@ -1,8 +1,11 @@
 import type { MetadataRoute } from 'next'
-import { courseCatalog } from '@/lib/course-data'
+import { getCourses } from '@/lib/sanity-content'
 import { siteConfig } from '@/lib/site-config'
+import { getAllBlogPosts } from '@/lib/blog-data'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const blogPosts = await getAllBlogPosts()
+  const courses = await getCourses()
   const routes: MetadataRoute.Sitemap = [
     { url: siteConfig.url, changeFrequency: 'weekly', priority: 1 },
     { url: `${siteConfig.url}/about`, changeFrequency: 'monthly', priority: 0.8 },
@@ -13,10 +16,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...routes,
-    ...courseCatalog.map((course) => ({
+    ...courses.map((course) => ({
       url: `${siteConfig.url}/courses/${course.slug}`,
       changeFrequency: 'monthly' as const,
       priority: 0.8,
+    })),
+    ...blogPosts.map((post) => ({
+      url: `${siteConfig.url}/blog/${post.slug}`,
+      lastModified: post.publishedAt,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
     })),
   ]
 }

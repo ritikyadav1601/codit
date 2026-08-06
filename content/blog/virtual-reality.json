@@ -1,0 +1,11 @@
+{
+  "slug": "virtual-reality",
+  "title": "Virtual Reality in Education",
+  "excerpt": "A practical look at how immersive technology can improve training and education.",
+  "image": "/images/blog/virtual-reality.png",
+  "imageAlt": "Virtual reality headset used for education",
+  "author": "Codit Team",
+  "publishedAt": "2026-06-28",
+  "published": true,
+  "content": "Virtual reality can make difficult or expensive scenarios easier to practise. Learners can explore three-dimensional environments, repeat procedures, and understand spatial ideas without the risks of a real-world setup.\n\nThe strongest education use cases have a clear learning objective. Immersion should support the lesson instead of becoming a distraction. Short guided sessions with a reflection or assessment often work better than long, unstructured experiences.\n\nAs devices become more accessible, designers and developers will need to focus on comfort, inclusion, and measurable learning outcomes."
+}

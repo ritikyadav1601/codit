@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Contact } from '@/components/contact'
+import { getCourses } from '@/lib/sanity-content'
 
 export const metadata: Metadata = {
   title: 'Contact Us',
@@ -23,10 +24,11 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
   const params = await searchParams
   const course =
     typeof params?.course === 'string' ? params.course : params?.course?.[0]
+  const courseOptions = (await getCourses()).map(({ slug, title }) => ({ slug, title }))
 
   return (
     <main className="bg-white">
-      <Contact initialCourseSlug={course} />
+      <Contact initialCourseSlug={course} courseOptions={courseOptions} />
     </main>
   )
 }
