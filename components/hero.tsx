@@ -42,7 +42,7 @@ function TechnologyGroup({ items, duplicate = false }: { items: typeof technolog
 
 export function Hero() {
   return (
-    <section id="home" className="relative isolate bg-white text-[#0b1120]">
+    <section id="home" className="relative isolate overflow-x-clip bg-white text-[#0b1120]">
       <div
         aria-hidden="true"
         className="hero-glow hero-glow-right pointer-events-none absolute -right-96 -top-80 -z-10 size-[928px] rounded-full bg-[radial-gradient(circle,rgba(223,122,15,0.17)_0%,rgba(223,122,15,0.08)_32%,rgba(223,122,15,0.025)_52%,transparent_72%)] blur-2xl"
@@ -94,16 +94,16 @@ export function Hero() {
       />
 
       <Container className="flex max-w-230 flex-col items-center pb-20 pt-16 text-center sm:pt-24 lg:pb-12 lg:pt-32">
-        <div className="flex w-full flex-col items-center">
+        <div className="flex w-full min-w-0 flex-col items-center">
           <div className="hero-enter hero-enter-badge">
             <SectionTag title="Practical IT Training" />
           </div>
 
-          <h1 className="hero-enter hero-enter-heading mt-7 max-w-212.5 bg-[linear-gradient(113deg,transparent_84%,#df7a0f_99%),linear-gradient(90deg,#0b1120,#0b1120)] bg-clip-text font-heading text-[clamp(2.35rem,5vw,4rem)] font-extrabold leading-[1.09] tracking-tight text-transparent text-balance">
+          <h1 className="hero-enter hero-enter-heading mt-7 w-full min-w-0 max-w-212.5 bg-[linear-gradient(113deg,transparent_84%,#df7a0f_99%),linear-gradient(90deg,#0b1120,#0b1120)] bg-clip-text font-heading text-[clamp(2rem,10vw,4rem)] font-extrabold leading-[1.09] tracking-tight text-transparent text-balance sm:text-[clamp(2.35rem,5vw,4rem)]">
             Build Real Skills for a Career in Technology
           </h1>
 
-          <p className="hero-enter hero-enter-copy mt-6 max-w-180 font-heading text-sm leading-6 text-black/70 sm:text-base">
+          <p className="hero-enter hero-enter-copy mt-6 w-full min-w-0 max-w-180 font-heading text-sm leading-6 text-black/70 sm:text-base">
             Learn through practical classes, real projects and mentor guidance that prepare you for web, app, design, SEO, data and AI career paths.
           </p>
         </div>

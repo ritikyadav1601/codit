@@ -68,14 +68,14 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 h-[90px] border-b border-black/10 bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-50 h-16 border-b border-black/10 bg-white/95 backdrop-blur-md sm:h-[72px] lg:h-[90px]">
         <Container className="flex h-full items-center justify-between">
           <Link
             href="/"
             aria-label="Codit home"
             className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f]"
           >
-            <Logo className="h-10" />
+            <Logo className="h-8 sm:h-9 lg:h-10" />
           </Link>
 
           <nav className="hidden items-center gap-10 lg:flex" aria-label="Primary navigation">
@@ -193,7 +193,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="inline-flex size-10 items-center justify-center rounded-lg text-[#0b1120] hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-lg text-[#0b1120] hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#df7a0f] lg:hidden"
             aria-label="Open menu"
             aria-expanded={open}
           >

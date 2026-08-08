@@ -416,10 +416,6 @@ export default function AboutCube() {
             filter: "blur(20px)",
           }}
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-[7%] left-1/2 h-[18%] w-[58%] -translate-x-1/2 rounded-full bg-[#e35f20]/35 blur-2xl"
-        />
         {webgl ? (
           <Canvas
             dpr={[1, 1.5]}
