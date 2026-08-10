@@ -386,7 +386,7 @@ export default function AboutCube() {
   return (
     <div
       ref={rootRef}
-      className="relative aspect-square w-full max-w-[300px] touch-pan-y opacity-100 sm:max-w-[350px] md:max-w-[380px]"
+      className="relative aspect-square w-full max-w-75 touch-pan-y opacity-100 sm:max-w-87.5 md:max-w-95"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => {
         setHovered(false);
@@ -405,8 +405,7 @@ export default function AboutCube() {
       <div
         className="absolute inset-x-0 top-0 h-[92%] cursor-grab overflow-hidden active:cursor-grabbing"
         role="img"
-        aria-label={`Learning outcome: ${current.title}. The cube rotates automatically while this section is visible${compact ? " and responds as you scroll." : "; drag it to inspect other outcomes."}`}
-      >
+        aria-label={`Learning outcome: ${current.title}. The cube rotates automatically while this section is visible${compact ? " and responds as you scroll." : "; drag it to inspect other outcomes."}`}>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 rounded-full"

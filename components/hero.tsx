@@ -99,7 +99,7 @@ export function Hero() {
             <SectionTag title="Practical IT Training" />
           </div>
 
-          <h1 className="hero-enter hero-enter-heading mt-7 w-full min-w-0 max-w-212.5 bg-[linear-gradient(113deg,transparent_84%,#df7a0f_99%),linear-gradient(90deg,#0b1120,#0b1120)] bg-clip-text font-heading text-[clamp(2rem,10vw,4rem)] font-extrabold leading-[1.09] tracking-tight text-transparent text-balance sm:text-[clamp(2.35rem,5vw,4rem)]">
+          <h1 className="hero-enter hero-enter-heading mt-7 w-full min-w-0 max-w-212.5 bg-[linear-gradient(113deg,transparent_80%,#EC9E24_90%),linear-gradient(90deg,#0b1120,#0b1120)] bg-clip-text font-heading text-[clamp(2rem,10vw,4rem)] font-extrabold leading-[150%] tracking-tight text-transparent text-balance sm:text-[clamp(2.35rem,5vw,4rem)]">
             Build Real Skills for a Career in Technology
           </h1>
 
