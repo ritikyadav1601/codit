@@ -80,3 +80,169 @@
 button{
   cursor: pointer;
 }
+
+/* Admin workspace polish. Scoped to the only application shell with a sidebar. */
+body:has(main aside nav) main {
+  background:
+    radial-gradient(circle at 82% 2%, rgba(223, 122, 15, 0.06), transparent 26rem),
+    #f5f7fa;
+}
+
+body:has(main aside nav) main > header {
+  border-color: #e7eaf0;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+}
+
+body:has(main aside nav) main > header > div {
+  height: 72px;
+  padding-inline: clamp(1rem, 2.2vw, 2rem);
+}
+
+body:has(main aside nav) main > header span[class*="bg-brand"] {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  box-shadow: 0 8px 20px rgba(223, 122, 15, 0.22);
+}
+
+body:has(main aside nav) aside {
+  border-color: #e7eaf0;
+}
+
+body:has(main aside nav) aside nav button {
+  border-radius: 12px;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+body:has(main aside nav) aside nav button:hover {
+  transform: translateX(2px);
+}
+
+body:has(main aside nav) section > div {
+  max-width: 1440px;
+}
+
+body:has(main aside nav) section h1 {
+  letter-spacing: -0.035em;
+}
+
+body:has(main aside nav) section > div > div:first-child > button {
+  border-radius: 12px;
+  padding-inline: 1.25rem;
+  box-shadow: 0 8px 20px rgba(11, 27, 59, 0.16);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+body:has(main aside nav) section > div > div:first-child > button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(11, 27, 59, 0.2);
+}
+
+body:has(main aside nav) section > div > div:nth-child(2) {
+  align-items: start;
+}
+
+body:has(main aside nav) section > div > div:nth-child(2) > div,
+body:has(main aside nav) section form {
+  overflow: hidden;
+  border-color: #e4e8ef;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.055);
+}
+
+body:has(main aside nav) section > div > div:nth-child(2) > div {
+  position: sticky;
+  top: 96px;
+  align-self: start;
+  padding: 0.75rem;
+}
+
+/* The content index is short, so keep it fully visible instead of creating a
+   nested scroll area. This also prevents long labels from producing an x-axis. */
+body:has(main aside nav) section > div > div:nth-child(2) > div > div:last-child {
+  max-height: none;
+  overflow: hidden;
+  min-width: 0;
+}
+
+body:has(main aside nav) section > div > div:nth-child(2) > div button {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  transition: background-color 160ms ease;
+}
+
+body:has(main aside nav) section > div > div:nth-child(2) > div button span {
+  max-width: 100%;
+}
+
+body:has(main aside nav) section form input:not([type="file"]),
+body:has(main aside nav) section form textarea {
+  border-color: #dfe3ea;
+  border-radius: 11px;
+  background: #fff;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+body:has(main aside nav) section form input:not([type="file"]):hover,
+body:has(main aside nav) section form textarea:hover {
+  border-color: #c9cfd9;
+}
+
+body:has(main aside nav) section form label > span:first-child {
+  color: #334155;
+}
+
+body:has(main aside nav) section form button[type="submit"] {
+  border-radius: 12px;
+  box-shadow: 0 8px 18px rgba(223, 122, 15, 0.2);
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+body:has(main aside nav) section form button[type="submit"]:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #c96c09;
+}
+
+body:has(main aside nav) button:focus-visible,
+body:has(main aside nav) input:focus-visible,
+body:has(main aside nav) textarea:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1280px) {
+  body:has(main aside nav) aside {
+    position: sticky;
+    top: 72px;
+    height: calc(100vh - 72px);
+    align-self: start;
+    overflow: hidden;
+  }
+
+  body:has(main aside nav) section > div > div:nth-child(2) {
+    grid-template-columns: 360px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1279px) {
+  body:has(main aside nav) section > div > div:nth-child(2) > div {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  body:has(main aside nav) aside {
+    overflow-x: auto;
+  }
+
+  body:has(main aside nav) aside nav {
+    min-width: 430px;
+  }
+
+  body:has(main aside nav) section form {
+    padding: 1.1rem;
+  }
+}
